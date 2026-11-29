@@ -6,7 +6,7 @@ from pathlib import Path
 from types import SimpleNamespace
 
 from label_map import FIELDS, Reference, assignment, collector_key
-from score import evaluate, score
+from score import Group, evaluate, score, reconcile_input_hashes, review_only
 
 
 def ref_row(catalog, card, name, art, same):
@@ -54,6 +54,54 @@ class ScoreTests(unittest.TestCase):
         counts, _ = evaluate(self.label, None)
         self.assertEqual((counts["error"], counts["abstained"]), (1,0))
 
+    def test_pixel_duplicates_move_the_whole_connected_family(self):
+        # Two edges: x links development A to B, and y links B onward to C.
+        labels = {}
+        manifest = [
+            ("1_front.jpg","a","development","x","print-a"),
+            ("2_front.jpg","b","protected","x","print-b"),
+            ("3_back.jpg","b","protected","y","print-b"),
+            ("4_back.jpg","c","protected","y","print-c"),
+            ("5_front.jpg","c","protected","z","print-c"),
+            ("6_front.jpg","d","protected","k","print-d"),
+            ("7_front.jpg","","unscored","l",""),
+            ("8_front.jpg","e","protected","l","print-e"),
+        ]
+        with tempfile.TemporaryDirectory() as temp:
+            output = Path(temp)/"predictions.jsonl"
+            with output.open("w") as f:
+                for name, family, split, digest, print_id in manifest:
+                    labels[name] = dict(art_family=family, split=split, label_status="mapped",
+                                        expected_print_id=print_id, side=name.split("_")[1].split(".")[0])
+                    if name == "7_front.jpg":
+                        labels[name].update(label_status="unmapped", cert_id="7", source_exposed="True")
+                    sha = {"x":"a","y":"b","z":"c","k":"d","l":"e"}[digest]*64
+                    # No model predictions are present: reconciliation must not read them.
+                    f.write(json.dumps({"filename":name,"sha256":sha})+"\n")
+            moved, conflicts, seen = reconcile_input_hashes(labels,[output])
+        self.assertEqual(moved, {"b","c","e"})
+        self.assertEqual(conflicts, {"a"*64})
+        self.assertEqual(len(seen), 8)
+
+    def test_review_only_keeps_ranking_and_baseline_strength(self):
+        baseline = {**self.response, "candidates":[{"printId":"french/fossil/1"},{"printId":"english/fossil/1"}]}
+        promoted = {**self.response, "status":"candidate", "quality":"sure", "candidates":list(reversed(baseline["candidates"]))}
+        projected = review_only(baseline, promoted)
+        self.assertEqual(projected["candidates"], promoted["candidates"])
+        self.assertEqual((projected["status"], projected["quality"]), (baseline["status"], "language_review"))
+        self.assertIs(review_only(baseline, {**baseline, "quality":"sure", "status":"candidate"}), baseline)
+        group = Group()
+        label = {**self.label, "art_family":"a1"}
+        group.add(label, "mapped_front", {
+            k:evaluate(label, p)[0] for k,p in [("baseline",baseline),("candidate",promoted),("review_only",projected)]})
+        report = group.result("mapped_front")
+        self.assertEqual(report["review_only"]["unique_print_balanced_first_exact_pct"],100.0)
+        self.assertEqual(report["review_only"]["accepted"],0)
+        self.assertEqual(report["review_only_paired_changes"],{"first_exact_gained":1})
+        self.assertEqual(report["paired_changes"],{"accepted_exact_gained":1,"first_exact_gained":1})
+        self.assertIsNone(review_only(baseline,None))
+        self.assertIs(review_only(promoted,baseline), promoted)
+
     def test_complete_score_rejects_duplicate_and_missing_files(self):
         with tempfile.TemporaryDirectory() as temp:
             base = Path(temp)
@@ -63,7 +111,7 @@ class ScoreTests(unittest.TestCase):
                 w.writeheader()
                 for side in ("front","back"):
                     w.writerow({**self.label, "filename":"10_"+side+".jpg","side":side, "art_family":"a7","split":"protected"})
-            row = json.dumps({"filename":"10_front.jpg","baseline":self.response,"candidate":self.response})+"\n"
+            row = json.dumps({"filename":"10_front.jpg","sha256":"a"*64,"baseline":self.response,"candidate":self.response})+"\n"
             opts = SimpleNamespace(labels=labels,predictions=[[predictions]],output=base/"out.json",rows=None,allow_partial=False)
             predictions.write_text(row)
             with self.assertRaisesRegex(ValueError,"Missing predictions"):

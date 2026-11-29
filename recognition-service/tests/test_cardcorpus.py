@@ -6,7 +6,7 @@ from unittest.mock import Mock, patch
 from fastapi.testclient import TestClient
 from PIL import Image
 
-from app.cardcorpus import CHALLENGER_VERSION, CardCorpus, MODEL_REVISION, number_key
+from app.cardcorpus import CHALLENGER_VERSION, REVIEW_VERSION, CardCorpus, MODEL_REVISION, number_key, review_only_result
 from app.owner_siglip import create_app
 
 
@@ -70,6 +70,11 @@ class CardCorpusTest(unittest.TestCase):
             self.assertEqual([c["language"] for c in revised["candidates"]], ["en", "fr"])
             with patch.dict(os.environ, {"STACKR_CARDCORPUS_PRINT_POLICY": CHALLENGER_VERSION}):
                 self.assertEqual(model.identify(data.getvalue()), revised)
+            with patch.dict(os.environ, {"STACKR_CARDCORPUS_PRINT_POLICY": REVIEW_VERSION}):
+                review = model.identify(data.getvalue())
+            self.assertEqual(review["quality"], "language_review")
+            self.assertEqual(review["status"], baseline["status"])
+            self.assertEqual(review["candidates"], revised["candidates"])
             with patch.dict(os.environ, {"STACKR_CARDCORPUS_PRINT_POLICY": ""}):
                 self.assertEqual(model.identify(data.getvalue()), baseline)
             corner.read.return_value = {"votes": 0, "text": ""}
@@ -86,6 +91,17 @@ class CardCorpusTest(unittest.TestCase):
                 french["number"] = printed
                 self.assertEqual(*model.identify_pair(data.getvalue()))
             self.assertEqual(number_key("TG002/TG030"), "TG002/TG030")
+
+    def test_review_only_keeps_identical_rankings_and_every_strong_baseline(self):
+        a, b = {"printId": "a", "similarity": .95}, {"printId": "b", "similarity": .94}
+        baseline = {"status": "unresolved", "quality": "printing_unclear", "candidates": [a, b]}
+        self.assertIs(review_only_result(baseline, baseline), baseline)
+        self.assertIs(review_only_result(baseline, {**baseline, "status": "candidate", "quality": "sure",
+                                                    "candidates": [{**a, "similarity": .96}, b]}), baseline)
+        revised = {"status": "candidate", "quality": "sure", "candidates": [b, a]}
+        self.assertEqual(review_only_result(baseline, revised),
+                         {"status": "unresolved", "quality": "language_review", "candidates": [b, a]})
+        self.assertIs(review_only_result(revised, baseline), revised)
 
     def test_offline_provider_stays_behind_owner_service_auth(self):
         env = {"STACKR_CARDCORPUS_DIRECTORY": "/test", "OWNER_SIGLIP_SERVICE_TOKEN": "x" * 32}

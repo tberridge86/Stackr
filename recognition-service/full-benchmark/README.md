@@ -21,3 +21,13 @@ Before viewing any full-archive predictions or scores, we recorded a second, mor
 The GitHub Actions workflow uses standard public-repository Linux runners and read-only repository permissions. No production or staging services, user accounts or database credentials are required. Model execution runs in its own Linux network namespace without external interfaces. The only uploaded outputs are archive checksums, model decisions and aggregate or per-file scores. The source photos stay in temporary runner storage.
 
 The workflow completes only after the scorer reconciles every prediction with the pinned metadata. Each final results artifact contains `report.json` and `scans.csv.gz` and each worker publishes separate compressed predictions. Failed jobs can be retried without rerunning successful parts. No workflow changes the active scanner policy or deploys the app.
+
+For the original run at revision `a93ec72`, use the `scans.csv.gz` in the `full-archive-results` artifact to apply the byte-duplicate audit and compare the prespecified review-only fallback. The compact CSV preserves the full five ranked IDs, image hash, status through quality/outcome, and source filename. `replay_rows.py` reconstructs those fields without rerunning image inference. On the earlier pilot, the recovered fields matched both original model responses for all 80 images. Rebuild the current truth manifest first, then use:
+
+```sh
+python3 recognition-service/full-benchmark/replay_rows.py scans.csv.gz decisions.jsonl
+python3 recognition-service/full-benchmark/score.py --labels truth.csv --predictions decisions.jsonl --output report.json --rows all-scans.csv
+python3 recognition-service/full-benchmark/decision.py report.json
+```
+
+`decision.py` reports which policy meets the published rules and lists any blockers. An eligible policy still requires implementation verification and release review. The original workflow and its scoring inputs remain pinned.

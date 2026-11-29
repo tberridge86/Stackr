@@ -13,7 +13,7 @@ INDEX_SHA256 = "9c3d5c39beb9b0becc6699264874f4b74f5e80f438cdf528f690617215db3188
 METADATA_SHA256 = "b4abe10c628eb621022de643dc4a1dbe372a1fa568ffa78ff3f1fa98ba8b41e4"
 PUBLISHED_PILOT = Path(__file__).resolve().parents[2] / "docs/releases/cardcorpus-scan-20261129/results.csv"
 FIELDS = ["filename", "cert_id", "side", "catalog", "brand", "subject", "source_number",
-          "label_status", "reason", "expected_print_id", "art_family", "split"]
+          "label_status", "reason", "expected_print_id", "art_family", "split", "source_exposed"]
 LANGUAGES = {"JAPANESE": "japanese", "SIMPLIFIED CHINESE": "zh-hans",
              "TRADITIONAL CHINESE": "zh-hant", "GERMAN": "german", "FRENCH": "french",
              "ITALIAN": "italian", "SPANISH": "spanish", "ENGLISH": "english",
@@ -235,7 +235,7 @@ def create(args):
             raise ValueError("Inconsistent metadata across card sides: "+r["cert_id"])
         result.append(dict(filename=r["filename"], cert_id=r["cert_id"], side=match[2], catalog=lang, brand=r["brand"],
                            subject=r["subject"], source_number=r["card_number"], label_status=status, reason=reason,
-                           expected_print_id=print_id, art_family=group, split=""))
+                           expected_print_id=print_id, art_family=group, split="", source_exposed=r["cert_id"] in exposed_certs))
     if len(result) != 52092 or len({r["filename"] for r in result}) != len(result) or len(cert_labels) != 26046:
         raise ValueError("Unexpected archive manifest size or repeated source filename")
     for r in result:

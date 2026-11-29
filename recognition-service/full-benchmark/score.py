@@ -1,16 +1,29 @@
-"""Compare two frozen policies over a complete archive, separating fronts, backs and controls."""
+"""Score the paired scan results and their predeclared review-only projection."""
 import argparse
 import csv
 import json
+import re
+from label_map import Families
 from collections import Counter, defaultdict
 from contextlib import ExitStack
 from pathlib import Path
+import sys
 
-POLICIES = ("baseline", "candidate")
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from app.cardcorpus import REVIEW_VERSION, review_only_result
+
+POLICIES = ("baseline", "candidate", "review_only")
 METRICS = ("first_exact", "in_five", "accepted", "accepted_exact", "accepted_wrong",
            "abstained", "abstained_first_exact", "has_suggestion", "wrong_language_first",
            "back_detected", "error")
 ROW_FIELDS = ("first_id", "first_quality", "outcome", "exact_rank", "all_ids")
+
+
+def review_only(baseline, candidate):
+    """Keep the updated print ranking but retain the original confidence decision."""
+    if baseline is None or candidate is None:
+        return None
+    return review_only_result(baseline, candidate)
 
 
 def evaluate(label, response):
@@ -55,26 +68,32 @@ def percentage(n, d):
 class Group:
     def __init__(self):
         self.counts = {name: Counter() for name in POLICIES}
-        self.paired = Counter()
-        self.print_scores = defaultdict(lambda: [0, 0, 0])
+        self.paired = {policy: Counter() for policy in POLICIES[1:]}
+        self.print_scores = defaultdict(lambda: [0] * (1+len(POLICIES)))
         self.families = set()
 
     def add(self, label, classification, by_policy):
         for policy in POLICIES:
             self.counts[policy].update(by_policy[policy])
-        baseline, candidate = (by_policy[name] for name in POLICIES)
-        for metric in ("first_exact", "accepted_exact", "accepted_wrong", "in_five"):
-            if baseline[metric] != candidate[metric]:
-                self.paired[metric+("_gained" if candidate[metric] else "_lost")] += 1
+        baseline = by_policy["baseline"]
+        for policy in POLICIES[1:]:
+            for metric in ("first_exact", "accepted_exact", "accepted_wrong", "in_five"):
+                if baseline[metric] != by_policy[policy][metric]:
+                    direction = "_gained" if by_policy[policy][metric] else "_lost"
+                    self.paired[policy][metric+direction] += 1
         if classification == "mapped_front":
             values = self.print_scores[label["expected_print_id"]]
             values[0] += 1
-            values[1] += baseline["first_exact"]
-            values[2] += candidate["first_exact"]
+            for i, policy in enumerate(POLICIES, 1):
+                values[i] += by_policy[policy]["first_exact"]
             self.families.add(label["art_family"])
 
     def result(self, classification):
-        result = {"files": self.counts["baseline"]["n"], "paired_changes": dict(sorted(self.paired.items()))}
+        result = {
+            "files": self.counts["baseline"]["n"],
+            "paired_changes": dict(sorted(self.paired["candidate"].items())),
+            "review_only_paired_changes": dict(sorted(self.paired["review_only"].items())),
+        }
         for i, policy in enumerate(POLICIES, 1):
             c = self.counts[policy]
             result[policy] = d = {key: c[key] for key in METRICS}
@@ -106,6 +125,45 @@ def paths(requested):
     return files
 
 
+def reconcile_input_hashes(labels, paths_to_read):
+    """Read only file names and image-byte hashes to close cross-split duplicate paths."""
+    connected = Families()
+    first_group = {}
+    associations = defaultdict(set)
+    exposed_unknown = set()
+    seen = set()
+    for path in paths_to_read:
+        with path.open(encoding="utf-8") as fh:
+            for line in fh:
+                row = json.loads(line)
+                filename, digest = row["filename"], row.get("sha256")
+                if filename not in labels or filename in seen:
+                    raise ValueError("Unexpected or duplicate prediction: "+filename)
+                if not isinstance(digest, str) or re.fullmatch(r"[0-9a-f]{64}", digest) is None:
+                    raise ValueError("Missing or invalid source image hash: "+filename)
+                seen.add(filename)
+                label = labels[filename]
+                family = label["art_family"]
+                if not family and str(label.get("source_exposed", "")).lower() == "true":
+                    family = "exposed-cert:"+label["cert_id"]
+                    exposed_unknown.add(family)
+                if not family:
+                    continue
+                connected.link(family, first_group.setdefault(digest, family))
+                if label["side"] == "front" and label["label_status"] in {"mapped", "outside"}:
+                    # Multiple print labels on exactly the same face cannot all be correct.
+                    identity = label["expected_print_id"] if label["label_status"] == "mapped" else "outside"
+                    associations[digest].add(identity)
+    development_roots = {connected.find(label["art_family"]) for label in labels.values()
+                         if label["art_family"] and label["split"] == "development"}
+    development_roots.update(connected.find(key) for key in exposed_unknown)
+    moved = {label["art_family"] for label in labels.values()
+             if label["art_family"] and label["split"] == "protected"
+             and connected.find(label["art_family"]) in development_roots}
+    conflicting = {digest for digest, ids in associations.items() if len(ids) > 1}
+    return moved, conflicting, seen
+
+
 def score(args):
     with args.labels.open(encoding="utf-8-sig", newline="") as fh:
         label_rows = list(csv.DictReader(fh))
@@ -117,7 +175,10 @@ def score(args):
     known = Counter()
     status_reasons = Counter()
     paths_to_read = paths(args.predictions)
-    columns = ["filename", "side", "catalog", "split", "label_status", "reason", "expected_print_id", "art_family", "sha256"]
+    moved, conflicting, roster = reconcile_input_hashes(labels, paths_to_read)
+    if len(roster) != len(labels) and not args.allow_partial:
+        raise ValueError(f"Missing predictions: {len(labels)-len(roster)} of {len(labels)} files")
+    columns = ["filename", "side", "catalog", "split", "label_status", "reason", "expected_print_id", "art_family", "manifest_split", "manifest_label_status", "sha256"]
     columns += [p+"_"+field for p in POLICIES for field in ROW_FIELDS]
     with ExitStack() as files:
         writer = None
@@ -133,13 +194,20 @@ def score(args):
                     if name in seen or name not in labels:
                         raise ValueError("Unexpected or duplicate prediction: "+name)
                     seen.add(name)
-                    label = labels[name]
+                    original = labels[name]
+                    label = original.copy()
+                    if label["art_family"] in moved:
+                        label["split"] = "development"
+                    if label["side"] == "front" and r["sha256"] in conflicting:
+                        label.update(split="unscored", label_status="unmapped", reason="contradictory_labels_for_identical_pixels")
                     classification = "back" if label["side"] == "back" else label["label_status"]+"_front"
                     row = {field: label[field] for field in columns[:8]}
-                    row["sha256"] = r.get("sha256", "")
+                    row.update(sha256=r["sha256"], manifest_split=original["split"], manifest_label_status=original["label_status"])
                     by_policy = {}
-                    for policy in POLICIES:
-                        by_policy[policy], detail = evaluate(label, r[policy])
+                    policies = {key: r[key] for key in ("baseline", "candidate")}
+                    policies["review_only"] = review_only(policies["baseline"], policies["candidate"])
+                    for policy, response in policies.items():
+                        by_policy[policy], detail = evaluate(label, response)
                         row.update(zip((policy+"_"+field for field in ROW_FIELDS), detail))
                     # Keep unknown labels and all backs in reporting independently of print scores.
                     for where, lang in {
@@ -157,6 +225,10 @@ def score(args):
     report = {
         "complete": len(seen) == len(labels), "manifest_files": len(labels),
         "predicted_files": len(seen), "missing_files": len(labels)-len(seen),
+        "review_only_policy": REVIEW_VERSION,
+        "review_only_definition": "The baseline acceptance decision is retained. Changed suggestions on unresolved scans receive language_review. Already accepted results stay intact.",
+        "pixel_duplicate_audit": {"protected_families_moved_to_development": sorted(moved),
+                                  "contradictory_front_hashes_unscored": sorted(conflicting)},
         "counts": dict(sorted(known.items())), "front_label_reasons": dict(sorted(status_reasons.items())),
         "groups": {},
     }

@@ -9,6 +9,7 @@ from pathlib import Path
 
 MODEL_REVISION = "7023a525f30e7f5c09a7d0f74a0aeabc3a0167be"
 CHALLENGER_VERSION = "linked-print-evidence-v1"
+REVIEW_VERSION = "linked-print-review-v1"
 MANIFEST_SHA256 = "1027e930313a470ed4c5e5de9872af243f70adaaa3897f29c670083a52170d7c"
 
 
@@ -53,8 +54,10 @@ class CardCorpus:
         return image, raw
 
     def identify(self, data: bytes):
-        if os.environ.get("STACKR_CARDCORPUS_PRINT_POLICY") == CHALLENGER_VERSION:
-            return self.identify_pair(data)[1]
+        policy = os.environ.get("STACKR_CARDCORPUS_PRINT_POLICY")
+        if policy in (CHALLENGER_VERSION, REVIEW_VERSION):
+            baseline, candidate = self.identify_pair(data)
+            return review_only_result(baseline, candidate) if policy == REVIEW_VERSION else candidate
         _, raw = self._scan(data, fingerprints=False)
         return self._baseline(raw["cards"])
 
@@ -150,6 +153,17 @@ class CardCorpus:
                 if marked(text, reader.marks, reader.joined_marks):
                     mark = text
         return choose_translation(card, baseline, eligible, mark, reader.codes if reader else {})
+
+
+def review_only_result(baseline, candidate):
+    """Reorder review suggestions while preserving every baseline acceptance decision."""
+    if baseline["status"] != "unresolved":
+        return baseline
+    original = [c["printId"] for c in baseline["candidates"]]
+    revised = [c["printId"] for c in candidate["candidates"]]
+    if original == revised:
+        return baseline
+    return {**baseline, "quality": "language_review", "candidates": candidate["candidates"]}
 
 
 def number_key(value):
