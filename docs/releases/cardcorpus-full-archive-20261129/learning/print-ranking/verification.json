@@ -1,0 +1,403 @@
+{
+  "artifacts": [
+    {
+      "created_at": "2026-11-29T22:17:44Z",
+      "expires_at": "2026-12-29T22:17:43Z",
+      "id": 15332730149,
+      "name": "print-rank-0",
+      "size_in_bytes": 16668,
+      "source_commit": "0f504812a41d61685bfba23db90ec9a563aaa006",
+      "workflow_run_id": 46316278060,
+      "zip_sha256": "7ef7ac8cba02c3c18da28dc15fa9871abe6e2ed8c2736a804a451b22060699eb"
+    },
+    {
+      "created_at": "2026-11-29T22:27:42Z",
+      "expires_at": "2026-12-29T22:27:42Z",
+      "id": 15332667047,
+      "name": "print-rank-4",
+      "size_in_bytes": 16004,
+      "source_commit": "0f504812a41d61685bfba23db90ec9a563aaa006",
+      "workflow_run_id": 46316278060,
+      "zip_sha256": "65637a24355ab034f8f871c2d21a0cb60246c1e656dba7edb40e525084006919"
+    },
+    {
+      "created_at": "2026-11-29T22:25:24Z",
+      "expires_at": "2026-12-29T22:25:24Z",
+      "id": 15332635940,
+      "name": "print-rank-1",
+      "size_in_bytes": 17652,
+      "source_commit": "0f504812a41d61685bfba23db90ec9a563aaa006",
+      "workflow_run_id": 46316278060,
+      "zip_sha256": "e4f350a9ac3cfdeb6f8787922ee2606578496760ba868bf30040e5579d2d6028"
+    },
+    {
+      "created_at": "2026-11-29T22:25:56Z",
+      "expires_at": "2026-12-29T22:25:55Z",
+      "id": 15332542067,
+      "name": "print-rank-2",
+      "size_in_bytes": 13322,
+      "source_commit": "0f504812a41d61685bfba23db90ec9a563aaa006",
+      "workflow_run_id": 46316278060,
+      "zip_sha256": "5bf90f689375aceb9261ffb9dda01e91c8221927a0f72ea54a9322fefa210903"
+    },
+    {
+      "created_at": "2026-11-29T22:18:59Z",
+      "expires_at": "2026-12-29T22:18:59Z",
+      "id": 15332530824,
+      "name": "print-rank-9",
+      "size_in_bytes": 18232,
+      "source_commit": "0f504812a41d61685bfba23db90ec9a563aaa006",
+      "workflow_run_id": 46316278060,
+      "zip_sha256": "d355eede5c702ab98304c2a8510659cbc834c469e490419450e42f6bd8e158eb"
+    },
+    {
+      "created_at": "2026-11-29T22:27:54Z",
+      "expires_at": "2027-02-27T22:10:27Z",
+      "id": 15332348038,
+      "name": "print-ranking-results",
+      "size_in_bytes": 84569,
+      "source_commit": "0f504812a41d61685bfba23db90ec9a563aaa006",
+      "workflow_run_id": 46316278060,
+      "zip_sha256": "e76919657ac8028fa8b8c32d8c9071d88ccf595ba2a5c7f5cf4ca07ae00c6028"
+    },
+    {
+      "created_at": "2026-11-29T22:26:29Z",
+      "expires_at": "2026-12-29T22:26:29Z",
+      "id": 15332322843,
+      "name": "print-rank-5",
+      "size_in_bytes": 12998,
+      "source_commit": "0f504812a41d61685bfba23db90ec9a563aaa006",
+      "workflow_run_id": 46316278060,
+      "zip_sha256": "294909fbcbf820d1e409733746a789d4ea670252f869d59b6e27994df14d0806"
+    },
+    {
+      "created_at": "2026-11-29T22:26:19Z",
+      "expires_at": "2026-12-29T22:26:18Z",
+      "id": 15332278557,
+      "name": "print-rank-7",
+      "size_in_bytes": 14614,
+      "source_commit": "0f504812a41d61685bfba23db90ec9a563aaa006",
+      "workflow_run_id": 46316278060,
+      "zip_sha256": "90a12369374581f82aa8f45067418a4fa5660c3e13e1d092efc841aeb56871bd"
+    },
+    {
+      "created_at": "2026-11-29T22:17:38Z",
+      "expires_at": "2026-12-29T22:17:37Z",
+      "id": 15332257013,
+      "name": "print-rank-11",
+      "size_in_bytes": 17399,
+      "source_commit": "0f504812a41d61685bfba23db90ec9a563aaa006",
+      "workflow_run_id": 46316278060,
+      "zip_sha256": "c9443da15669d24f98d8b5c12c4673b1349b8b84c2b7123d770422adb681a140"
+    },
+    {
+      "created_at": "2026-11-29T22:19:24Z",
+      "expires_at": "2026-12-29T22:19:23Z",
+      "id": 15332217718,
+      "name": "print-rank-3",
+      "size_in_bytes": 15623,
+      "source_commit": "0f504812a41d61685bfba23db90ec9a563aaa006",
+      "workflow_run_id": 46316278060,
+      "zip_sha256": "c1c621e8eff6ca2ba39287e3ef062c0f23f8be321cc67b083f9428a8d1d89efb"
+    },
+    {
+      "created_at": "2026-11-29T22:18:22Z",
+      "expires_at": "2026-12-29T22:18:21Z",
+      "id": 15332039404,
+      "name": "print-rank-8",
+      "size_in_bytes": 15495,
+      "source_commit": "0f504812a41d61685bfba23db90ec9a563aaa006",
+      "workflow_run_id": 46316278060,
+      "zip_sha256": "f45797307002ad8053e1addfbc85124f53720afe2455b15f0abf68d85b369f77"
+    },
+    {
+      "created_at": "2026-11-29T22:26:03Z",
+      "expires_at": "2026-12-29T22:26:02Z",
+      "id": 15331934246,
+      "name": "print-rank-10",
+      "size_in_bytes": 16676,
+      "source_commit": "0f504812a41d61685bfba23db90ec9a563aaa006",
+      "workflow_run_id": 46316278060,
+      "zip_sha256": "4cdc690c70751e2508b6dc7e96293951767c6e1f00f92921c06c4d937a2d2736"
+    },
+    {
+      "created_at": "2026-11-29T22:26:06Z",
+      "expires_at": "2026-12-29T22:26:06Z",
+      "id": 15331774463,
+      "name": "print-rank-6",
+      "size_in_bytes": 11422,
+      "source_commit": "0f504812a41d61685bfba23db90ec9a563aaa006",
+      "workflow_run_id": 46316278060,
+      "zip_sha256": "acba1b7d9a90c8666a08b36240a6050ccdc7f120e1eda2dee4e123bcd784cb39"
+    }
+  ],
+  "changed_suggestions": [
+    {
+      "expected_print_id": "english/neo-discovery/32",
+      "filename": "100008376_front.jpg",
+      "previous_first": "italian/neo-discovery/32",
+      "updated_first": "english/neo-discovery/32"
+    },
+    {
+      "expected_print_id": "english/lost-origin/tg10",
+      "filename": "100013340_front.jpg",
+      "previous_first": "german/lost-origin/tg10",
+      "updated_first": "english/lost-origin/tg10"
+    },
+    {
+      "expected_print_id": "english/team-rocket/9",
+      "filename": "100017010_front.jpg",
+      "previous_first": "french/team-rocket/9",
+      "updated_first": "english/team-rocket/9"
+    },
+    {
+      "expected_print_id": "english/base-set/14",
+      "filename": "100017025_front.jpg",
+      "previous_first": "german/base-set/14",
+      "updated_first": "english/base-set/14"
+    },
+    {
+      "expected_print_id": "english/neo-discovery/60",
+      "filename": "100039544_front.jpg",
+      "previous_first": "italian/neo-discovery/60",
+      "updated_first": "english/neo-discovery/60"
+    },
+    {
+      "expected_print_id": "english/neo-genesis/39",
+      "filename": "100039590_front.jpg",
+      "previous_first": "french/neo-genesis/39",
+      "updated_first": "english/neo-genesis/39"
+    },
+    {
+      "expected_print_id": "english/evolutions/42",
+      "filename": "100039637_front.jpg",
+      "previous_first": "italian/evolutions/42",
+      "updated_first": "english/evolutions/42"
+    },
+    {
+      "expected_print_id": "english/base-set/10",
+      "filename": "100040928_front.jpg",
+      "previous_first": "spanish/base-set/10",
+      "updated_first": "english/base-set/10"
+    },
+    {
+      "expected_print_id": "english/ancient-origins/90",
+      "filename": "100091307_front.jpg",
+      "previous_first": "russian/ancient-origins/90",
+      "updated_first": "english/ancient-origins/90"
+    },
+    {
+      "expected_print_id": "english/breakthrough/64",
+      "filename": "100091309_front.jpg",
+      "previous_first": "russian/breakthrough/64",
+      "updated_first": "english/breakthrough/64"
+    },
+    {
+      "expected_print_id": "english/base-set/14",
+      "filename": "100091548_front.jpg",
+      "previous_first": "german/base-set/14",
+      "updated_first": "english/base-set/14"
+    },
+    {
+      "expected_print_id": "english/team-rocket/3",
+      "filename": "100091551_front.jpg",
+      "previous_first": "french/team-rocket/3",
+      "updated_first": "english/team-rocket/3"
+    },
+    {
+      "expected_print_id": "english/team-rocket/3",
+      "filename": "100091552_front.jpg",
+      "previous_first": "german/team-rocket/3",
+      "updated_first": "english/team-rocket/3"
+    },
+    {
+      "expected_print_id": "english/team-rocket/9",
+      "filename": "100091617_front.jpg",
+      "previous_first": "french/team-rocket/9",
+      "updated_first": "english/team-rocket/9"
+    },
+    {
+      "expected_print_id": "english/ex-holon-phantoms/9",
+      "filename": "100091663_front.jpg",
+      "previous_first": "german/ex-holon-phantoms/9",
+      "updated_first": "english/ex-holon-phantoms/9"
+    }
+  ],
+  "cohort": {
+    "fixed_cases": 970,
+    "original_partition": "development only",
+    "overlap": 56,
+    "target_misses": 74,
+    "unique_source_payloads": 988
+  },
+  "files": {
+    "inputs.csv": {
+      "bytes": 83186,
+      "sha256": "3b5986a8ff72742249015e58396e7f86ad22e93b9ee1e322ab4a725e46e3fdbc"
+    },
+    "printing-replay.csv.gz": {
+      "bytes": 85637,
+      "sha256": "317bf8777062d93903ac783e20f49dd0d73c5320e977439f50c7df8a7814eb99"
+    },
+    "replay-decisions.jsonl.gz": {
+      "bytes": 196234,
+      "sha256": "c9b830faac013eac93565fa1063c182c86ef59f911dcee5194c200b662aa81bb"
+    },
+    "result.json": {
+      "bytes": 2356,
+      "sha256": "d0de2e068cbda220025fc3b99f73cec10d3a70a236d768860c01afde40f5c2cc"
+    }
+  },
+  "limitations": [
+    "Development-selected cases; no held-out generalisation claim.",
+    "No physical Ricoh scanner was exercised.",
+    "No live service or installed app was deployed or verified.",
+    "The source default remains the baseline; the experiment stays opt-in."
+  ],
+  "model_revision": "7023a525f30e7f5c09a7d0f74a0aeabc3a0167be",
+  "per_language": {
+    "english": {
+      "fixed": 15,
+      "lost": 0,
+      "previous_exact": 519,
+      "scans": 603,
+      "updated_exact": 534
+    },
+    "german": {
+      "fixed": 0,
+      "lost": 0,
+      "previous_exact": 1,
+      "scans": 1,
+      "updated_exact": 1
+    },
+    "japanese": {
+      "fixed": 0,
+      "lost": 0,
+      "previous_exact": 374,
+      "scans": 382,
+      "updated_exact": 374
+    },
+    "zh-hans": {
+      "fixed": 0,
+      "lost": 0,
+      "previous_exact": 1,
+      "scans": 2,
+      "updated_exact": 1
+    }
+  },
+  "policy_comparison": {
+    "default_policy_changed": false,
+    "previous": "linked-print-evidence-v1",
+    "updated": "text-review-rank-v2"
+  },
+  "run": {
+    "completed_by": "2026-11-29T22:27:56Z",
+    "conclusion": "success",
+    "id": 46316278060,
+    "source_commit": "0f504812a41d61685bfba23db90ec9a563aaa006",
+    "started_at": "2026-11-29T22:10:27Z",
+    "status": "completed",
+    "url": "https://github.com/tberridge86/Stackr/actions/runs/46316278060"
+  },
+  "runtime_by_job": [
+    {
+      "job": "replay (11)",
+      "job_id": 141513771340,
+      "leptonica_version": "1.82.0",
+      "python_version": "3.12.16",
+      "tesseract_version": "5.3.4"
+    },
+    {
+      "job": "replay (0)",
+      "job_id": 141513771527,
+      "leptonica_version": "1.82.0",
+      "python_version": "3.12.16",
+      "tesseract_version": "5.3.4"
+    },
+    {
+      "job": "replay (3)",
+      "job_id": 141513771548,
+      "leptonica_version": "1.82.0",
+      "python_version": "3.12.16",
+      "tesseract_version": "5.3.4"
+    },
+    {
+      "job": "replay (1)",
+      "job_id": 141513771557,
+      "leptonica_version": "1.82.0",
+      "python_version": "3.12.16",
+      "tesseract_version": "5.3.4"
+    },
+    {
+      "job": "replay (4)",
+      "job_id": 141513771563,
+      "leptonica_version": "1.82.0",
+      "python_version": "3.12.16",
+      "tesseract_version": "5.3.4"
+    },
+    {
+      "job": "replay (5)",
+      "job_id": 141513771565,
+      "leptonica_version": "1.82.0",
+      "python_version": "3.12.16",
+      "tesseract_version": "5.3.4"
+    },
+    {
+      "job": "replay (8)",
+      "job_id": 141513771571,
+      "leptonica_version": "1.82.0",
+      "python_version": "3.12.16",
+      "tesseract_version": "5.3.4"
+    },
+    {
+      "job": "replay (2)",
+      "job_id": 141513771573,
+      "leptonica_version": "1.82.0",
+      "python_version": "3.12.16",
+      "tesseract_version": "5.3.4"
+    },
+    {
+      "job": "replay (9)",
+      "job_id": 141513771585,
+      "leptonica_version": "1.82.0",
+      "python_version": "3.12.16",
+      "tesseract_version": "5.3.4"
+    },
+    {
+      "job": "replay (10)",
+      "job_id": 141513771594,
+      "leptonica_version": "1.82.0",
+      "python_version": "3.12.16",
+      "tesseract_version": "5.3.4"
+    },
+    {
+      "job": "replay (7)",
+      "job_id": 141513771630,
+      "leptonica_version": "1.82.0",
+      "python_version": "3.12.16",
+      "tesseract_version": "5.3.4"
+    },
+    {
+      "job": "replay (6)",
+      "job_id": 141513771694,
+      "leptonica_version": "1.82.0",
+      "python_version": "3.12.16",
+      "tesseract_version": "5.3.4"
+    }
+  ],
+  "verification": {
+    "aggregate_replay_equal_to_official": true,
+    "all_shortlist_candidate_fields_preserved": true,
+    "all_statuses_preserved": true,
+    "all_strong_response_fields_preserved": true,
+    "decision_hashes_equal_frozen_roster": true,
+    "distinct_sha256_decisions": 988,
+    "empty_shortlists": 2,
+    "official_zip_digests_matched": 13,
+    "ordered_worker_rosters_matched": 12,
+    "per_image_replay_equal_to_official": true,
+    "roster_equals_fixed_cases_union_target_misses": true,
+    "strong_responses": 467
+  },
+  "verified_at_utc": "2026-11-29T22:29:51.965410+00:00"
+}

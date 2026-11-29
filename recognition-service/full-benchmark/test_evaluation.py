@@ -83,6 +83,36 @@ class ScoreTests(unittest.TestCase):
         self.assertEqual(conflicts, {"a"*64})
         self.assertEqual(len(seen), 8)
 
+    def test_familyless_front_identity_conflicts_are_unscored(self):
+        for status in ("mapped", "outside"):
+            with self.subTest(familyless_status=status), tempfile.TemporaryDirectory() as temp:
+                base = Path(temp)
+                labels, predictions = base/"labels.csv", base/"predictions.jsonl"
+                rows = [
+                    {**self.label, "filename":"1_front.jpg", "art_family":"", "split":"unscored",
+                     "label_status":status, "expected_print_id":"english/fossil/2" if status == "mapped" else "",
+                     "reason":"set_number_subject" if status == "mapped" else "non_tcg_brand"},
+                    {**self.label, "filename":"2_front.jpg", "art_family":"protected-family",
+                     "split":"protected", "reason":"set_number_subject"},
+                ]
+                with labels.open("w", newline="") as f:
+                    writer = csv.DictWriter(f, fieldnames=FIELDS)
+                    writer.writeheader()
+                    writer.writerows(rows)
+                predictions.write_text("".join(json.dumps({
+                    "filename":row["filename"], "sha256":"a"*64,
+                    "baseline":self.response, "candidate":self.response,
+                })+"\n" for row in rows))
+                moved, conflicts, seen = reconcile_input_hashes({r["filename"]:r for r in rows}, [predictions])
+                self.assertEqual(moved, set())
+                self.assertEqual(conflicts, {"a"*64})
+                self.assertEqual(len(seen), 2)
+                report = score(SimpleNamespace(labels=labels, predictions=[[predictions]],
+                    output=base/"report.json", rows=None, allow_partial=False))
+                self.assertEqual(report["counts"], {"unmapped_front":2})
+                self.assertEqual(report["front_label_reasons"], {"contradictory_labels_for_identical_pixels":2})
+                self.assertNotIn("protected", report["groups"])
+
     def test_review_only_keeps_ranking_and_baseline_strength(self):
         baseline = {**self.response, "candidates":[{"printId":"french/fossil/1"},{"printId":"english/fossil/1"}]}
         promoted = {**self.response, "status":"candidate", "quality":"sure", "candidates":list(reversed(baseline["candidates"]))}

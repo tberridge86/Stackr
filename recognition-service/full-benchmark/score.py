@@ -143,6 +143,10 @@ def reconcile_input_hashes(labels, paths_to_read):
                     raise ValueError("Missing or invalid source image hash: "+filename)
                 seen.add(filename)
                 label = labels[filename]
+                if label["side"] == "front" and label["label_status"] in {"mapped", "outside"}:
+                    # Identity conflicts must also include prints without a linked art family.
+                    identity = label["expected_print_id"] if label["label_status"] == "mapped" else "outside"
+                    associations[digest].add(identity)
                 family = label["art_family"]
                 if not family and str(label.get("source_exposed", "")).lower() == "true":
                     family = "exposed-cert:"+label["cert_id"]
@@ -150,10 +154,6 @@ def reconcile_input_hashes(labels, paths_to_read):
                 if not family:
                     continue
                 connected.link(family, first_group.setdefault(digest, family))
-                if label["side"] == "front" and label["label_status"] in {"mapped", "outside"}:
-                    # Multiple print labels on exactly the same face cannot all be correct.
-                    identity = label["expected_print_id"] if label["label_status"] == "mapped" else "outside"
-                    associations[digest].add(identity)
     development_roots = {connected.find(label["art_family"]) for label in labels.values()
                          if label["art_family"] and label["split"] == "development"}
     development_roots.update(connected.find(key) for key in exposed_unknown)
