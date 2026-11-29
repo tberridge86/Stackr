@@ -7,6 +7,7 @@ const OWNER = '11111111-1111-4111-8111-111111111111';
 const OTHER = '22222222-2222-4222-8222-222222222222';
 const MODEL = 'siglip2_vision_256_768';
 const INDEX = 'siglip2-vision-256-768-r3f9f96cb-full-48011-v1';
+const CARDCORPUS_MODEL = '7023a525f30e7f5c09a7d0f74a0aeabc3a0167be';
 const SERVICE_TOKEN = 'private-service-token-that-must-not-leak';
 const IMAGE = Buffer.from('private-test-image-bytes');
 const ENV = {
@@ -152,16 +153,32 @@ test('upstream HTTP and malformed JSON failures do not leak service details', as
   }
 });
 
-test('CardCorpus verifies owner access independently of SigLIP and rejects invalid uploads', async (t) => {
+test('CardCorpus proves its pinned model is ready before exposing owner access', async (t) => {
   let serviceCalls = 0;
-  const app = await setup(t, { fetchImpl: async () => { serviceCalls++; return upstream(valid()); } });
-  assert.deepEqual((await app.request('/cardcorpus/access', { method: 'GET' })).body, { ownerId: OWNER });
+  const app = await setup(t, { fetchImpl: async (url, options) => {
+    serviceCalls++;
+    assert.equal(url, 'https://recognition.example.invalid/v1/owner-recognition/cardcorpus/ready');
+    assert.equal(options.headers.Authorization, 'Bearer ' + SERVICE_TOKEN);
+    return upstream({ status: 'ready', ready: true, provider: 'cardcorpus', modelRevision: CARDCORPUS_MODEL });
+  } });
+  assert.deepEqual((await app.request('/cardcorpus/access', { method: 'GET' })).body,
+    { ownerId: OWNER, modelRevision: CARDCORPUS_MODEL });
   assert.equal((await app.request('/cardcorpus/access', { method: 'GET', token: 'other-access' })).status, 403);
   assert.equal((await app.request('/cardcorpus', { token: null })).status, 401);
   assert.equal((await app.request('/cardcorpus', { type: 'application/json' })).status, 415);
   assert.equal((await app.request('/cardcorpus', { body: Buffer.alloc(0) })).status, 400);
   assert.equal((await app.request('/cardcorpus', { body: Buffer.alloc(5 * 1024 * 1024 + 1) })).status, 413);
-  assert.equal(serviceCalls, 0);
+  assert.equal(serviceCalls, 1);
+});
+
+test('CardCorpus access fails closed for an absent or mismatched model', async (t) => {
+  let ready = { status: 'ready', ready: false, provider: 'cardcorpus', modelRevision: CARDCORPUS_MODEL };
+  const app = await setup(t, { fetchImpl: async () => upstream(ready) });
+  assert.equal((await app.request('/cardcorpus/access', { method: 'GET' })).status, 503);
+  ready = { status: 'ready', ready: true, provider: 'cardcorpus', modelRevision: 'wrong-revision' };
+  assert.equal((await app.request('/cardcorpus/access', { method: 'GET' })).status, 503);
+  ready = { error: 'missing volume' };
+  assert.equal((await app.request('/cardcorpus/access', { method: 'GET' })).status, 503);
 });
 
 test('CardCorpus forwards the image and returns review fields without a Stackr variant ID', async (t) => {
