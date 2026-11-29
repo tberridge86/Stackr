@@ -6,7 +6,7 @@ from unittest.mock import Mock, patch
 from fastapi.testclient import TestClient
 from PIL import Image
 
-from app.cardcorpus import CardCorpus, MODEL_REVISION
+from app.cardcorpus import CHALLENGER_VERSION, CardCorpus, MODEL_REVISION, number_key
 from app.owner_siglip import create_app
 
 
@@ -34,6 +34,58 @@ class CardCorpusTest(unittest.TestCase):
         for cards, why in [([], "no_card"), ([{}, {}], "multiple_cards")]:
             scanner.scan.return_value = {"cards": cards}
             self.assertEqual(model.identify(data.getvalue())["quality"], why)
+
+    def test_paired_read_uses_one_unrestricted_search_and_explicit_printed_evidence(self):
+        def row(lang, number="007/100"):
+            key = f"{lang}/example"
+            return {"print": f"{key}/7", "set": key, "name": "Example", "set_name": "Example set",
+                    "language": lang, "number": number, "sim": 0.93, "same_card": "linked", "artwork_group": "art"}
+
+        scanner = Mock()
+        model = CardCorpus(scanner)
+        data = BytesIO()
+        Image.new("RGB", (10, 14)).save(data, "PNG")
+        french, english = row("fr"), row("en")
+        card = {"quality": "printing_unclear", "candidates": [french], "quad": [[0,0], [9,0], [9,13], [0,13]],
+                "number_read": {"votes": 12, "text": "7/100"}, "language_guess": {"language": "en", "confidence": 0.95}}
+        scanner.scan.return_value = {"width": 10, "height": 14, "cards": [card]}
+        corner = scanner.corner_reader
+        corner.marks = {"EN": "en", "FR": "fr"}
+        corner.joined_marks = {}
+        corner.codes = {"en/example": "ABC EN", "fr/example": "ABC FR"}
+        corner.min_votes = 5
+        corner.read.return_value = {"votes": 11, "text": "ABC EN"}
+        # The optional upstream package is only needed to decode a new physical
+        # mark; basic owner service tests must also run without its model wheels.
+        marked = Mock(return_value=True)
+        with patch.object(model, "_siblings", return_value=[french, english]), \
+                patch.dict("sys.modules", {"cardcorpus_scanner.corner": Mock(marked=marked)}):
+            baseline, revised = model.identify_pair(data.getvalue())
+            scanner.scan.assert_called_once()
+            self.assertEqual(scanner.scan.call_args.kwargs["catalogs"], "all")
+            self.assertTrue(scanner.scan.call_args.kwargs["fingerprints"])
+            self.assertEqual(baseline["candidates"][0]["language"], "fr")
+            self.assertEqual(revised["candidates"][0]["language"], "en")
+            self.assertEqual(revised["status"], "candidate")
+            self.assertEqual([c["language"] for c in revised["candidates"]], ["en", "fr"])
+            with patch.dict(os.environ, {"STACKR_CARDCORPUS_PRINT_POLICY": CHALLENGER_VERSION}):
+                self.assertEqual(model.identify(data.getvalue()), revised)
+            with patch.dict(os.environ, {"STACKR_CARDCORPUS_PRINT_POLICY": ""}):
+                self.assertEqual(model.identify(data.getvalue()), baseline)
+            corner.read.return_value = {"votes": 0, "text": ""}
+            _, language_only = model.identify_pair(data.getvalue())
+            self.assertEqual(language_only["candidates"][0]["language"], "en")
+            self.assertEqual(language_only["status"], "unresolved")
+            corner.read.return_value = {"votes": 11, "text": "ABC EN"}
+            card["language_guess"]["language"] = "fr"
+            self.assertEqual(model.identify_pair(data.getvalue())[1], baseline)
+            card["number_read"]["text"] = "7/200"
+            self.assertEqual(model.identify_pair(data.getvalue())[1], baseline)
+            card["number_read"]["text"] = "7/100"
+            for printed in [None, "", "No.007"]:
+                french["number"] = printed
+                self.assertEqual(*model.identify_pair(data.getvalue()))
+            self.assertEqual(number_key("TG002/TG030"), "TG002/TG030")
 
     def test_offline_provider_stays_behind_owner_service_auth(self):
         env = {"STACKR_CARDCORPUS_DIRECTORY": "/test", "OWNER_SIGLIP_SERVICE_TOKEN": "x" * 32}
