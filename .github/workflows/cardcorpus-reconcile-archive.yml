@@ -1,0 +1,74 @@
+name: Reconcile existing CardCorpus scan results
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [agent/catalogue/cardcorpus-full-archive]
+    paths: [.github/workflows/cardcorpus-reconcile-archive.yml]
+
+permissions:
+  actions: read
+  contents: read
+
+# Join the original run's queue so all frozen image workers finish first.
+concurrency:
+  group: cardcorpus-full-archive-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  SOURCE_RUN: "46307671925"
+  SOURCE_SHA: a93ec72846bd823ba2974d8144e3946375875d3b
+  BENCH: recognition-service/full-benchmark
+
+jobs:
+  reconcile:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            recognition-service
+            docs/releases/cardcorpus-scan-20261129
+      - name: Verify source run and every individual worker artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$SOURCE_RUN" > "$RUNNER_TEMP/source-run.json"
+          gh api --paginate "repos/$GITHUB_REPOSITORY/actions/runs/$SOURCE_RUN/artifacts?per_page=100" --jq '.artifacts[] | {name,id,digest,expired}' > "$RUNNER_TEMP/artifacts.jsonl"
+          python3 - <<'PY'
+          import json, os, re
+          from pathlib import Path
+          temp = Path(os.environ["RUNNER_TEMP"])
+          run = json.loads((temp/"source-run.json").read_text())
+          assert run["id"] == int(os.environ["SOURCE_RUN"]) and run["head_sha"] == os.environ["SOURCE_SHA"]
+          assert run["head_repository"]["full_name"] == os.environ["GITHUB_REPOSITORY"]
+          expected = {f"index-{s}" for s in range(8)} | {f"scored-{s}-{p}" for s in range(8) for p in range(12)}
+          artifacts = [r for line in (temp/"artifacts.jsonl").read_text().splitlines() if (r := json.loads(line))["name"] in expected]
+          assert len(artifacts) == len(expected) and {r["name"] for r in artifacts} == expected
+          assert all(not r["expired"] and re.fullmatch(r"sha256:[0-9a-f]{64}", r["digest"]) for r in artifacts)
+          results = Path("results")
+          results.mkdir()
+          (results/"original-artifacts.json").write_text(json.dumps(sorted(artifacts, key=lambda a: a["name"]), indent=2)+"\n")
+          PY
+      - name: Download and verify the official ZIP digests
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 "$BENCH/download_scan_outputs.py" --artifacts results/original-artifacts.json --repo "$GITHUB_REPOSITORY" --dest "$RUNNER_TEMP"
+      - name: Match every decision to the separately audited source image
+        run: |
+          python3 "$BENCH/archive.py" metadata --dest "$RUNNER_TEMP/metadata.csv"
+          python3 "$BENCH/archive.py" catalogue --dest "$RUNNER_TEMP/cards.jsonl.gz"
+          python3 "$BENCH/label_map.py" --metadata "$RUNNER_TEMP/metadata.csv" --index "$RUNNER_TEMP/cards.jsonl.gz" --output "$RUNNER_TEMP/truth.csv"
+          python3 "$BENCH/reconcile_archive.py" --labels "$RUNNER_TEMP/truth.csv" --source-audit "$BENCH/source-audit.json" --parts "$RUNNER_TEMP/parts" --predictions "$RUNNER_TEMP/predictions" --output results --aliases "$BENCH/source-aliases.csv" --supplemental "$BENCH/supplemental.jsonl.gz"
+          cp "$BENCH/source-audit.json" "$BENCH/source-aliases.csv" results/
+          python3 "$BENCH/report_archive.py" results > results/README.md
+          cat results/README.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: full-archive-results
+          path: results/
+          if-no-files-found: error
+          retention-days: 90
+          overwrite: true

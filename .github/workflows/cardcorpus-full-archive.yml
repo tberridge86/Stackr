@@ -2,9 +2,6 @@ name: CardCorpus full physical-scan benchmark
 
 on:
   workflow_dispatch:
-  push:
-    branches: [agent/catalogue/cardcorpus-full-archive]
-    paths: [.github/workflows/cardcorpus-full-archive.yml]
 
 permissions:
   contents: read
@@ -102,16 +99,21 @@ jobs:
           pattern: scored-*
           merge-multiple: true
           path: ${{ runner.temp }}/predictions
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: index-*
+          merge-multiple: true
+          path: ${{ runner.temp }}/parts
       - name: Reconcile every source file and score protected families
         run: |
           mkdir results
           python3 "$BENCH/archive.py" metadata --dest "$RUNNER_TEMP/labels.csv"
           python3 "$BENCH/archive.py" catalogue --dest "$RUNNER_TEMP/cards.jsonl.gz"
           python3 "$BENCH/label_map.py" --metadata "$RUNNER_TEMP/labels.csv" --index "$RUNNER_TEMP/cards.jsonl.gz" --output "$RUNNER_TEMP/truth.csv" --exposed docs/releases/cardcorpus-scan-20261129/results.csv
-          gzip -dc "$RUNNER_TEMP"/predictions/*.jsonl.gz > "$RUNNER_TEMP/predictions.jsonl"
-          python3 "$BENCH/score.py" --labels "$RUNNER_TEMP/truth.csv" --predictions "$RUNNER_TEMP/predictions.jsonl" --output results/report.json --rows results/scans.csv
-          gzip -9 results/scans.csv
-          cat results/report.json >> "$GITHUB_STEP_SUMMARY"
+          python3 "$BENCH/reconcile_archive.py" --labels "$RUNNER_TEMP/truth.csv" --source-audit "$BENCH/source-audit.json" --aliases "$BENCH/source-aliases.csv" --parts "$RUNNER_TEMP/parts" --predictions "$RUNNER_TEMP/predictions" --output results
+          cp "$BENCH/source-audit.json" "$BENCH/source-aliases.csv" results/
+          python3 "$BENCH/report_archive.py" results > results/README.md
+          cat results/README.md >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: full-archive-results

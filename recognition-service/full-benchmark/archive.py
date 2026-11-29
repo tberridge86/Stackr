@@ -66,7 +66,7 @@ def index_shard(shard, dest, num_parts=12):
     download(url, archive, expected, (0, size, size))
     try:
         with tarfile.open(archive, "r:") as tar:
-            members = [(m.offset, m.name) for m in tar if m.isfile() and m.name.lower().endswith((".jpg", ".jpeg", ".png"))]
+            members = [(m.offset, m.name) for m in tar if m.isfile() and m.name.lower().endswith((".jpg", ".jpeg", ".png", ".webp"))]
         if not members or members[0][0]:
             raise ValueError("Unexpected archive layout")
         positions = [len(members) * i // num_parts for i in range(num_parts)] + [len(members)]

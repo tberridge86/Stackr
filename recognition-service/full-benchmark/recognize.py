@@ -31,7 +31,7 @@ def run(args):
     errors = 0
     with tarfile.open(args.archive, "r:") as archive, args.output.open("x", encoding="utf-8") as out:
         for member in archive:
-            if not member.isfile() or not member.name.lower().endswith((".jpg", ".jpeg", ".png")):
+            if not member.isfile() or not member.name.lower().endswith((".jpg", ".jpeg", ".png", ".webp")):
                 continue
             name = member.name
             if name in seen or member.size > 25_000_000:
