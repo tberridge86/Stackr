@@ -184,6 +184,7 @@ def create_app(engine_factory=OwnerSiglip.load):
     app = FastAPI(lifespan=lifespan, docs_url=None, redoc_url=None, openapi_url=None)
     app.state.engine = None
     gate = threading.Lock()
+    corpus_load = asyncio.Lock()
 
     @app.get("/health")
     async def health():
@@ -195,10 +196,34 @@ def create_app(engine_factory=OwnerSiglip.load):
             raise HTTPException(503, "not ready")
         return {"status": "ready", "ready": True, "modelVersion": MODEL_VERSION, "indexVersion": INDEX_VERSION}
 
-    async def identify_with(request: Request, *, corpus=False):
+    def authorize(request: Request):
         authorization = request.headers.get("authorization", "")
         if not hmac.compare_digest(authorization.encode(), ("Bearer " + app.state.token).encode()):
             raise HTTPException(401, "unauthorized")
+
+    async def cardcorpus_engine():
+        if not app.state.corpus_directory:
+            raise HTTPException(503, "CardCorpus is not configured")
+        if app.state.corpus is None:
+            async with corpus_load:
+                if app.state.corpus is None:
+                    from .cardcorpus import CardCorpus
+                    try:
+                        app.state.corpus = await run_in_threadpool(CardCorpus.load, app.state.corpus_directory)
+                    except Exception:
+                        raise HTTPException(503, "CardCorpus is unavailable") from None
+        return app.state.corpus
+
+    @app.get("/v1/owner-recognition/cardcorpus/ready")
+    async def cardcorpus_ready(request: Request):
+        authorize(request)
+        await cardcorpus_engine()
+        from .cardcorpus import MODEL_REVISION
+        return {"status": "ready", "ready": True, "provider": "cardcorpus",
+                "modelRevision": MODEL_REVISION}
+
+    async def identify_with(request: Request, *, corpus=False):
+        authorize(request)
         if request.headers.get("content-type", "").split(";", 1)[0].strip().lower() not in ("image/jpeg", "image/png"):
             raise HTTPException(415, "JPEG or PNG required")
         if not gate.acquire(blocking=False):
@@ -216,15 +241,7 @@ def create_app(engine_factory=OwnerSiglip.load):
                 raise HTTPException(408, "image upload timeout") from None
             engine = app.state.engine
             if corpus:
-                if not app.state.corpus_directory:
-                    raise HTTPException(503, "CardCorpus is not configured")
-                if app.state.corpus is None:
-                    from .cardcorpus import CardCorpus
-                    try:
-                        app.state.corpus = await run_in_threadpool(CardCorpus.load, app.state.corpus_directory)
-                    except Exception:
-                        raise HTTPException(503, "CardCorpus is unavailable") from None
-                engine = app.state.corpus
+                engine = await cardcorpus_engine()
             if engine is None:
                 raise HTTPException(503, "recognition unavailable")
             try:
