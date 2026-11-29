@@ -2,14 +2,17 @@
 from __future__ import annotations
 
 import hashlib
+from io import BytesIO
 import math
 import os
 import re
 from pathlib import Path
+import subprocess
 
 MODEL_REVISION = "7023a525f30e7f5c09a7d0f74a0aeabc3a0167be"
 CHALLENGER_VERSION = "linked-print-evidence-v1"
 REVIEW_VERSION = "linked-print-review-v1"
+RANK_VERSION = "text-review-rank-v2"
 MANIFEST_SHA256 = "1027e930313a470ed4c5e5de9872af243f70adaaa3897f29c670083a52170d7c"
 
 
@@ -55,6 +58,9 @@ class CardCorpus:
 
     def identify(self, data: bytes):
         policy = os.environ.get("STACKR_CARDCORPUS_PRINT_POLICY")
+        if policy == RANK_VERSION:
+            _, previous, evidence = self.identify_rank_context(data)
+            return rank_review_candidates(previous, evidence)
         if policy in (CHALLENGER_VERSION, REVIEW_VERSION):
             baseline, candidate = self.identify_pair(data)
             return review_only_result(baseline, candidate) if policy == REVIEW_VERSION else candidate
@@ -64,10 +70,42 @@ class CardCorpus:
     def identify_pair(self, data: bytes):
         """Frozen PR 471 and the challenger, from one unconstrained visual search."""
         image, raw = self._scan(data, fingerprints=True)
+        return self._pair_from_scan(image, raw)
+
+    def _pair_from_scan(self, image, raw):
         baseline = self._baseline(raw["cards"])
         if baseline["status"] != "unresolved" or not baseline["candidates"]:
             return baseline, baseline
         return baseline, self._review_translation(image, raw, baseline)
+
+    def identify_rank_context(self, data: bytes):
+        """Compute reusable rank evidence and both earlier responses with one visual search."""
+        image, raw = self._scan(data, fingerprints=True)
+        baseline, previous = self._pair_from_scan(image, raw)
+        return baseline, previous, self.rank_context_from_scan(image, raw, previous)
+
+    def rank_context_from_scan(self, image, raw, previous):
+        """Only the oriented card, its retrieved printings and pixel readers enter the ranker."""
+        candidates = previous["candidates"]
+        if previous["status"] != "unresolved" or len(candidates) < 2 or len(raw["cards"]) != 1:
+            return {}
+        card = raw["cards"][0]
+        retrieved = card["candidates"]
+        if not retrieved or candidates[0]["printId"] != retrieved[0].get("print"):
+            return {}  # A v1 correction already replaced the visual winner.
+        top = retrieved[0]
+        if not top.get("artwork_group") or not top.get("same_card"):
+            return {}
+        linked = {c["print"] for c in retrieved if c.get("print") and
+                  c.get("artwork_group") == top["artwork_group"] and c.get("same_card") == top["same_card"]}
+        if sum(c["printId"] in linked for c in candidates) < 2:
+            return {}
+        quad = [[x * image.width / raw["width"], y * image.height / raw["height"]] for x, y in card["quad"]]
+        crop = self.scanner.hires(image, quad)
+        hits, ocr = read_rules_words(crop)
+        return {"ranked_prints": [c["printId"] for c in candidates], "linked_prints": sorted(linked),
+                "language_guess": card.get("language_guess") or {}, "number_read": card.get("number_read") or {},
+                "word_hits": hits, "ocr": ocr}
 
     @staticmethod
     def _baseline(detected):
@@ -153,6 +191,84 @@ class CardCorpus:
                 if marked(text, reader.marks, reader.joined_marks):
                     mark = text
         return choose_translation(card, baseline, eligible, mark, reader.codes if reader else {})
+
+
+def read_rules_words(crop):
+    """Read the rules box inside the card, excluding the slab, foot and name bar."""
+    from cardcorpus_scanner.language import FUNCTION_WORDS, TEXT
+
+    x, y, width, height = TEXT
+    box = (round(crop.width * x), round(crop.height * y),
+           round(crop.width * (x + width)), round(crop.height * (y + height)))
+    image = BytesIO()
+    crop.crop(box).convert("L").save(image, format="PNG")
+    # The eng pack provides a Latin alphabet. Disable dictionaries so the English
+    # word lists from Tesseract cannot decide which printing to select.
+    command = ["tesseract", "stdin", "stdout", "-l", "eng", "--psm", "6",
+               "-c", "load_system_dawg=0", "-c", "load_freq_dawg=0", "tsv"]
+    try:
+        run = subprocess.run(command, input=image.getvalue(), stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+                             timeout=5, check=True, env={**os.environ, "OMP_THREAD_LIMIT": "1"})
+    except (OSError, subprocess.SubprocessError):
+        return {}, "unavailable"
+    words = set()
+    for line in run.stdout.decode("utf-8", errors="replace").splitlines()[1:]:
+        fields = line.split("\t", 11)
+        if len(fields) == 12 and fields[0] == "5" and float(fields[10]) >= 60:
+            words.update(re.findall(r"[^\W\d_]+(?:'[^\W\d_]+)?", fields[11].lower().replace("’", "'")))
+    # Card names, brand names and repeated tokens do not constitute language evidence.
+    words = {w for w in words if len(w) >= 3 and w not in {"pokemon", "pokémon"}}
+    return {lang: sorted(words & vocabulary) for lang, vocabulary in FUNCTION_WORDS.items()
+            if words & vocabulary}, "read"
+
+
+def rules_language(hits):
+    """Require independently readable vocabulary that distinguishes one of all supported languages."""
+    by_language = {lang: set(words) for lang, words in hits.items()}
+    ranked = sorted(by_language, key=lambda lang: len(by_language[lang]), reverse=True)
+    if not ranked:
+        return None
+    best = by_language[ranked[0]]
+    others = [by_language[lang] for lang in ranked[1:]]
+    if len(best) >= 3 and len(best.difference(*others)) >= 2 and len(best) >= 2 * max(map(len, others), default=0):
+        return ranked[0]
+    return None
+
+
+def rank_review_candidates(previous, evidence):
+    """Reorder existing suggestions only when independently read text distinguishes one print."""
+    candidates = previous["candidates"]
+    if (previous["status"] != "unresolved" or len(candidates) < 2
+            or evidence.get("ranked_prints") != [c["printId"] for c in candidates]):
+        return previous
+    top = candidates[0]
+    linked = set(evidence["linked_prints"])
+    near = [c for c in candidates if c["printId"] in linked and c["similarity"] >= top["similarity"] - 0.04]
+    guess = evidence["language_guess"]
+    number = evidence["number_read"]
+    printed = number_key(number.get("text")) if number.get("votes", 0) >= 10 else ""
+    language = rules_language(evidence["word_hits"])
+    if language:
+        if guess.get("confidence", 0) >= 0.90 and guess["language"] != language:
+            return previous
+    elif (printed and "/" in printed and printed != number_key(top["number"])
+          and guess.get("confidence", 0) >= 0.97):
+        # A trustworthy different collector fraction plus agreement from the
+        # image language classifier can distinguish re-numbered regional cards.
+        language = guess["language"]
+    else:
+        return previous
+    if language in {"es", "es-419"}:
+        return previous  # Neither reader distinguishes Spanish regions.
+    # A reliable collector reading vetoes an incompatible translation. Without
+    # a number read, the two printings must already agree on a non-empty number.
+    required_number = printed or number_key(top["number"])
+    eligible = [c for c in near if c["language"] == language and number_key(c["number"]) == required_number]
+    if not required_number or len(eligible) != 1 or eligible[0]["printId"] == top["printId"]:
+        return previous
+    best = eligible[0]
+    return {**previous, "quality": "language_review",
+            "candidates": [best, *(c for c in candidates if c["printId"] != best["printId"])]}
 
 
 def review_only_result(baseline, candidate):

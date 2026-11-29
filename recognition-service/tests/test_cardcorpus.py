@@ -6,7 +6,8 @@ from unittest.mock import Mock, patch
 from fastapi.testclient import TestClient
 from PIL import Image
 
-from app.cardcorpus import CHALLENGER_VERSION, REVIEW_VERSION, CardCorpus, MODEL_REVISION, number_key, review_only_result
+from app.cardcorpus import (CHALLENGER_VERSION, RANK_VERSION, REVIEW_VERSION, CardCorpus, MODEL_REVISION,
+                            number_key, rank_review_candidates, read_rules_words, review_only_result)
 from app.owner_siglip import create_app
 
 
@@ -102,6 +103,71 @@ class CardCorpusTest(unittest.TestCase):
         self.assertEqual(review_only_result(baseline, revised),
                          {"status": "unresolved", "quality": "language_review", "candidates": [b, a]})
         self.assertIs(review_only_result(revised, baseline), revised)
+
+    def test_text_ranker_replays_identically_from_single_scan_and_preserves_existing_policies(self):
+        detector = Mock()
+        model = CardCorpus(detector)
+        image = Image.new("RGB", (120, 180))
+        rows = [{"print": f"{lang}/demo/1", "set": f"{lang}/demo", "name": "Demo", "language": lang,
+                 "number": "1/20", "sim": .98-i/100, "artwork_group": "shared", "same_card": "linked"}
+                for i, lang in enumerate(("en", "fr", "it"))]
+        card = {"quad": [[5, 8], [55, 8], [55, 82], [5, 82]], "candidates": rows, "quality": "printing_unclear"}
+        raw = {"width": 60, "height": 90, "cards": [card]}
+        with patch.object(model, "_scan", return_value=(image, raw)) as scan, \
+                patch("app.cardcorpus.read_rules_words", return_value=({"fr": ["votre", "chaque", "adverse"]}, "read")) as ocr:
+            baseline, previous, evidence = model.identify_rank_context(b"photo")
+            self.assertEqual(baseline, previous)
+            scan.assert_called_once_with(b"photo", fingerprints=True)
+            detector.hires.assert_called_once_with(image, [[10, 16], [110, 16], [110, 164], [10, 164]])
+            replay = rank_review_candidates(previous, evidence)
+            self.assertEqual([c["language"] for c in replay["candidates"]], ["fr", "en", "it"])
+            self.assertEqual((replay["status"], replay["quality"]), ("unresolved", "language_review"))
+            with patch.dict(os.environ, {"STACKR_CARDCORPUS_PRINT_POLICY": RANK_VERSION}):
+                self.assertEqual(model.identify(b"photo"), replay)
+            ocr.reset_mock()
+            for policy in ("", CHALLENGER_VERSION, REVIEW_VERSION):
+                with patch.dict(os.environ, {"STACKR_CARDCORPUS_PRINT_POLICY": policy}):
+                    self.assertEqual(model.identify(b"photo"), previous)
+            card["quality"] = "sure"
+            with patch.dict(os.environ, {"STACKR_CARDCORPUS_PRINT_POLICY": RANK_VERSION}):
+                self.assertEqual(model.identify(b"photo"), {**previous, "quality": "sure", "status": "candidate"})
+            ocr.assert_not_called()
+
+    def test_ranking_requires_unambiguous_agreeing_evidence(self):
+        top = {"printId": "p1", "language": "fr", "number": "1/20", "similarity": .95}
+        other = {**top, "printId": "p2", "language": "en"}
+        prev = {"status": "unresolved", "quality": "unsure", "candidates": [top, other]}
+        evidence = {"ranked_prints": ["p1", "p2"], "linked_prints": ["p1", "p2"],
+                    "word_hits": {"en": ["the", "your", "damage"]}, "number_read": {}, "language_guess": {}}
+        self.assertEqual(rank_review_candidates(prev, evidence)["candidates"], [other, top])
+        for override in ({"ranked_prints": ["p2", "p1"]}, {"linked_prints": ["p1"]},
+                         {"word_hits": {"en": ["the", "your"]}},
+                         {"word_hits": {"en": ["the", "your", "damage"], "it": ["tuo", "carta"]}},
+                         {"number_read": {"text": "8/99", "votes": 12}},
+                         {"language_guess": {"language": "fr", "confidence": .96}}):
+            self.assertIs(rank_review_candidates(prev, {**evidence, **override}), prev)
+        same_language = {**other, "printId": "p3"}
+        ambiguous = {**prev, "candidates": [top, other, same_language]}
+        self.assertIs(rank_review_candidates(ambiguous, {**evidence, "linked_prints": ["p1", "p2", "p3"],
+                                                        "ranked_prints": ["p1", "p2", "p3"]}), ambiguous)
+        other["number"] = "8/99"
+        self.assertIs(rank_review_candidates(prev, evidence), prev)
+        number_support = {**evidence, "word_hits": {}, "number_read": {"text": "8/99", "votes": 12},
+                          "language_guess": {"language": "en", "confidence": .98}}
+        self.assertEqual(rank_review_candidates(prev, number_support)["candidates"], [other, top])
+        self.assertIs(rank_review_candidates(prev, {**number_support, "number_read": {"text": "No.8", "votes": 18}}), prev)
+
+    def test_rules_reader_uses_only_confident_words_in_lower_card_box(self):
+        language = Mock(TEXT=(0.1, 0.5, 0.8, 0.3), FUNCTION_WORDS={"en": {"the", "your", "damage", "pokémon"}})
+        header = "level\tpage_num\tblock_num\tpar_num\tline_num\tword_num\tleft\ttop\twidth\theight\tconf\ttext"
+        tsv = "\n".join([header] + [f"5\t1\t1\t1\t1\t1\t0\t0\t12\t8\t{c}\t{w}" for w,c in
+                                  [("THE", 99), ("The", 98), ("damage", 20), ("your", 95), ("Pokémon", 99)]])
+        with patch.dict("sys.modules", {"cardcorpus_scanner.language": language}), \
+                patch("app.cardcorpus.subprocess.run", return_value=Mock(stdout=tsv.encode())) as run:
+            self.assertEqual(read_rules_words(Image.new("RGB", (100, 100))), ({"en": ["the", "your"]}, "read"))
+            self.assertEqual(Image.open(BytesIO(run.call_args.kwargs["input"])).size, (80, 30))
+            run.side_effect = FileNotFoundError
+            self.assertEqual(read_rules_words(Image.new("RGB", (100, 100))), ({}, "unavailable"))
 
     def test_offline_provider_stays_behind_owner_service_auth(self):
         env = {"STACKR_CARDCORPUS_DIRECTORY": "/test", "OWNER_SIGLIP_SERVICE_TOKEN": "x" * 32}

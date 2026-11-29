@@ -1,0 +1,86 @@
+name: Stackr exact-print regression replay
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [agent/catalogue/cardcorpus-full-archive]
+    paths: [.github/workflows/cardcorpus-print-ranking.yml]
+
+permissions:
+  contents: read
+
+env:
+  BENCH: recognition-service/full-benchmark
+  LEARNING: docs/releases/cardcorpus-full-archive-20261129/learning
+
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            recognition-service
+            docs/releases/cardcorpus-full-archive-20261129/learning/print-ranking
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - name: Prepare the local recognition runtime
+        run: |
+          if ! command -v tesseract >/dev/null || ! tesseract --list-langs | grep -qx eng; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends tesseract-ocr tesseract-ocr-eng
+          fi
+          tesseract --version
+          tesseract --list-langs | grep -qx eng
+          python -m venv "$RUNNER_TEMP/rank-env"
+          "$RUNNER_TEMP/rank-env/bin/pip" install -r recognition-service/requirements.txt -r recognition-service/requirements-cardcorpus.txt
+      - name: Fetch frozen weights and verify original image bytes
+        run: |
+          python "$BENCH/archive.py" model --dest "$RUNNER_TEMP/weights"
+          python "$BENCH/rank_replay.py" fetch --roster "$LEARNING/print-ranking/inputs.csv" --part "${{ matrix.part }}" --images "$RUNNER_TEMP/images"
+      - name: Re-run both policies on each image without external network access
+        run: |
+          mkdir results
+          sudo unshare --net -- setpriv --reuid="$(id -u)" --regid="$(id -g)" --init-groups env \
+            HF_HUB_OFFLINE=1 HF_HUB_DISABLE_TELEMETRY=1 DO_NOT_TRACK=1 OMP_THREAD_LIMIT=1 OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=2 \
+            "$RUNNER_TEMP/rank-env/bin/python" "$BENCH/rank_replay.py" scan --roster "$LEARNING/print-ranking/inputs.csv" \
+            --part "${{ matrix.part }}" --images "$RUNNER_TEMP/images" --weights "$RUNNER_TEMP/weights" --output "results/replay-${{ matrix.part }}.jsonl.gz"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: print-rank-${{ matrix.part }}
+          path: results/
+          if-no-files-found: error
+          retention-days: 30
+          overwrite: true
+
+  compare:
+    needs: replay
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            recognition-service/full-benchmark
+            docs/releases/cardcorpus-full-archive-20261129/learning
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: print-rank-*
+          merge-multiple: true
+          path: inputs
+      - run: python3 "$BENCH/score_print_rank.py" --predictions inputs --learning "$LEARNING" --output results
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: print-ranking-results
+          path: results/
+          if-no-files-found: error
+          retention-days: 90
+          overwrite: true
