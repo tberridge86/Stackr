@@ -77,7 +77,7 @@ def load_gallery(directory: Path):
     return vectors, metadata
 
 
-def preprocess(data: bytes) -> np.ndarray:
+def decode_card_image(data: bytes) -> Image.Image:
     try:
         with warnings.catch_warnings():
             warnings.simplefilter("error", Image.DecompressionBombWarning)
@@ -86,13 +86,15 @@ def preprocess(data: bytes) -> np.ndarray:
                     raise ValueError("JPEG or PNG required")
                 if image.width * image.height > MAX_IMAGE_PIXELS:
                     raise ValueError("image pixel limit exceeded")
-                image = ImageOps.exif_transpose(image).convert("RGB")
-                image = image.resize((256, 256), Image.Resampling.BILINEAR)
-                pixels = np.asarray(image, dtype=np.float32) / np.float32(255)
-                pixels = (pixels - np.float32(0.5)) / np.float32(0.5)
-                return np.ascontiguousarray(pixels.transpose(2, 0, 1)[None])
+                return ImageOps.exif_transpose(image).convert("RGB")
     except (UnidentifiedImageError, OSError, Image.DecompressionBombError, Image.DecompressionBombWarning) as exc:
         raise ValueError("invalid image") from exc
+
+
+def preprocess(data: bytes) -> np.ndarray:
+    image = decode_card_image(data).resize((256, 256), Image.Resampling.BILINEAR)
+    pixels = np.asarray(image, dtype=np.float32) / np.float32(255)
+    return np.ascontiguousarray(((pixels - np.float32(0.5)) / np.float32(0.5)).transpose(2, 0, 1)[None])
 
 
 class OwnerSiglip:
@@ -170,9 +172,14 @@ def create_app(engine_factory=OwnerSiglip.load):
         if len(token) < 32:
             raise RuntimeError("OWNER_SIGLIP_SERVICE_TOKEN must contain at least 32 characters")
         app.state.token = token
-        app.state.engine = await run_in_threadpool(engine_factory)
+        directory = os.environ.get("STACKR_CARDCORPUS_DIRECTORY")
+        if not directory or os.environ.get("OWNER_SIGLIP_MODEL_PATH"):
+            app.state.engine = await run_in_threadpool(engine_factory)
+        app.state.corpus_directory = directory
+        app.state.corpus = None
         yield
         app.state.engine = None
+        app.state.corpus = None
 
     app = FastAPI(lifespan=lifespan, docs_url=None, redoc_url=None, openapi_url=None)
     app.state.engine = None
@@ -188,8 +195,7 @@ def create_app(engine_factory=OwnerSiglip.load):
             raise HTTPException(503, "not ready")
         return {"status": "ready", "ready": True, "modelVersion": MODEL_VERSION, "indexVersion": INDEX_VERSION}
 
-    @app.post("/v1/owner-recognition/identify")
-    async def identify(request: Request):
+    async def identify_with(request: Request, *, corpus=False):
         authorization = request.headers.get("authorization", "")
         if not hmac.compare_digest(authorization.encode(), ("Bearer " + app.state.token).encode()):
             raise HTTPException(401, "unauthorized")
@@ -208,14 +214,35 @@ def create_app(engine_factory=OwnerSiglip.load):
                 await asyncio.wait_for(read_body(), timeout=30)
             except asyncio.TimeoutError:
                 raise HTTPException(408, "image upload timeout") from None
+            engine = app.state.engine
+            if corpus:
+                if not app.state.corpus_directory:
+                    raise HTTPException(503, "CardCorpus is not configured")
+                if app.state.corpus is None:
+                    from .cardcorpus import CardCorpus
+                    try:
+                        app.state.corpus = await run_in_threadpool(CardCorpus.load, app.state.corpus_directory)
+                    except Exception:
+                        raise HTTPException(503, "CardCorpus is unavailable") from None
+                engine = app.state.corpus
+            if engine is None:
+                raise HTTPException(503, "recognition unavailable")
             try:
-                return await run_in_threadpool(app.state.engine.identify, bytes(data))
+                return await run_in_threadpool(engine.identify, bytes(data))
             except ValueError:
                 raise HTTPException(422, "invalid image") from None
             except Exception:
                 raise HTTPException(503, "recognition unavailable") from None
         finally:
             gate.release()
+
+    @app.post("/v1/owner-recognition/identify")
+    async def identify(request: Request):
+        return await identify_with(request)
+
+    @app.post("/v1/owner-recognition/cardcorpus")
+    async def cardcorpus(request: Request):
+        return await identify_with(request, corpus=True)
 
     return app
 

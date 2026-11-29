@@ -286,6 +286,7 @@ export default function OwnerRecognitionScreen() {
       </Text>
       <Text accessibilityLiveRegion="polite" style={{ color: theme.colors.text }}>{message}</Text>
       {busy && <ActivityIndicator style={{ margin: 16 }} />}
+      {OWNER_PRIVATE_RECOGNITION_ENABLED && user?.id && button('Scan with CardCorpus', () => router.push('/scan/cardcorpus'))}
       {!access && button('Check availability', () => void checkAccess(), busy)}
       {access && button('Photograph my card', () => void takePhoto(), busy)}
       {access && <Text style={{ color: theme.colors.textSoft, marginTop: 8 }}>Fill the frame with the card face, keep it flat and avoid glare. Scores below are cosine similarities, not probabilities.</Text>}

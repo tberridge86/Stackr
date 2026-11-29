@@ -151,3 +151,40 @@ test('upstream HTTP and malformed JSON failures do not leak service details', as
     assert.equal(JSON.stringify(result.body).includes(SERVICE_TOKEN), false);
   }
 });
+
+test('CardCorpus verifies owner access independently of SigLIP and rejects invalid uploads', async (t) => {
+  let serviceCalls = 0;
+  const app = await setup(t, { fetchImpl: async () => { serviceCalls++; return upstream(valid()); } });
+  assert.deepEqual((await app.request('/cardcorpus/access', { method: 'GET' })).body, { ownerId: OWNER });
+  assert.equal((await app.request('/cardcorpus/access', { method: 'GET', token: 'other-access' })).status, 403);
+  assert.equal((await app.request('/cardcorpus', { token: null })).status, 401);
+  assert.equal((await app.request('/cardcorpus', { type: 'application/json' })).status, 415);
+  assert.equal((await app.request('/cardcorpus', { body: Buffer.alloc(0) })).status, 400);
+  assert.equal((await app.request('/cardcorpus', { body: Buffer.alloc(5 * 1024 * 1024 + 1) })).status, 413);
+  assert.equal(serviceCalls, 0);
+});
+
+test('CardCorpus forwards the image and returns review fields without a Stackr variant ID', async (t) => {
+  const candidate = { printId: 'english/fossil/1', name: 'Aerodactyl', setName: 'Fossil',
+    number: '1/62', language: 'english', similarity: 0.97 };
+  const expected = { provider: 'cardcorpus', status: 'candidate', modelRevision: 'verified-test-revision',
+    quality: 'sure', candidates: [candidate] };
+  let reply = { ...expected, image: IMAGE.toString(), candidates: [{ ...candidate, variantId: 'invalid' }] };
+  const app = await setup(t, { fetchImpl: async (url, options) => {
+    assert.equal(url, 'https://recognition.example.invalid/v1/owner-recognition/cardcorpus');
+    assert.equal(options.headers.Authorization, 'Bearer ' + SERVICE_TOKEN);
+    assert.deepEqual(options.body, IMAGE);
+    return upstream(reply);
+  } });
+  assert.deepEqual((await app.request('/cardcorpus')).body, expected);
+  reply = { ...expected, quality: 'printing_unclear', status: 'unresolved' };
+  assert.deepEqual((await app.request('/cardcorpus')).body, reply);
+  reply = { ...expected, quality: 'no_card', status: 'unresolved', candidates: [] };
+  assert.deepEqual((await app.request('/cardcorpus')).body, reply);
+  reply = { ...expected, quality: 'unsure' };
+  assert.equal((await app.request('/cardcorpus')).status, 503);
+  reply = { ...expected, candidates: [{ ...candidate, name: '', number: '' }] };
+  assert.deepEqual((await app.request('/cardcorpus')).body, reply);
+  reply = valid();
+  assert.equal((await app.request('/cardcorpus')).status, 503);
+});

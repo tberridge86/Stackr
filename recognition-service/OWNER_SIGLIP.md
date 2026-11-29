@@ -115,3 +115,5 @@ deployment; staged variable changes alone do not update a running deployment.
 The original four owner-variable values are retained in a private rollback
 snapshot. Do not alter the general recognition flags or delete the pinned volume
 as part of disabling this owner lane.
+
+The owner scanner also supports an optional [CardCorpus print lookup](CARDCORPUS.md).
