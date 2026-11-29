@@ -6,7 +6,7 @@ from unittest.mock import Mock, patch
 from fastapi.testclient import TestClient
 from PIL import Image
 
-from app.cardcorpus import CardCorpus
+from app.cardcorpus import CardCorpus, MODEL_REVISION
 from app.owner_siglip import create_app
 
 
@@ -42,10 +42,19 @@ class CardCorpusTest(unittest.TestCase):
         with patch.dict(os.environ, env, clear=True), patch.object(CardCorpus, "load", return_value=engine) as load:
             with TestClient(create_app()) as client:
                 path = "/v1/owner-recognition/cardcorpus"
+                ready_path = path + "/ready"
+                self.assertEqual(client.get(ready_path).status_code, 401)
                 self.assertEqual(client.post(path, content=b"png").status_code, 401)
                 load.assert_not_called()
-                headers = {"Authorization": "Bearer " + env["OWNER_SIGLIP_SERVICE_TOKEN"], "Content-Type": "image/png"}
+                headers = {"Authorization": "Bearer " + env["OWNER_SIGLIP_SERVICE_TOKEN"],
+                           "Content-Type": "image/png"}
+                self.assertEqual(client.get(ready_path, headers=headers).json(), {
+                    "status": "ready", "ready": True, "provider": "cardcorpus",
+                    "modelRevision": MODEL_REVISION,
+                })
                 for _ in range(2):
-                    self.assertEqual(client.post(path, headers=headers, content=b"png").json(), {"provider": "cardcorpus"})
+                    self.assertEqual(client.post(path, headers=headers, content=b"png").json(),
+                                     {"provider": "cardcorpus"})
                 load.assert_called_once_with("/test")
-                self.assertEqual(client.post("/v1/owner-recognition/identify", headers=headers, content=b"png").status_code, 503)
+                self.assertEqual(client.post("/v1/owner-recognition/identify",
+                                             headers=headers, content=b"png").status_code, 503)
