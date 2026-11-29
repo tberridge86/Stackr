@@ -5,6 +5,7 @@ import { authenticateOwnerRecognition } from '../lib/ownerRecognitionAccess.js';
 
 const MODEL = 'siglip2_vision_256_768';
 const INDEX = 'siglip2-vision-256-768-r3f9f96cb-full-48011-v1';
+const CARDCORPUS_MODEL = '7023a525f30e7f5c09a7d0f74a0aeabc3a0167be';
 let authClient;
 
 function defaultSupabase() {
@@ -129,12 +130,16 @@ export function createOwnerRecognitionRouter({
     }
   });
 
-  router.get('/cardcorpus/access', (_req, res) => {
-    if (!serviceConfiguration(env)) {
-      return res.status(503).json({ error: { code: 'OWNER_MODEL_UNCONFIGURED',
-        message: 'Private recognition is unavailable.' } });
+  router.get('/cardcorpus/access', async (_req, res) => {
+    try {
+      const ready = await callService('/v1/owner-recognition/cardcorpus/ready');
+      if (ready?.ready !== true || ready.provider !== 'cardcorpus'
+        || ready.modelRevision !== CARDCORPUS_MODEL) throw new Error('CardCorpus not ready');
+      res.json({ ownerId: res.locals.ownerId, modelRevision: CARDCORPUS_MODEL });
+    } catch (error) {
+      res.status(503).json({ error: { code: error.code || 'OWNER_MODEL_UNAVAILABLE',
+        message: 'CardCorpus recognition is not ready. Your existing scanner remains available.' } });
     }
-    res.json({ ownerId: res.locals.ownerId });
   });
 
   router.post(['/identify', '/cardcorpus'], (req, res, next) => {
