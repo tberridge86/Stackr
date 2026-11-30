@@ -13,14 +13,16 @@
   "checks": [
     {
       "command": "npm run typecheck",
-      "status": "passed"
+      "status": "passed",
+      "rerunAfterCiHarnessFix": "passed"
     },
     {
       "command": "npm run lint",
       "status": "passed",
       "errors": 0,
       "warnings": 8,
-      "warningScope": "unchanged files"
+      "warningScope": "unchanged files",
+      "rerunAfterCiHarnessFix": "passed"
     },
     {
       "command": "npm run test:core-collection",
@@ -46,6 +48,19 @@
       "executedBy": "implementation helper"
     },
     {
+      "command": "node --import tsx scripts/test-upcoming-pokemon-sets.ts",
+      "status": "passed",
+      "executedBy": "implementation helper",
+      "phase": "CI harness follow-up"
+    },
+    {
+      "command": "npm run test:device-feedback",
+      "status": "passed",
+      "reportedScripts": 7,
+      "executedBy": "implementation helper",
+      "phase": "CI harness follow-up"
+    },
+    {
       "command": "git diff --check",
       "status": "passed"
     }
@@ -53,7 +68,12 @@
   "independentReview": {
     "status": "approved",
     "scope": "Source policy, rendered-component test coverage, CoroCoro identity/ownership preservation, pending/error follow-up and commerce-lock assertion update",
-    "runtimeOrDeviceProof": false
+    "runtimeOrDeviceProof": false,
+    "followup": {
+      "status": "approved",
+      "scope": "Two-line explicit real-capability dependency in upcoming-set Discover test harness; strict import guard and all assertions retained",
+      "reviewedSha256": "67918f2ab0f33ca0a70e38914c9610d478c6eead95d93dc972cbbb775c3d4966"
+    }
   },
   "files": [
     {
@@ -100,6 +120,11 @@
       "path": "scripts/test-stackr-navigation-context.ts",
       "sha256": "507d8239e5ac2995abd2239129904424520cdbc6ac2abe46a7472e719c642c81",
       "gitBlobSha": "6619426f37939694c7e8c5fbe2803ac803197320"
+    },
+    {
+      "path": "scripts/test-upcoming-pokemon-sets.ts",
+      "sha256": "67918f2ab0f33ca0a70e38914c9610d478c6eead95d93dc972cbbb775c3d4966",
+      "gitBlobSha": "745924e831456f78f32e57714cccbcee9bceff60"
     }
   ],
   "delivery": {
@@ -109,7 +134,7 @@
     "deployed": false,
     "nativeOrOtaPublished": false,
     "deviceVerified": false,
-    "hostedCi": "separate exact-commit result required"
+    "hostedCi": "Follow-up exact-head result recorded in PR #465; first failed attempt preserved here."
   },
   "limits": [
     "The final three-destination redesign is not implemented in this slice.",
@@ -117,5 +142,17 @@
     "Normal recognition engines and pricing routes remain held.",
     "No real reviewed-correction-to-ordinary-inference learning trace is completed.",
     "Tests simulate native/network boundaries; no phone or scanner hardware acceptance."
+  ],
+  "runtimeCommit": "40a585c1f87401e89d3a8d534a29976d0fc3a464",
+  "hostedCiAttempts": [
+    {
+      "commit": "40a585c1f87401e89d3a8d534a29976d0fc3a464",
+      "platformRunId": 46430552513,
+      "failedJobId": 141888851196,
+      "failedStep": "Run npm run test:mobile-recovery",
+      "status": "failed",
+      "error": "Unexpected Discover import ../../lib/appCapabilities in scripts/test-upcoming-pokemon-sets.ts",
+      "resolution": "Explicit real dependency added to the test harness; subsequent exact-head hosted result remains separate."
+    }
   ]
 }

@@ -88,6 +88,8 @@ Exact changed-source hashes and results are recorded in
 | `node --import tsx scripts/test-commerce-release-lock.ts` | Passed: explicit route policy plus existing payment, cash, fulfilment, provider and backend-call guards |
 | `node --import tsx scripts/test-explore-discover-runtime.ts` | Passed: entry in pending/error/normal states, capability-off behavior, five-language failure and retry recovery |
 | `node --import tsx scripts/test-corocoro-screen-runtime.ts` | Passed: normal/direct-entry Back, verified insert actions, guest sign-in, unresolved/disputed bindings, printing/finish/artwork checks and late-response isolation |
+| `node --import tsx scripts/test-upcoming-pokemon-sets.ts` | Passed after the explicit capability dependency was added to its isolated Discover harness; all existing announcement/date/language/identity assertions retained |
+| `npm run test:device-feedback` | Passed after the harness repair: all seven component/recovery scripts |
 | `git diff --check` | Passed |
 
 The first typecheck and aggregate collection-test attempts exposed tracked
@@ -98,10 +100,28 @@ passed. The commerce test's obsolete check for the text `CORE_COLLECTION_MODE`
 was replaced with direct capability/route assertions. Its substantive commerce
 locks remain intact.
 
+The first published runtime revision was
+`40a585c1f87401e89d3a8d534a29976d0fc3a464`. Its
+[hosted platform run](https://github.com/tberridge86/Stackr/actions/runs/46430552513)
+failed in `test:mobile-recovery`: the upcoming-set test's isolated Discover
+dependency map rejected the new `../../lib/appCapabilities` import. Earlier
+mobile checks and the CoroCoro/Explore tests passed in that run. This failure is
+retained as evidence; it was not an app runtime failure or a passed overall gate.
+
+The follow-up adds the real, dependency-free `APP_CAPABILITIES` object to that
+test's explicit import map. Its strict unexpected-import check and all existing
+assertions remain unchanged. The focused test and complete `test:device-feedback`
+command then passed locally, as did a fresh typecheck and lint. No runtime source
+or release default changed in this follow-up. Hosted CI must run again on the
+follow-up head; its final exact-revision result belongs to PR #465's delivery
+record rather than being inferred from the first attempt.
+
 An independent reviewer inspected the route policies, actual shell/tab guards,
 CoroCoro restoration and the pending/error follow-up. No blocking defect remained.
 The review explicitly limits approval to this source scope. Component tests use
 mocked native/network boundaries and do not establish installed-phone behavior.
+The two-line upcoming-set harness follow-up also received independent approval;
+the reviewed file's SHA-256 is recorded in the receipt.
 
 ## Next complete slices
 
@@ -150,14 +170,16 @@ and intentional ownership rules.
 
 ## Delivery and rollback
 
-This is implemented, locally tested and independently reviewed source, prepared
-for the existing PR #465. Merge, live deployment, native/OTA publication and
+This is implemented, locally tested and independently reviewed source, continued
+in the existing PR #465. Merge, live deployment, native/OTA publication and
 installed-device acceptance are separate and not claimed here. Existing hosted
 CI must report its own exact commit and results; prior PR checks are not relabelled
 as checks of this change.
 
-Rollback is a source revert of this bounded change followed by the normal mobile
-release path if it has been published. There is no database, catalogue, ownership,
+Rollback is a source revert of this bounded change, newest follow-up first and
+then runtime commit `40a585c1f87401e89d3a8d534a29976d0fc3a464`, followed by the
+normal mobile release path if it has been published. Preserve all earlier PR
+#465 repairs and any later unrelated work. There is no database, catalogue, ownership,
 provider or scheduler rollback. For a CoroCoro-only hold, setting
 `corocoroCollections` false removes both its guarded route and all three Discover
 entry states; that still requires the normal reviewed client release.

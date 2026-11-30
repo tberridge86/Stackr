@@ -5,6 +5,7 @@ import React from 'react';
 import { act, create, type ReactTestRenderer } from 'react-test-renderer';
 import ts from 'typescript';
 import * as upcoming from '../lib/upcomingPokemonSets';
+import { APP_CAPABILITIES } from '../lib/appCapabilities';
 
 const { UPCOMING_POKEMON_SETS, selectUpcomingPokemonSets, upcomingPokemonSetStatus, isFuturePokemonSetRelease } = upcoming;
 const beforeRelease = new Date('2026-11-05T23:59:59.999Z');
@@ -46,6 +47,7 @@ const native = {
     data.length ? data.map((item: any, index: number) => React.createElement(React.Fragment, { key: String(index) }, renderItem({ item, index }))) : ListEmptyComponent),
 };
 const dependencies: Record<string, unknown> = {
+  '../../lib/appCapabilities': { APP_CAPABILITIES },
   react: React, 'react-native': native, 'react-native-safe-area-context': { SafeAreaView: 'SafeAreaView' },
   'expo-router': { router: { push: () => { throw new Error('An announcement must not navigate'); } }, useFocusEffect: (effect: () => void | (() => void)) => React.useEffect(effect, [effect]) },
   '@expo/vector-icons': { Ionicons: 'Ionicons' }, '../../components/StackrLoadingIndicator': { StackrLoadingIndicator: 'Loading' }, '../../components/Text': { Text: 'Text' },
