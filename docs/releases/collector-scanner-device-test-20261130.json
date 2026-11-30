@@ -27,7 +27,9 @@
       "scripts/test-manual-collection-review-runtime.ts": "4f87dd90ec00dc0df1ec656ea88c9558f37de2dedd2cc7cee2cd085dfc95a319",
       "scripts/test-stackr-navigation-context.ts": "55c1fbc1039fabf0f115680757bb282cc7a9060b9793b514da5d5a2a4978f280"
     },
-    "exact_publication_and_ci_record": "https://github.com/tberridge86/Stackr/pull/465"
+    "exact_publication_and_ci_record": "https://github.com/tberridge86/Stackr/pull/465",
+    "runtime_commit": "4d37619ddfb64cafdfd05f5abda1144c008a7ef1",
+    "runtime_commit_tree": "7d8b67c723881fa18b5445229504656936361c74"
   },
   "preserved_scanner_evidence": {
     "pr_471": "f8563f9ad37a29e87a42b1af99e25a2c172ef9dc",
@@ -144,5 +146,46 @@
     "device_verified": false
   },
   "rollback": "Revert the scanner-test source commit identified in PR465; preserve parent collection repairs and all holdings. An installed-app rollback requires the normal release lane.",
-  "next_dependency": "Activate existing Railway billing and revalidate retained-build recovery; source rebuild requires explicit offline-recovery evidence rather than bypassing current release gates."
+  "next_dependency": "Activate existing Railway billing and revalidate retained-build recovery; source rebuild requires explicit offline-recovery evidence rather than bypassing current release gates.",
+  "ci_follow_up": {
+    "prepared_at_utc": "2026-11-30T15:06:01.706140+00:00",
+    "parent_commit": "4d37619ddfb64cafdfd05f5abda1144c008a7ef1",
+    "runtime_unchanged": true,
+    "changed_harness": "scripts/test-card-first-ui.cjs",
+    "harness_sha256": "7a6356ad48fea9c831fd296e3bc6c3129abc10cc7960aa24f201629d83020fb1",
+    "original_failure": {
+      "run_id": 46445340271,
+      "job_id": 141941137957,
+      "url": "https://github.com/tberridge86/Stackr/actions/runs/46445340271",
+      "passed_tests": 12,
+      "failed_tests": 1,
+      "reason": "Legacy AST test dereferenced removed FlatList.ListHeaderComponent; shortcuts intentionally moved before private-data loading."
+    },
+    "replacement_assertions": [
+      "real binder grid/data/columns",
+      "canonical COLLECTION_VAULT_SHORTCUTS rendering list",
+      "one shortcut branch guarded by read-only and reorder state",
+      "sibling branch before private-data loading",
+      "retained sort sheet/reorder/empty-state icon"
+    ],
+    "checks": [
+      {
+        "command": "node scripts/test-card-first-ui.cjs",
+        "exit_code": 0,
+        "log_sha256": "371a910b2f889736701e8b83f1fb68835af08514123c32cda275b25959ccb448"
+      },
+      {
+        "command": "node scripts/test-card-first-followup.cjs",
+        "exit_code": 0,
+        "log_sha256": "ac20c977375306c34507876d85d2de0d2a640a83fd0796b5630dfc34644abeb2"
+      },
+      {
+        "command": "npx eslint scripts/test-card-first-ui.cjs",
+        "exit_code": 0,
+        "log_sha256": "9aac3da9a7039a99c345545c32f286aa65c358d571bfce7e00d94625d095c829"
+      }
+    ],
+    "independent_review": "evidence_analysis: no blocker; canonical-list assertion recommendation included",
+    "hosted_follow_up_result": "Recorded in PR465 after publication; no earlier failed gate represented as passed."
+  }
 }

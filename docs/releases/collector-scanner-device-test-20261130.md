@@ -215,3 +215,23 @@ billing, then verification of a recoverable retained build. Source upload, if
 required instead, needs the specific recovery review described above. After API
 restoration, use the exact reviewed merged app revision through the existing
 ordinary production-profile iOS lane and perform the device checks in this file.
+
+### Hosted UI harness follow-up
+
+Runtime revision `4d37619ddfb64cafdfd05f5abda1144c008a7ef1` was published with all
+20 blobs and its full tree verified against local source. The first
+[Card-first UI validation run](https://github.com/tberridge86/Stackr/actions/runs/46445340271)
+failed because its legacy AST assertion dereferenced the removed Binder
+`ListHeaderComponent`. That assertion required secondary shortcuts to wait for
+the loaded grid, contrary to the deliberate pending-state reachability repair.
+
+The follow-up changes only that harness and these evidence files. It verifies a
+real grid, the canonical shortcut list, one explicitly guarded shortcut branch
+as a sibling before loading, the sort sheet, reordering and the empty-state icon.
+The actual core runtime tests additionally check shortcut labels, route presses,
+pending/error states, read-only mode and reorder exclusions. The 13 Card-first UI
+tests and five follow-up tests pass locally. Independent review found no blocker;
+its suggested canonical-list assertion is included. No app runtime code changed,
+and the original failed run remains recorded rather than being called a pass.
+
+The exact follow-up candidate and completed hosted checks are recorded in PR465.

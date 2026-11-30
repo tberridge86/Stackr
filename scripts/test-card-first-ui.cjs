@@ -110,10 +110,28 @@ test('set has one two-column grid; identity summary is its scrollable header, ad
   assert.ok(!code.includes('progressPercent'), 'No percentage using an unverified mixed counting basis');
 });
 
-test('Collection library uses a real grid with scrolling shortcuts and no expanding inline sort list', () => {
+test('Collection library keeps a real grid and secondary shortcuts available before private reads finish', () => {
   const source = sourceFile('app/(tabs)/binder.tsx');
   assert.equal(elements(source, 'StackrBinderButton').length, 1);
-  const grid = elements(source, 'FlatList')[0]; assert.ok(grid); assert.match(attr(grid, 'ListHeaderComponent').getText(source), /COLLECTION_VAULT_SHORTCUTS/);
+  const grid = elements(source, 'FlatList')[0]; assert.ok(grid);
+  assert.match(attr(grid, 'data').getText(source), /visibleBinders/);
+  assert.match(attr(grid, 'numColumns').getText(source), /COLUMNS/);
+  const shortcuts = elements(source, 'CollectionVaultShortcutButton');
+  assert.equal(shortcuts.length, 1, 'secondary destinations are rendered once');
+  let shortcutBranch = shortcuts[0].parent;
+  while (shortcutBranch && !ts.isConditionalExpression(shortcutBranch)) shortcutBranch = shortcutBranch.parent;
+  assert.ok(shortcutBranch, 'shortcuts retain their explicit visibility guard');
+  assert.equal(shortcutBranch.condition.getText(source), '!reorderMode && !savedReadOnly');
+  assert.match(shortcutBranch.whenTrue.getText(source), /COLLECTION_VAULT_SHORTCUTS/);
+  let loadingBranch;
+  const findLoading = (node) => {
+    if (ts.isConditionalExpression(node) && node.condition.getText(source) === 'loading || (!savedReadOnly && auth.loading)') loadingBranch = node;
+    ts.forEachChild(node, findLoading);
+  };
+  findLoading(source);
+  assert.ok(loadingBranch, 'the existing private-data loading branch remains');
+  assert.equal(shortcutBranch.parent.parent, loadingBranch.parent.parent, 'shortcuts sit alongside the loading branch, not inside its result grid');
+  assert.ok(shortcutBranch.end < loadingBranch.pos, 'secondary navigation remains before pending/error collection content');
   assert.equal(elements(source, 'StackrBrowseFilterSheet').length, 1);
   assert.ok(source.text.includes('onDragEnd={async ({ data }) =>'), 'Existing binder reordering retained');
   assert.ok(source.text.includes('navigationIcon="collection"'), 'Empty create-binder action uses the same icon');
