@@ -30,6 +30,7 @@ import { supabase } from '../../lib/supabase';
 import { stackrTabContentPadding } from '../../lib/stackrSizing';
 import { useTheme } from '../../components/theme-context';
 import { DEFAULT_EXPANDED_ENGLISH_SERIES } from '../../lib/pokemonSetSeries';
+import { APP_CAPABILITIES } from '../../lib/appCapabilities';
 import {
   getPokemonLanguageDescriptor,
   POKEMON_CATALOGUE_LANGUAGE_OPTIONS,
@@ -759,6 +760,17 @@ export default function ExploreScreen() {
     koreanSetsExpanded,
   ]);
 
+  const corocoroEntry = APP_CAPABILITIES.corocoroCollections ? <TouchableOpacity
+    accessibilityRole="button"
+    accessibilityLabel="Browse CoroCoro magazine editions and their cards"
+    onPress={() => router.push('/corocoro')}
+    style={{ flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 12, marginBottom: 8 }}
+  >
+    <Ionicons name="book-outline" size={22} color={theme.colors.primary} />
+    <Text style={{ color: theme.colors.primary, fontWeight: '800' }}>CoroCoro magazine library</Text>
+    <Ionicons name="chevron-forward" size={16} color={theme.colors.primary} />
+  </TouchableOpacity> : null;
+
   if (loading) {
     return (
       <SafeAreaView style={{ flex: 1, backgroundColor: theme.colors.bg, overflow: 'hidden' }}>
@@ -768,6 +780,7 @@ export default function ExploreScreen() {
           <Text style={{ color: theme.colors.textSoft, marginTop: 12 }}>
             Loading sets...
           </Text>
+          {corocoroEntry}
         </View>
       </SafeAreaView>
     );
@@ -793,6 +806,7 @@ export default function ExploreScreen() {
           >
             <Text style={{ color: '#FFFFFF', fontWeight: '900' }}>Try again</Text>
           </TouchableOpacity>
+          {corocoroEntry}
         </View>
       </SafeAreaView>
     );
@@ -812,16 +826,7 @@ export default function ExploreScreen() {
             </TouchableOpacity>;
           })}
         </View>
-        <TouchableOpacity
-          accessibilityRole="button"
-          accessibilityLabel="Browse CoroCoro magazine editions and their cards"
-          onPress={() => router.push('/corocoro')}
-          style={{ flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 12, marginBottom: 8 }}
-        >
-          <Ionicons name="book-outline" size={22} color={theme.colors.primary} />
-          <Text style={{ color: theme.colors.primary, fontWeight: '800' }}>CoroCoro magazine library</Text>
-          <Ionicons name="chevron-forward" size={16} color={theme.colors.primary} />
-        </TouchableOpacity>
+        {corocoroEntry}
         {pendingLanguages.length ? <Text accessibilityLiveRegion="polite" style={{ color: theme.colors.textSoft, marginBottom: 8 }}>Loading {pendingLanguages.join(', ')} sets…</Text> : null}
         {loadError ? (
           <View accessibilityRole="alert" style={{ flexDirection: 'row', alignItems: 'center', gap: 10, borderRadius: 12, borderWidth: 1, borderColor: theme.colors.border, backgroundColor: theme.colors.surface, paddingLeft: 12, marginBottom: 12 }}>

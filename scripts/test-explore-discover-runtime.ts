@@ -8,10 +8,22 @@ import * as upcomingPokemonSets from '../lib/upcomingPokemonSets';
 
 (globalThis as typeof globalThis & { IS_REACT_ACT_ENVIRONMENT: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
-function deferred<T>() { let resolve!: (value: T) => void; const promise = new Promise<T>((done) => { resolve = done; }); return { promise, resolve }; }
+function deferred<T>() {
+  let resolve!: (value: T) => void;
+  let reject!: (reason: unknown) => void;
+  const promise = new Promise<T>((done, fail) => { resolve = done; reject = fail; });
+  return { promise, resolve, reject };
+}
 const tick = () => new Promise<void>((resolve) => setImmediate(resolve));
 const requests: { language: string; includeAssets: boolean; response: ReturnType<typeof deferred<any[]>> }[] = [];
 const pushes: unknown[] = [];
+const appCapabilities = {
+  corocoroCollections: true,
+  collectorScanning: false,
+  cardValuation: false,
+  commerce: false,
+  community: false,
+};
 
 function compile(dependencies: Record<string, unknown>) {
   const module = { exports: {} as Record<string, unknown> };
@@ -29,6 +41,7 @@ const native = {
   FlatList: ({ data, renderItem, ...props }: any) => React.createElement('FlatList', props, data.map((item: any, index: number) => React.createElement(React.Fragment, { key: String(index) }, renderItem({ item, index })))),
 };
 const dependencies: Record<string, any> = {
+  '../../lib/appCapabilities': { APP_CAPABILITIES: appCapabilities },
   '../../lib/upcomingPokemonSets': upcomingPokemonSets,
   react: React, 'react-native': native, 'react-native-safe-area-context': { SafeAreaView: 'SafeAreaView' },
   'expo-router': { router: { push: (value: unknown) => pushes.push(value) }, useFocusEffect: (effect: () => void | (() => void)) => React.useEffect(effect, [effect]) },
@@ -49,14 +62,34 @@ function labels(renderer: ReactTestRenderer) { return nodes(renderer, 'Touchable
 async function resolveFacts(occurrence: number) { await act(async () => { for (const language of ['en', 'ja', 'zh-cn', 'zh-tw', 'ko']) request(language, false, occurrence).response.resolve(facts(language, occurrence ? '-refresh' : '')); await tick(); }); }
 
 async function run() {
+  const corocoroLabel = 'Browse CoroCoro magazine editions and their cards';
   let renderer!: ReactTestRenderer; await act(async () => { renderer = create(React.createElement(ExploreScreen)); });
   assert.equal(requests.filter((entry) => !entry.includeAssets).length, 5, 'the complete screen starts a facts request per supported language');
+  assert.equal(nodes(renderer, 'Loading').length, 1, 'Initial set facts are still pending');
+  assert.ok(labels(renderer).includes(corocoroLabel), 'The local CoroCoro archive remains reachable while every set request is pending');
+  await act(async () => { renderer.root.findByProps({ accessibilityLabel: corocoroLabel }).props.onPress(); });
+  assert.equal(pushes.at(-1), '/corocoro');
+  appCapabilities.corocoroCollections = false;
+  await act(async () => { renderer.update(React.createElement(ExploreScreen)); });
+  assert.ok(!labels(renderer).includes(corocoroLabel), 'The loading view respects a disabled CoroCoro capability');
+  appCapabilities.corocoroCollections = true;
+  await act(async () => { renderer.update(React.createElement(ExploreScreen)); });
   await act(async () => { request('en', false).response.resolve(facts('en')); await tick(); });
   assert.ok(labels(renderer).includes('Open set en Set'), 'actual Discover exposes useful facts while optional artwork is pending');
   assert.equal(requests.filter((entry) => entry.includeAssets).length, 1, 'only resolved facts begin optional artwork enrichment');
   await resolveFacts(0);
   assert.equal(requests.filter((entry) => entry.includeAssets).length, 1, 'all five language groups share one catalogue-wide artwork reader');
   assert.equal(request('all', true).language, 'all');
+  assert.ok(labels(renderer).includes(corocoroLabel), 'CoroCoro discovery is available while scanner, valuation and commerce capabilities remain off');
+  await act(async () => { renderer.root.findByProps({ accessibilityLabel: corocoroLabel }).props.onPress(); });
+  assert.equal(pushes.at(-1), '/corocoro', 'The existing Discover entry opens the ordinary magazine library');
+  appCapabilities.corocoroCollections = false;
+  await act(async () => { renderer.update(React.createElement(ExploreScreen)); });
+  assert.ok(!labels(renderer).includes(corocoroLabel), 'A disabled CoroCoro capability removes the unavailable entry');
+  assert.ok(labels(renderer).includes('Open set en Set'), 'Disabling CoroCoro retains ordinary set discovery');
+  appCapabilities.corocoroCollections = true;
+  await act(async () => { renderer.update(React.createElement(ExploreScreen)); });
+  assert.ok(labels(renderer).includes(corocoroLabel));
   for (const [language, label] of [['en', 'English'], ['ja', 'Japanese'], ['zh-cn', 'Simplified Chinese'], ['zh-tw', 'Traditional Chinese'], ['ko', 'Korean']]) {
     await act(async () => { renderer.root.findAllByProps({ accessibilityLabel: `${label} sets` })[0].props.onPress(); });
     assert.ok(labels(renderer).includes(`Open set ${language} Set`), `${label} flag exposes its actual factual rows`);
@@ -85,6 +118,32 @@ async function run() {
   const refreshedImage = nodes(renderer, 'Image').find((node) => node.props.source?.uri === 'https://assets/new.png'); assert.ok(refreshedImage, 'exact current assets replace only their current facts row');
   await act(async () => { refreshedImage!.props.onError(); }); assert.ok(!nodes(renderer, 'Image').some((node) => node.props.source?.uri === 'https://assets/new.png'), 'current logo failure uses the honest fallback');
   await act(async () => { renderer.unmount(); });
-  console.log('Explore complete screen runtime: facts-first visibility, language filtering and route identity, stale assets, and URL-scoped failures passed.');
+
+  requests.length = 0;
+  pushes.length = 0;
+  await act(async () => { renderer = create(React.createElement(ExploreScreen)); });
+  await act(async () => {
+    for (const entry of requests.filter((entry) => !entry.includeAssets)) entry.response.reject(new Error('Set service unavailable'));
+    await tick();
+  });
+  assert.ok(nodes(renderer, 'Text').some((node) => node.children.join('') === 'Couldn’t load sets'), 'All failed initial requests retain the set-service error');
+  assert.ok(labels(renderer).includes('Retry loading sets'), 'The initial error retains catalogue retry');
+  assert.ok(labels(renderer).includes(corocoroLabel), 'The local archive remains reachable after every initial set request fails');
+  await act(async () => { renderer.root.findByProps({ accessibilityLabel: corocoroLabel }).props.onPress(); });
+  assert.equal(pushes.at(-1), '/corocoro');
+  appCapabilities.corocoroCollections = false;
+  await act(async () => { renderer.update(React.createElement(ExploreScreen)); });
+  assert.ok(!labels(renderer).includes(corocoroLabel), 'The initial error view respects a disabled CoroCoro capability');
+  assert.ok(labels(renderer).includes('Retry loading sets'));
+  appCapabilities.corocoroCollections = true;
+  await act(async () => { renderer.update(React.createElement(ExploreScreen)); });
+  await act(async () => { renderer.root.findByProps({ accessibilityLabel: 'Retry loading sets' }).props.onPress(); });
+  assert.equal(requests.filter((entry) => !entry.includeAssets).length, 10, 'Retry makes one new facts request for each supported language');
+  assert.ok(labels(renderer).includes(corocoroLabel), 'Retrying the set service does not remove local archive access');
+  await resolveFacts(1);
+  assert.ok(labels(renderer).includes('Open set en Set-refresh'), 'A successful retry restores ordinary set discovery');
+  await act(async () => { request('all', true).response.resolve([]); await tick(); });
+  await act(async () => { renderer.unmount(); });
+  console.log('Explore complete screen runtime: capability-gated CoroCoro entry during loading, failure and normal views; retry recovery, facts-first visibility, language routes, stale assets and URL-scoped failures passed.');
 }
 void run().catch((error) => { console.error(error); process.exitCode = 1; });

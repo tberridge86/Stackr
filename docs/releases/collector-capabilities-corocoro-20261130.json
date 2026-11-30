@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-30",
+  "scope": "Route-level release capabilities and existing CoroCoro discovery, including pending/error access",
+  "baseCommit": "a5d5750b0ed1306bfe9c92d3dd8878deb99ef593",
+  "reconciledHeads": {
+    "main": "665523719b1d637ec4c06fbcbfd209e565a4a01f",
+    "pr465": "a5d5750b0ed1306bfe9c92d3dd8878deb99ef593",
+    "pr471": "f8563f9ad37a29e87a42b1af99e25a2c172ef9dc",
+    "pr472": "42c6946533c896cb9063211677b109fb4e4affea"
+  },
+  "runtime": "Node v24.22.3; npm ci --ignore-scripts; locked dependencies",
+  "checks": [
+    {
+      "command": "npm run typecheck",
+      "status": "passed"
+    },
+    {
+      "command": "npm run lint",
+      "status": "passed",
+      "errors": 0,
+      "warnings": 8,
+      "warningScope": "unchanged files"
+    },
+    {
+      "command": "npm run test:core-collection",
+      "status": "passed"
+    },
+    {
+      "command": "node --import tsx scripts/test-stackr-navigation-context.ts",
+      "status": "passed",
+      "reportedChecks": 128
+    },
+    {
+      "command": "node --import tsx scripts/test-commerce-release-lock.ts",
+      "status": "passed"
+    },
+    {
+      "command": "node --import tsx scripts/test-explore-discover-runtime.ts",
+      "status": "passed",
+      "executedBy": "implementation helper"
+    },
+    {
+      "command": "node --import tsx scripts/test-corocoro-screen-runtime.ts",
+      "status": "passed",
+      "executedBy": "implementation helper"
+    },
+    {
+      "command": "git diff --check",
+      "status": "passed"
+    }
+  ],
+  "independentReview": {
+    "status": "approved",
+    "scope": "Source policy, rendered-component test coverage, CoroCoro identity/ownership preservation, pending/error follow-up and commerce-lock assertion update",
+    "runtimeOrDeviceProof": false
+  },
+  "files": [
+    {
+      "path": "app/(tabs)/_layout.tsx",
+      "sha256": "bc0dee9141243cb746b82330160240a7cd9764e79835c71e83e92bbeba3a70a2",
+      "gitBlobSha": "dcd6223717d46c8d68a30eb8ff649eacb3156941"
+    },
+    {
+      "path": "app/(tabs)/explore.tsx",
+      "sha256": "e1baaf27516d884d809fe530c10c7be8591e26945d98bab7039975f7608fa3f5",
+      "gitBlobSha": "8fc21736e870b3917b8b12e8ff11fe47baba4b38"
+    },
+    {
+      "path": "components/StackrAppShell.tsx",
+      "sha256": "be828398dd09d3fc777e415551bc855fcde6c89037f4391161a1de4c5a288b4e",
+      "gitBlobSha": "3fee0459bf2d37a807d509e8481d25070c3407ee"
+    },
+    {
+      "path": "lib/appCapabilities.ts",
+      "sha256": "2dea5f2dfcc5878ae36f1681cde10d7441e307d4cd6cea85368a00bf88e27016",
+      "gitBlobSha": "68705f94da91020f4ce798819be3adf71056512d"
+    },
+    {
+      "path": "scripts/test-commerce-release-lock.ts",
+      "sha256": "0c82373e71572a613cf0ea09988998d70e20386f9bc3522c0eeeaee7f7ba91ec",
+      "gitBlobSha": "a2dd0855812a0be722590b5460f77f90c39517bc"
+    },
+    {
+      "path": "scripts/test-core-app-scope.mjs",
+      "sha256": "db2f520c48dcc4f3761bf31af4881d3650ea1af4b1c5f0c0f845c5569ce70917",
+      "gitBlobSha": "723d60d50b772e090df7b46aa623d82e18f30767"
+    },
+    {
+      "path": "scripts/test-corocoro-screen-runtime.ts",
+      "sha256": "1a694e075e65e33cbb472531d732e94693f0ef47155fd4f7e60d23a6527ffab6",
+      "gitBlobSha": "3a2d80a3229770dcad9f3ea23f9391502670ba61"
+    },
+    {
+      "path": "scripts/test-explore-discover-runtime.ts",
+      "sha256": "9cc0722f5344a2db0036a1d18a5791cefc52a922df1c7738edf1ba57356d5ba2",
+      "gitBlobSha": "57e8f8e2efcfd4652c81efe0c9b30dbb85114960"
+    },
+    {
+      "path": "scripts/test-stackr-navigation-context.ts",
+      "sha256": "507d8239e5ac2995abd2239129904424520cdbc6ac2abe46a7472e719c642c81",
+      "gitBlobSha": "6619426f37939694c7e8c5fbe2803ac803197320"
+    }
+  ],
+  "delivery": {
+    "implemented": true,
+    "locallyTested": true,
+    "merged": false,
+    "deployed": false,
+    "nativeOrOtaPublished": false,
+    "deviceVerified": false,
+    "hostedCi": "separate exact-commit result required"
+  },
+  "limits": [
+    "The final three-destination redesign is not implemented in this slice.",
+    "Screen-level scanner and valuation guards are not fully migrated.",
+    "Normal recognition engines and pricing routes remain held.",
+    "No real reviewed-correction-to-ordinary-inference learning trace is completed.",
+    "Tests simulate native/network boundaries; no phone or scanner hardware acceptance."
+  ]
+}

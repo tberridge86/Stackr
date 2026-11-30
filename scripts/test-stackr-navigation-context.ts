@@ -85,7 +85,8 @@ for (const name of ['(tabs)', 'index', 'scan', 'scan/result', 'scan/camera', 'bi
   assert.equal(canUseBrowsingBackGesture(name), false, `${name} retains its restriction`); checks++;
 }
 const shell = readFileSync('components/StackrAppShell.tsx', 'utf8');
-assert.match(shell, /resolveActiveStackrTab\(pathname, CORE_COLLECTION_MODE \? 'collector' : mode, navigationState\)/, 'the live tab bar uses collector mode in the core app and the current mode/root state otherwise');
+assert.match(shell, /resolveActiveStackrTab\(pathname, sellerNavigationEnabled \? 'seller' : 'collector', navigationState\)/, 'the live tab bar uses collector navigation unless seller commerce is explicitly available');
+assert.match(shell, /sellerNavigationEnabled = APP_CAPABILITIES\.commerce && mode === 'seller'/, 'saved seller mode cannot bypass commerce readiness');
 assert.match(shell, /gestureEnabled: canUseBrowsingBackGesture\(route.name\)/, 'native screen options use the browsing allowlist');
 assert.match(shell, /fullScreenGestureEnabled: false/, 'full-screen back gestures remain disabled');
 

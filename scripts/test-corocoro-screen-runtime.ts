@@ -12,8 +12,10 @@ import {
   getCorocoroVerifiedPrinting,
   getCorocoroVerifiedPrintingArtwork,
   validateCorocoroVerifiedPrinting,
+  corocoroIssueEvidence,
   type CorocoroIssueGroup,
 } from '../lib/corocoroIssueArchive';
+import { getCuratedPokemonCardById } from '../lib/curatedPokemonCatalogue';
 import type { PokemonCard } from '../lib/pokemonTcg';
 import { getCorocoroIssueCoverPresentation } from '../lib/corocoroCoverReferences';
 import { getMagazineSetCoverForSet } from '../lib/magazineSetCovers';
@@ -106,19 +108,26 @@ const NativeWindowCorocoroIssueCover = nativeWindowCoverModule.CorocoroIssueCove
 
 let routeParams: { publication?: string; issue?: string; q?: string } = {};
 const pushes: unknown[] = [];
-let readCard: (id: string) => Promise<PokemonCard | null> = async () => null;
+let hasNavigationHistory = true;
+let readCard: (id: string) => Promise<PokemonCard | null> = async (id) => getCuratedPokemonCardById(id, 'ja');
+const collectionModule = compileModule('lib/corocoroIssueCollection.ts', {
+  './corocoroIssueArchive': { corocoroIssueEvidence },
+  './curatedPokemonCatalogue': { getCuratedPokemonCardById },
+  './supabase': { supabase: {} },
+});
 const screenModule = compileModule('app/corocoro.tsx', {
   react: React,
   'expo-router': {
     Link,
     Stack: { Screen: 'StackScreen' },
     router: {
-      canGoBack: () => true,
+      canGoBack: () => hasNavigationHistory,
       back: () => pushes.push('back'),
+      push: (path: unknown) => pushes.push(path),
       replace: (path: string) => pushes.push({ replace: path }),
     },
     useLocalSearchParams: () => routeParams,
-    useFocusEffect: () => {},
+    useFocusEffect: (effect: () => void | (() => void)) => React.useEffect(effect, [effect]),
   },
   'react-native': native,
   'react-native-safe-area-context': { SafeAreaView: 'SafeAreaView' },
@@ -139,12 +148,11 @@ const screenModule = compileModule('app/corocoro.tsx', {
     getCorocoroVerifiedPrintingArtwork,
     validateCorocoroVerifiedPrinting,
   },
-  '../lib/curatedPokemonCatalogue': { getCuratedPokemonCardById: () => null },
+  '../lib/curatedPokemonCatalogue': { getCuratedPokemonCardById },
   '../lib/pokemonTcg': { fetchCardById: (id: string) => readCard(id) },
   '../lib/corocoroIssueCollection': {
-    fetchCorocoroOwnedCardKeys: async () => new Set(), getCorocoroCollectionCard: () => null,
-    getCorocoroCollectionDestinations: () => ({ binderIds: [], variants: false }),
-    getCorocoroIssueOwnership: () => ({ total: 1, owned: null, pending: 0 }),
+    ...collectionModule,
+    fetchCorocoroOwnedCardKeys: async () => new Set(),
   },
   '../lib/pokedexOwnershipState': { usePokedexOwnership: () => ({ values: null, status: 'idle' }) },
   '../lib/manualCollectionDraft': { createManualCollectionDraft: () => { throw Error('Browsing cannot create a review'); } },
@@ -162,6 +170,10 @@ async function mount(params: typeof routeParams) {
 function countStackrImages(renderer: ReactTestRenderer) {
   return renderer.root.findAll((node) => String(node.type) === 'StackrImage').length;
 }
+
+const texts = (renderer: ReactTestRenderer) => renderer.root.findAll(node => String(node.type) === 'Text').map(node => node.children.join('')).join(' ');
+const collectionActions = (renderer: ReactTestRenderer) => renderer.root.findAll(node => String(node.type) === 'Pressable'
+  && typeof node.props.accessibilityLabel === 'string' && node.props.accessibilityLabel.startsWith('Add '));
 
 async function run() {
   const nativeLikeWindowIssue = getCorocoroIssuesForPublication('monthly')[0];
@@ -197,6 +209,18 @@ async function run() {
   assert.equal(countStackrImages(defaultRoute), 1,
     'Only the Monthly featured issue has an exact supplied cover at the default route');
   assert.equal(pushes.length, 0, 'Mounting the library must not navigate away');
+  const back = defaultRoute.root.findAll(node => String(node.type) === 'Pressable').find(node =>
+    node.findAll(child => String(child.type) === 'Text' && child.children.join('') === 'Back').length === 1)!;
+  assert.ok(back, 'The library exposes its Back action');
+  hasNavigationHistory = false;
+  await act(async () => back.props.onPress());
+  assert.equal(JSON.stringify(pushes.at(-1)), JSON.stringify({ replace: '/(tabs)/explore' }),
+    'A direct library entry returns to the allowed Discover route');
+  hasNavigationHistory = true;
+  await act(async () => back.props.onPress());
+  assert.equal(pushes.at(-1), 'back', 'Entry from Discover retains normal navigation history');
+  pushes.length = 0;
+  await act(async () => defaultRoute.unmount());
 
   const monthlyRoute = await mount({ publication: 'monthly' });
   assert.equal(getCorocoroIssuesForPublication('monthly').length, 34);
@@ -204,12 +228,31 @@ async function run() {
     'The monthly selection mounts each exact documented monthly issue once');
   assert.equal(countStackrImages(monthlyRoute), 27,
     'The 26 supplied covers and approved November2023 cover render; the remainder retain placeholders');
+  await act(async () => monthlyRoute.unmount());
 
   const issueRoute = await mount({ issue: 'monthly:2001-05' });
   assert.equal(issueRoute.root.findAllByType(CorocoroIssueCover).length, 1,
     'An exact issue route mounts one issue cover without changing publication identity');
   assert.equal(issueRoute.root.findAllByProps({ accessibilityLabel: 'View Shining Mew card details' }).length, 1,
     'The exact mapped card pocket remains reachable after the issue route mounts');
+  const addMew = issueRoute.root.findByProps({ accessibilityLabel: 'Add Shining Mew to collection' });
+  assert.equal(addMew.props.disabled, false, 'A verified established insert retains its collection review action');
+  assert.equal(pushes.length, 0, 'Opening a verified issue never creates a review or navigates to collection saving');
+  await act(async () => addMew.props.onPress());
+  assert.equal(pushes.at(-1), '/(auth)/login', 'A guest must sign in before opening the existing private collection review');
+  await act(async () => issueRoute.unmount());
+
+  const unresolvedIssue = await mount({ issue: 'ichiban:2025-04' });
+  assert.equal(collectionActions(unresolvedIssue).length, 0, 'An unresolved issue association cannot gain collection actions through the newly available route');
+  assert.match(texts(unresolvedIssue), /Catalogue match pending/);
+  assert.match(texts(unresolvedIssue), /Issue completion remains unverified/);
+  await act(async () => unresolvedIssue.unmount());
+
+  const disputedIssue = await mount({ issue: 'monthly:2003-06' });
+  assert.equal(collectionActions(disputedIssue).length, 0, 'Disputed issue associations retain their collection hold');
+  assert.match(texts(disputedIssue), /Sources disagree about this issue/);
+  assert.match(texts(disputedIssue), /Issue match disputed/);
+  await act(async () => disputedIssue.unmount());
 
   const pawmiRecord = getCorocoroIssueGroup('ichiban:2023-04')!.records[0];
   const pawmi = getCorocoroVerifiedPrinting(pawmiRecord.id, pawmiRecord.cards[0])!;
@@ -227,7 +270,6 @@ async function run() {
     } },
   };
   const image = (renderer: ReactTestRenderer) => renderer.root.findAll(node => String(node.type) === 'StackrImage').at(-1)!;
-  const texts = (renderer: ReactTestRenderer) => renderer.root.findAll(node => String(node.type) === 'Text').map(node => node.children.join('')).join(' ');
   const hasPrintingLink = (renderer: ReactTestRenderer) => renderer.root.findAllByProps({ accessibilityLabel: 'View Pawmi exact printing' }).length;
   const assertNoCollectionAction = (renderer: ReactTestRenderer) => {
     assert.equal(renderer.root.findAll(node => typeof node.props.accessibilityLabel === 'string'
@@ -297,7 +339,7 @@ async function run() {
   assert.equal(image(late).props.uri, undefined);
   await act(async () => late.unmount());
 
-  console.log('CoroCoro screen runtime: 34 monthly issues, original Mew, strict printing navigation/artwork, finish holds, retry and late-response isolation passed.');
+  console.log('CoroCoro screen runtime: Back and direct-entry recovery, 34 monthly issues, verified insert actions, unresolved/disputed holds, strict printing navigation/artwork, finish holds, retry and late-response isolation passed.');
 }
 
 void run().catch((error) => {

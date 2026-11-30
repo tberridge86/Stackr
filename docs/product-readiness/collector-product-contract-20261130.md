@@ -11,6 +11,9 @@ runtime head `02347f2ce922841e089facbae433dad5dbca6d4a`. Preserve its existing
 Home, catalogue, binder and ownership repairs. This document does not change
 their runtime code, merge status or device acceptance.
 
+Implementation follow-up: [route-level capabilities and CoroCoro access](../releases/collector-capabilities-corocoro-20261130.md).
+That bounded slice does not mark the wider product contract delivered.
+
 ## Product promise
 
 **Know what a card is, see a credible market value, and put it into a collection

@@ -29,6 +29,11 @@ function load(file, dependencies, extra = '') {
 }
 const policy = load('lib/appCapabilities.ts', {});
 assert.equal(policy.CORE_COLLECTION_MODE, true);
+assert.deepEqual({ ...policy.APP_CAPABILITIES }, {
+  commerce: false, community: false, collectorScanning: false,
+  cardValuation: false, corocoroCollections: true,
+});
+assert.ok(Object.isFrozen(policy.APP_CAPABILITIES), 'release capabilities cannot be changed by a caller');
 const theme = { colors: { bg: '#fff', card: '#fff', text: '#111', primary: '#6344a0', border: '#ddd' } };
 const navModes = [], activeScreens = [], activeTabs = [];
 const Stack = ({ children }) => children;
@@ -37,7 +42,7 @@ Stack.Screen = props => { activeScreens.push(props.name); return null; };
 const Tabs = ({ children }) => children;
 Tabs.Protected = Stack.Protected;
 Tabs.Screen = props => { activeTabs.push(props); return null; };
-const shell = load('components/StackrAppShell.tsx', {
+const shellDependencies = {
   react: React,
   'react-native-gesture-handler': { GestureHandlerRootView: passthrough },
   'expo-router': { Stack, router: { push() {} }, usePathname: () => '/', useRootNavigationState: () => ({}) },
@@ -56,27 +61,82 @@ const shell = load('components/StackrAppShell.tsx', {
   '../lib/haptics': { stackrHaptics: { selection() {} } },
   './CardInspectionProvider': { CardInspectionProvider: passthrough },
   './StartupReadySignal': { StartupReadySignal: () => null },
-});
+};
+const shell = load('components/StackrAppShell.tsx', shellDependencies);
 let app;
 await act(async () => { app = Renderer.create(React.createElement(shell.default, { startupVisible: false, onReady() {} })); });
-assert.deepEqual([...new Set(activeScreens)].sort(), [...policy.CORE_STACK_ROUTES].sort());
+assert.deepEqual([...new Set(activeScreens)].sort(), [...policy.CORE_STACK_ROUTES, 'corocoro'].sort());
 assert.equal(activeScreens.includes('scan'), false);
 assert.equal(activeScreens.includes('product/[id]'), false);
 assert.equal(activeScreens.includes('pokemon/[id]'), true, 'the binder Pokédex keeps its existing Pokémon detail route');
 assert.deepEqual(app.root.findAll(node => node.type === 'Button').map(node => node.props.accessibilityLabel).sort(), ['Collection', 'Home', 'Search']);
 assert.ok(navModes.length && navModes.every(mode => mode === 'collector'), 'persisted seller state cannot alter core navigation');
 await act(async () => app.unmount());
-const tabs = load('app/(tabs)/_layout.tsx', {
+const tabDependencies = {
   react: React, 'expo-router': { Tabs }, '../../lib/appCapabilities': policy,
   '../../components/StackrFunctionalIcon': { StackrFunctionalIcon: () => null },
   '../../components/theme-context': { useTheme: () => ({ theme }) },
   '../../lib/stackrIcons': { stackrIcons: {} }, '../../components/StackrScreen': { StackrCardActionIcon: () => null },
   '../../lib/stackrSizing': { stackrTabBarSizes: {} },
-});
+};
+const tabs = load('app/(tabs)/_layout.tsx', tabDependencies);
 await act(async () => { app = Renderer.create(React.createElement(tabs.default)); });
 assert.deepEqual(activeTabs.map(tab => tab.name).sort(), ['binder', 'explore', 'index', 'pokedex', 'search']);
 assert.equal(activeTabs.find(tab => tab.name === 'pokedex').options.href, null, 'Pokédex remains a Binder child rather than a primary tab');
 await act(async () => app.unmount());
+
+// Exercise the real shell and tab guards under independent release-readiness
+// settings. This does not claim that the disabled engines or price service work.
+for (const scenario of [
+  { name: 'all optional paths held', patch: { corocoroCollections: false }, scan: false, prices: false, issues: false },
+  { name: 'collector scanner only', patch: { collectorScanning: true }, scan: true, prices: false, issues: true },
+  { name: 'valuation only', patch: { cardValuation: true }, scan: false, prices: true, issues: true },
+  { name: 'scanner and valuation without commerce', patch: { collectorScanning: true, cardValuation: true }, scan: true, prices: true, issues: true },
+]) {
+  const capabilities = { ...policy.APP_CAPABILITIES, ...scenario.patch };
+  const isolatedPolicy = {
+    ...policy,
+    // A presentation change cannot bypass release capability boundaries.
+    CORE_COLLECTION_MODE: false,
+    APP_CAPABILITIES: capabilities,
+    isStackRouteEnabled: name => policy.isStackRouteEnabled(name, capabilities),
+    isTabRouteEnabled: name => policy.isTabRouteEnabled(name, capabilities),
+    isCollectorTabEnabled: key => policy.isCollectorTabEnabled(key, capabilities),
+  };
+  activeScreens.length = 0;
+  activeTabs.length = 0;
+  navModes.length = 0;
+  const candidateShell = load('components/StackrAppShell.tsx', { ...shellDependencies, '../lib/appCapabilities': isolatedPolicy });
+  await act(async () => { app = Renderer.create(React.createElement(candidateShell.default, { startupVisible: false, onReady() {} })); });
+  const enabledScreens = new Set(activeScreens);
+  for (const name of ['scan', 'scan/index', 'scan/camera', 'scan/result', 'scan/binder-page-result', 'camera']) {
+    assert.equal(enabledScreens.has(name), scenario.scan, scenario.name + ': ' + name);
+  }
+  for (const name of ['prices/index', 'value-history']) assert.equal(enabledScreens.has(name), scenario.prices, scenario.name + ': ' + name);
+  assert.equal(enabledScreens.has('corocoro'), scenario.issues, scenario.name);
+  for (const name of ['product/[id]', 'marketplace', 'listing/new', 'seller/index', 'offer/new', 'orders', 'price-builder/index',
+    'community/index', 'scan/owner', 'scan/diagnostics', 'admin/recognition-feedback']) {
+    assert.equal(enabledScreens.has(name), false, scenario.name + ' must not activate ' + name);
+  }
+  assert.deepEqual(app.root.findAll(node => node.type === 'Button').map(node => node.props.accessibilityLabel).sort(),
+    (scenario.scan ? ['Collection', 'Home', 'Scan', 'Search'] : ['Collection', 'Home', 'Search']).sort());
+  assert.ok(navModes.length && navModes.every(mode => mode === 'collector'), 'saved seller mode cannot enable commerce');
+  await act(async () => app.unmount());
+  const candidateTabs = load('app/(tabs)/_layout.tsx', { ...tabDependencies, '../../lib/appCapabilities': isolatedPolicy });
+  await act(async () => { app = Renderer.create(React.createElement(candidateTabs.default)); });
+  assert.equal(activeTabs.some(tab => tab.name === 'scan-hub'), scenario.scan, scenario.name);
+  for (const name of ['market', 'inventory', 'trade', 'community/index', 'profile']) {
+    assert.equal(activeTabs.some(tab => tab.name === name), false, scenario.name + ': ' + name);
+  }
+  await act(async () => app.unmount());
+}
+
+const everyCapability = Object.fromEntries(Object.keys(policy.APP_CAPABILITIES).map(key => [key, true]));
+for (const name of ['unknown', 'scan/owner', 'scan/diagnostics', 'admin/recognition-feedback']) {
+  assert.equal(policy.isStackRouteEnabled(name, everyCapability), false, 'owner/diagnostic routes require their own future release decision');
+}
+assert.equal(policy.isTabRouteEnabled('unknown', everyCapability), false);
+assert.equal(policy.isCollectorTabEnabled('unknown', everyCapability), false);
 
 // Render the actual Binder header and press its actual shortcut. The route
 // remains reachable in core mode without adding another primary navigation item.
@@ -261,5 +321,5 @@ await act(async () => requests[1].options.onCanonicalCard(card('card-B', 'Curren
 assert.equal(app.root.findByType('Header').props.title, 'Current');
 assert.ok(app.root.findByType('CardImage').props.uri.endsWith('/card-B/grid.png'));
 await act(async () => app.unmount());
-console.log('PASS core route/tab protection, source request suppression, local account action and canonical card race regressions');
+console.log('PASS independent collector route capabilities, CoroCoro access, commerce isolation, source request suppression, local account action and canonical card race regressions');
 
