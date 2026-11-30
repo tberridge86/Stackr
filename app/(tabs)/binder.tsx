@@ -2,7 +2,7 @@ import { StackrFunctionalIcon } from '../../components/StackrFunctionalIcon';
 import { STACKR_ICON_OUTLINE, StackrNavigationIcon } from '../../components/StackrNavigationIcon';
 import { StackrBinderButton, StackrBrowseFilterSheet, StackrBrowseFilterGroup } from '../../components/StackrBrowseControls';
 import { useTheme } from '../../components/theme-context';
-import { CORE_COLLECTION_MODE } from '../../lib/appCapabilities';
+import { APP_CAPABILITIES, CORE_COLLECTION_MODE } from '../../lib/appCapabilities';
 import { getOfficialBinderProgress } from '../../lib/binderProgress';
 import { fetchStackrCardsForSet } from '../../lib/stackrDomainAdapter';
 import { stackrHaptics } from '../../lib/haptics';
@@ -149,9 +149,10 @@ const CUSTOM_BINDER_GRID_LOGO_HEIGHT = 22;
 const COLLECTION_VAULT_SHORTCUTS: {
   label: string;
   imageIcon: ImageSourcePropType;
-  route: '/(tabs)/explore' | '/(tabs)/pokedex' | '/duplicates';
+  route: '/(tabs)' | '/(tabs)/explore' | '/(tabs)/pokedex' | '/duplicates';
   core: boolean;
 }[] = [
+  { label: 'Overview', imageIcon: stackrIcons.hub, route: '/(tabs)' as const, core: true },
   { label: 'Discover Sets', imageIcon: stackrIcons.setDiscovery, route: '/(tabs)/explore' as const, core: true },
   { label: 'Pokédex', imageIcon: stackrIcons.pokedex, route: '/(tabs)/pokedex' as const, core: true },
   { label: 'Duplicates', imageIcon: stackrIcons.duplicates, route: '/duplicates' as const, core: false },
@@ -910,12 +911,12 @@ export default function BinderLibraryScreen() {
   }, [activeAccountId, savedSessionEpoch, savedSessionPending]);
 
   // ===============================
-  // SCAN (scaffolded — coming soon)
+  // COLLECTOR SCAN
   // ===============================
 
-  const handleScanCard = async () => {
-  router.push('/scan');
-};
+  const handleScanCard = () => {
+    if (APP_CAPABILITIES.collectorScanning && !savedReadOnly) router.push('/scan');
+  };
 
   // ===============================
   // LOAD
@@ -1590,7 +1591,7 @@ export default function BinderLibraryScreen() {
 
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 8 }}>
           <View style={{ flex: 1, minWidth: 0 }}>
-            <StackrPageTitle title="Collection" accentText="ction" />
+            <StackrPageTitle title="Binders" accentText="ders" />
             <Text style={{ color: theme.colors.textSoft, fontSize: 13 }}>{visibleBinders.length} binders</Text>
           </View>
           {!CORE_COLLECTION_MODE && !savedReadOnly ? <TouchableOpacity onPress={() => router.push(ROUTES.profile)} accessibilityRole="button" accessibilityLabel="Open Profile" style={{ minHeight: 44, minWidth: 44, alignItems: 'center', justifyContent: 'center' }}>
@@ -1634,7 +1635,7 @@ export default function BinderLibraryScreen() {
         {!reorderMode && !savedReadOnly && activeAccountId ? (
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginBottom: 8, alignItems: 'center', justifyContent: 'space-between' }}>
             <StackrBinderButton label="New binder" onPress={() => router.push('/binder/new')} />
-            {!CORE_COLLECTION_MODE && (<TouchableOpacity onPress={handleScanCard} accessibilityRole="button" accessibilityLabel="Scan cards" style={{ minWidth: 44, minHeight: 44, alignItems: 'center', justifyContent: 'center' }}>
+            {APP_CAPABILITIES.collectorScanning && (<TouchableOpacity onPress={handleScanCard} accessibilityRole="button" accessibilityLabel="Scan cards" style={{ minWidth: 44, minHeight: 44, alignItems: 'center', justifyContent: 'center' }}>
               <StackrNavigationIcon name="scan" color={theme.dark ? theme.colors.text : STACKR_ICON_OUTLINE} accentColor={theme.colors.primary} size={22} />
             </TouchableOpacity>)}
             <TouchableOpacity onPress={() => setSortOpen(true)} accessibilityRole="button" accessibilityLabel={`Sort binders. ${currentSortLabel}`} style={{ minHeight: 44, paddingHorizontal: 12, flexDirection: 'row', alignItems: 'center', gap: 6 }}>
@@ -1646,6 +1647,14 @@ export default function BinderLibraryScreen() {
         <StackrBrowseFilterSheet visible={sortOpen && !reorderMode} onClose={() => setSortOpen(false)}>
           <StackrBrowseFilterGroup title="Sort binders" choices={CORE_COLLECTION_MODE ? SORT_OPTIONS.filter(option => !option.key.startsWith('value')) : SORT_OPTIONS} selected={sortBy} onSelect={(key) => { setSortBy(key as SortKey); setSortOpen(false); }} />
         </StackrBrowseFilterSheet>
+
+        {!reorderMode && !savedReadOnly ? (
+          <View style={{ flexDirection: 'row', gap: 8, marginBottom: 10 }}>
+            {COLLECTION_VAULT_SHORTCUTS.filter((item) => !CORE_COLLECTION_MODE || item.core).map((item) => (
+              <CollectionVaultShortcutButton key={item.label} onPress={() => router.push(item.route)} label={item.label} imageIcon={item.imageIcon} />
+            ))}
+          </View>
+        ) : null}
 
         {/* Loading */}
         {loading || (!savedReadOnly && auth.loading) ? (
@@ -1768,13 +1777,6 @@ export default function BinderLibraryScreen() {
           // ===============================
           <FlatList
             testID="collection-binder-grid"
-            ListHeaderComponent={
-              <View style={{ flexDirection: 'row', gap: 8, marginBottom: 10 }}>
-                {!savedReadOnly && COLLECTION_VAULT_SHORTCUTS.filter((item) => !CORE_COLLECTION_MODE || item.core).map((item) => (
-                  <CollectionVaultShortcutButton key={item.label} onPress={() => router.push(item.route)} label={item.label} imageIcon={item.imageIcon} />
-                ))}
-              </View>
-            }
             data={visibleBinders}
             keyExtractor={(item) => item.id}
             key={COLUMNS}

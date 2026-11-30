@@ -5,6 +5,8 @@ import { getEditionVariantImageUrl } from '../../lib/editionImages';
 import { StackrCardArtworkFallback } from '../../components/StackrArtworkFallback';
 import { stackrCardImageSizes } from '../../lib/stackrSizing';
 import { useTheme } from '../../components/theme-context';
+import { useAuth } from '../../components/auth-context';
+import { useIsFocused } from '@react-navigation/native';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { StackrLoadingIndicator as ActivityIndicator } from '../../components/StackrLoadingIndicator';
 import {
@@ -19,7 +21,9 @@ import { StackrBackButton } from '../../components/StackrBackButton';
 import { StackrCardIdentity } from '../../components/StackrCardIdentity';
 import { StackrCardActionIcon } from '../../components/StackrScreen';
 import { useProfile } from '../../components/profile-context';
-import { useTrade } from '../../components/trade-context';
+import { useOptionalTrade } from '../../components/trade-context';
+import { APP_CAPABILITIES } from '../../lib/appCapabilities';
+import { COLLECTOR_OCR_PROVIDER, COLLECTOR_SCAN_LANGUAGES } from '../../lib/collectorOcrSearch';
 import { useAppMode } from '../../components/app-mode-context';
 import EditionAwareCardImage from '../../components/EditionAwareCardImage';
 import PokeTraceMarketInsights from '../../components/PokeTraceMarketInsights';
@@ -34,6 +38,7 @@ import { Redirect, router, Stack, useLocalSearchParams } from 'expo-router';
 import { supabase } from '../../lib/supabase';
 import { fetchBinderById, fetchBinders } from '../../lib/binders';
 import { saveScanCollectionVariant } from '../../lib/scanCollectionVariantSave';
+import { createManualCollectionDraft } from '../../lib/manualCollectionDraft';
 import { fetchStackrPrice } from '../../lib/stackrDomainAdapter';
 import { hydrateScanCardRowsWithLiveTcgdexReferences } from '../../lib/scanCardReferenceHydration';
 import { attachLiveTcgdexCardReferences, normalizePokemonCardLanguage } from '../../lib/pokemonTcg';
@@ -285,6 +290,7 @@ export default function ScanResultRoute() {
   const { hydrated, premiumSellerAccess } = useAppMode();
   const requestedListingMode = isListingScanRequest(params);
 
+  if (requestedListingMode && !APP_CAPABILITIES.commerce) return <Redirect href="/(tabs)/scan-hub" />;
   if (requestedListingMode && !hydrated) return null;
   if (requestedListingMode && !premiumSellerAccess.allowed) {
     return <Redirect href="/(tabs)/market" />;
@@ -296,7 +302,9 @@ function ScanResultScreen() {
   const { inspectCard } = useCardInspection();
   const { theme } = useTheme();
   const { profile } = useProfile();
-  const { isWanted, toggleWishlistCard } = useTrade();
+  const { user: activeUser } = useAuth();
+  const isFocused = useIsFocused();
+  const trade = useOptionalTrade();
   const params = useLocalSearchParams<{
     imageUrl?: string;
     cardName?: string;
@@ -323,6 +331,7 @@ function ScanResultScreen() {
     }
   }, [params.cardsJson]);
   const [cards, setCards] = useState<TCGCard[]>(serializedCards);
+  const textReviewOnly = serializedCards.length > 0 && serializedCards.every((card) => card.scan_provider === COLLECTOR_OCR_PROVIDER);
   const incomingMode = typeof params.mode === 'string' ? params.mode : undefined;
   const incomingFlow = typeof params.flow === 'string' ? params.flow : undefined;
   const incomingQuery = typeof params.q === 'string' ? params.q : undefined;
@@ -338,7 +347,7 @@ function ScanResultScreen() {
     binderId: incomingBinderId,
   });
   const scanIntentConfig = getScanIntentConfig(scanIntent);
-  const isListingMode = isListingScanIntent(scanIntent) || incomingMode === 'listing' || incomingFlow === 'listing';
+  const isListingMode = APP_CAPABILITIES.commerce && (isListingScanIntent(scanIntent) || incomingMode === 'listing' || incomingFlow === 'listing');
   const generatedScanSessionIdRef = useRef(`scan-result-${Date.now()}`);
   const scanSessionId = typeof params.scanSessionId === 'string' ? params.scanSessionId : generatedScanSessionIdRef.current;
   const scanDiagnostics = useMemo(() => getScanAttemptDiagnostics(scanSessionId), [scanSessionId]);
@@ -362,7 +371,7 @@ function ScanResultScreen() {
     card?.editionHint ? EDITION_LABELS[card.editionHint] : null;
 
   const [selectedCard, setSelectedCard] = useState<TCGCard | null>(
-    serializedCards.length === 1 ? serializedCards[0] : null
+    serializedCards.length === 1 && !textReviewOnly ? serializedCards[0] : null
   );
   const [binders, setBinders] = useState<BinderOption[]>([]);
   const [selectedBinderId, setSelectedBinderId] = useState<string | null>(null);
@@ -391,6 +400,18 @@ function ScanResultScreen() {
   const priceRequestRef = useRef(0);
   const bindersRequestRef = useRef(0);
   const [rejectedPrediction, setRejectedPrediction] = useState<TCGCard | null>(null);
+  const collectionReviewInFlight = useRef(false);
+  const reviewContext = useRef({ userId: activeUser?.id ?? null, cardId: selectedCard?.id ?? null, focused: isFocused, generation: 0, mounted: true });
+  if (reviewContext.current.userId !== (activeUser?.id ?? null)
+    || reviewContext.current.cardId !== (selectedCard?.id ?? null)
+    || reviewContext.current.focused !== isFocused) {
+    reviewContext.current = { ...reviewContext.current, userId: activeUser?.id ?? null, cardId: selectedCard?.id ?? null,
+      focused: isFocused, generation: reviewContext.current.generation + 1 };
+  }
+  useEffect(() => {
+    reviewContext.current.mounted = true;
+    return () => { reviewContext.current.mounted = false; reviewContext.current.generation += 1; };
+  }, []);
   useEffect(() => {
     let disposed = false;
     setCards(serializedCards);
@@ -404,7 +425,7 @@ function ScanResultScreen() {
       // identity validation. `cardsJson` remains the sanitized source of truth.
       setCards(hydratedCards);
       setSelectedCard((current) => {
-        if (!current) return hydratedCards.length === 1 ? hydratedCards[0] ?? null : null;
+        if (!current) return hydratedCards.length === 1 && hydratedCards[0]?.scan_provider !== COLLECTOR_OCR_PROVIDER ? hydratedCards[0] ?? null : null;
         return hydratedCards.find((card) => card.id === current.id) ?? current;
       });
     }).catch(() => {
@@ -413,7 +434,54 @@ function ScanResultScreen() {
 
     return () => { disposed = true; };
   }, [serializedCards]);
-  const selectedIsChase = selectedCard ? isWanted(selectedCard.id, selectedCard.set_id) : false;
+  const selectedIsChase = APP_CAPABILITIES.commerce && selectedCard && trade ? trade.isWanted(selectedCard.id, selectedCard.set_id) : false;
+  const selectedNeedsTextReview = selectedCard?.scan_provider === COLLECTOR_OCR_PROVIDER;
+  const openCardDetailsReview = () => {
+    if (!selectedCard) return;
+    const editionHint = selectedNeedsTextReview ? null : selectedTcgVariant?.editionHint ?? selectedCard.editionHint;
+    router.push({ pathname: '/card/[id]', params: {
+      id: selectedCard.id, setId: selectedCard.set_id,
+      ...(selectedCard.language ? { language: selectedCard.language } : {}),
+      ...(editionHint ? { editionHint } : {}),
+    } } as any);
+  };
+  const openCollectionReview = async () => {
+    if (!selectedCard || !selectedNeedsTextReview || collectionReviewInFlight.current) return;
+    collectionReviewInFlight.current = true;
+    setAdding(true);
+    const generation = reviewContext.current.generation;
+    const stillActive = () => reviewContext.current.mounted && reviewContext.current.focused && reviewContext.current.generation === generation;
+    try {
+      const { data, error } = await supabase.auth.getUser();
+      if (!stillActive()) return;
+      if (error && error.name !== 'AuthSessionMissingError') throw error;
+      if (!data.user) {
+        Alert.alert('Sign in to add cards', 'Sign in, then return to this match to start a collection review.', [
+          { text: 'Cancel', style: 'cancel' },
+          { text: 'Sign in', onPress: () => router.push('/(auth)/login' as any) },
+        ]);
+        return;
+      }
+      const ownerId = data.user.id;
+      if (reviewContext.current.userId && reviewContext.current.userId !== ownerId) throw new Error('Account changed. Reopen this match under your current account.');
+      const draft = await createManualCollectionDraft(ownerId, {
+        cardId: selectedCard.id, setId: selectedCard.set_id, language: selectedCard.language,
+        cardName: selectedCard.name, cardNumber: selectedCard.number, setName: selectedCard.set_name,
+        imageUrl: selectedCard.image_large ?? selectedCard.image_small,
+      });
+      if (!stillActive()) return;
+      const current = await supabase.auth.getUser();
+      if (!stillActive()) return;
+      if (current.error) throw current.error;
+      if (current.data.user?.id !== ownerId) throw new Error('Account changed. Your saved review belongs to the account that started it.');
+      router.push({ pathname: '/collection/add-card', params: { draftId: draft.id } } as any);
+    } catch (error: any) {
+      if (stillActive()) Alert.alert('Could not open collection review', error?.message ?? 'Please try again.');
+    } finally {
+      collectionReviewInFlight.current = false;
+      if (reviewContext.current.mounted) setAdding(false);
+    }
+  };
   const selectedMatchConfidence = selectedCard ? getMatchConfidence(selectedCard) : null;
   const selectedLocalQuickScanStatus = localQuickScanExperienceEnabled
     ? getDiscreetConfidenceStatus({
@@ -478,7 +546,7 @@ function ScanResultScreen() {
     notes?: string,
     routeContext?: Record<string, unknown>
   ) => {
-    await logScanLearningEvent({
+    void logScanLearningEvent({
       scanSessionId,
       eventType,
       scanMode: null,
@@ -505,7 +573,7 @@ function ScanResultScreen() {
     setId: card.set_id,
     collectorNumber: card.number,
     language: card.language ?? card.raw_data?.language ?? null,
-    variant: selectedTcgVariant?.key ?? card.editionHint ?? card.rarity ?? null,
+    variant: card.scan_provider === COLLECTOR_OCR_PROVIDER ? null : selectedTcgVariant?.key ?? card.editionHint ?? card.rarity ?? null,
   } : null;
 
   const submitShadowPilotOutcome = async (
@@ -665,7 +733,7 @@ function ScanResultScreen() {
       setFeedbackSaving(true);
       const record = buildFeedbackRecord(action, options);
       await saveRecognitionFeedbackRecord(record);
-      await submitShadowPilotOutcome(
+      void submitShadowPilotOutcome(
         action,
         options.corrected ?? (
           action === 'confirm_result' || action === 'variant_correction'
@@ -677,17 +745,19 @@ function ScanResultScreen() {
       if (options.promptForImage) {
         promptImageContribution(record);
       } else if (!options.silent) {
-        Alert.alert('Feedback saved', 'Thanks. This correction will stay review-gated before it can affect training.');
+        Alert.alert('Feedback saved on this device', 'Your feedback is queued for review. It does not change scan matching automatically.');
       }
+      return true;
     } catch (error: any) {
-      Alert.alert('Could not save feedback', error?.message ?? 'Please try again.');
+      if (!options.silent) Alert.alert('Could not save feedback', error?.message ?? 'Please try again.');
+      return false;
     } finally {
       setFeedbackSaving(false);
     }
   };
 
   useEffect(() => {
-    if (isListingMode) {
+    if (isListingMode || textReviewOnly) {
       bindersRequestRef.current += 1;
       setBinders([]);
       setSelectedBinderId(null);
@@ -722,7 +792,7 @@ function ScanResultScreen() {
     return () => {
       if (bindersRequestRef.current === requestId) bindersRequestRef.current += 1;
     };
-  }, [bindersReloadToken, incomingBinderId, isListingMode]);
+  }, [bindersReloadToken, incomingBinderId, isListingMode, textReviewOnly]);
 
   useEffect(() => {
     priceRequestRef.current += 1;
@@ -734,7 +804,7 @@ function ScanResultScreen() {
   }, [selectedCard?.id]);
 
   useEffect(() => {
-    if (!selectedCard) {
+    if (!selectedCard || !APP_CAPABILITIES.cardValuation || selectedNeedsTextReview) {
       priceRequestRef.current += 1;
       setEbayPrice(null);
       setTcgPrice(null);
@@ -802,9 +872,13 @@ function ScanResultScreen() {
 
     void run();
     return () => { priceRequestRef.current += 1; };
-  }, [selectedCard, selectedTcgVariant?.label, selectedTcgVariant?.editionHint, selectedVariantKey]);
+  }, [selectedCard, selectedNeedsTextReview, selectedTcgVariant?.label, selectedTcgVariant?.editionHint, selectedVariantKey]);
 
   const handleAddToBinder = async () => {
+    if (selectedCard?.scan_provider === COLLECTOR_OCR_PROVIDER) {
+      await openCollectionReview();
+      return;
+    }
     if (!selectedBinderId || !selectedCard || adding || added) return;
 
     try {
@@ -962,7 +1036,8 @@ function ScanResultScreen() {
 
     const candidateRank = cards.findIndex((card) => card.id === selectedCard.id);
     setRejectedPrediction(selectedCard);
-    await logResultFeedback(
+    setSelectedCard(null);
+    void logResultFeedback(
       'match_incorrect',
       selectedCard,
       'User marked the selected scan match as incorrect.',
@@ -981,15 +1056,17 @@ function ScanResultScreen() {
         }),
       }
     );
-    await saveRecognitionFeedback('manual_correction', {
+    const saved = await saveRecognitionFeedback('manual_correction', {
       predicted: selectedCard,
       corrected: null,
       silent: true,
     });
 
     Alert.alert(
-      'Correction saved',
-      'Stackr will use this to improve future scan matches.',
+      saved ? 'Feedback saved on this device' : 'Match rejected',
+      saved
+        ? 'Your rejection is queued for review. It does not change scan matching automatically.'
+        : 'The match is no longer selected. Feedback could not be saved on this device; you can still search for the correct card.',
       [
         cards.length > 1
           ? { text: 'Choose another match', onPress: () => setSelectedCard(null) }
@@ -1000,11 +1077,11 @@ function ScanResultScreen() {
   };
 
   const handleToggleChase = async () => {
-    if (!selectedCard || chaseSaving) return;
+    if (!APP_CAPABILITIES.commerce || !trade || !selectedCard || chaseSaving) return;
 
     try {
       setChaseSaving(true);
-      await toggleWishlistCard(selectedCard.id, selectedCard.set_id);
+      await trade.toggleWishlistCard(selectedCard.id, selectedCard.set_id);
     } catch (error: any) {
       Alert.alert('Could not update Chase', error?.message ?? 'Please try again.');
     } finally {
@@ -1032,6 +1109,7 @@ function ScanResultScreen() {
 
   const handleVariantCorrectionFeedback = async () => {
     if (!selectedCard) return;
+    if (selectedNeedsTextReview) { openCardDetailsReview(); return; }
     const variant = selectedTcgVariant?.key
       ?? selectedCard.editionHint
       ?? selectedCard.rarity
@@ -1191,7 +1269,7 @@ function ScanResultScreen() {
               Scan result
             </Text>
             <Text style={{ color: theme.colors.textSoft, fontSize: 12, fontWeight: '700', marginTop: 1 }}>
-              {isListingMode ? scanIntentConfig.resultHelp : 'Confirm the match, value, and destination.'}
+              {isListingMode ? scanIntentConfig.resultHelp : 'Check the card, language, and number before choosing a binder.'}
             </Text>
           </View>
         </View>
@@ -1212,7 +1290,7 @@ function ScanResultScreen() {
             />
             <View style={{ flex: 1 }}>
               <Text variant="pageTitle" style={{ color: theme.colors.text, fontSize: 22, lineHeight: 27 }}>
-                {cards.length === 1 ? scanIntentConfig.resultTitle : `${cards.length} matches`}
+                {textReviewOnly ? 'Review possible matches' : cards.length === 1 ? scanIntentConfig.resultTitle : `${cards.length} matches`}
               </Text>
               <Text variant="support" style={{ color: theme.colors.textSoft, fontSize: 12, lineHeight: 16, marginTop: 3 }}>
                 {cards.length === 1
@@ -1237,6 +1315,8 @@ function ScanResultScreen() {
             {getEditionLabel(selectedCard) ? <TrustBadge label={getEditionLabel(selectedCard) ?? ''} icon="layers-outline" tone="purple" /> : null}
             <TouchableOpacity
               onPress={handleIncorrectMatch}
+              accessibilityRole="button"
+              accessibilityLabel="Reject selected match"
               style={{
                 alignSelf: 'flex-start',
                 minHeight: 28,
@@ -1280,7 +1360,7 @@ function ScanResultScreen() {
           </TouchableOpacity>
         ) : null}
 
-        {cards.length > 1 && (
+        {(cards.length > 1 || textReviewOnly) && (
           <PremiumCard style={{ marginTop: 16, marginBottom: 16 }}>
             <Text style={{ color: theme.colors.text, fontWeight: '900', fontSize: 16, marginBottom: 12 }}>
               {localQuickScanExperienceEnabled
@@ -1397,14 +1477,20 @@ function ScanResultScreen() {
               />
               <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 7, marginTop: 8 }}>
                 <TrustBadge label={`No. ${selectedCard.number}`} icon="pricetag-outline" tone="purple" />
+                <TrustBadge label={COLLECTOR_SCAN_LANGUAGES.find((entry) => entry.code === normalizePokemonCardLanguage(selectedCard.language))?.label ?? 'Language unknown'} icon="language-outline" tone="neutral" />
                 <TrustBadge label={selectedCard.release_date || 'Release unknown'} icon="calendar-outline" tone="neutral" />
               </View>
+              {selectedNeedsTextReview ? (
+                <Text style={{ color: theme.colors.textSoft, fontSize: 13, lineHeight: 18, marginTop: 12 }}>
+                  Text found this possible match. Check its artwork and printed number. Finish, edition, condition, and grade have not been identified. Collection review lets you confirm the printing, binder, and quantity before adding anything.
+                </Text>
+              ) : null}
 
               <View style={{ flexDirection: 'row', gap: 8, marginTop: 12 }}>
                 <TouchableOpacity
-                  onPress={() => router.push(
-                    `/card/${selectedCard.id}?setId=${selectedCard.set_id}${selectedTcgVariant?.editionHint ?? selectedCard.editionHint ? `&editionHint=${selectedTcgVariant?.editionHint ?? selectedCard.editionHint}` : ''}`
-                  )}
+                  onPress={openCardDetailsReview}
+                  accessibilityRole="button"
+                  accessibilityLabel="Open selected card details"
                   style={{
                     flex: 1,
                     minHeight: 46,
@@ -1422,7 +1508,7 @@ function ScanResultScreen() {
                     Card details
                   </Text>
                 </TouchableOpacity>
-                <TouchableOpacity
+                {APP_CAPABILITIES.commerce && trade ? <TouchableOpacity
                   onPress={handleToggleChase}
                   disabled={chaseSaving}
                   style={{
@@ -1449,7 +1535,7 @@ function ScanResultScreen() {
                   <Text style={{ color: theme.colors.primary, fontWeight: '900', fontSize: 13 }} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.82}>
                     {selectedIsChase ? 'Remove Chase' : 'Add to Chase'}
                   </Text>
-                </TouchableOpacity>
+                </TouchableOpacity> : null}
               </View>
             </PremiumCard>
 
@@ -1518,7 +1604,7 @@ function ScanResultScreen() {
                   onPress={handleVariantCorrectionFeedback}
                   disabled={feedbackSaving}
                   accessibilityRole="button"
-                  accessibilityLabel="Correct the card variant"
+                  accessibilityLabel={selectedNeedsTextReview ? 'Review card finish in details' : 'Correct the card variant'}
                   style={{
                     flexGrow: 1,
                     minWidth: 132,
@@ -1534,7 +1620,7 @@ function ScanResultScreen() {
                   }}
                 >
                   <Text style={{ color: theme.colors.primary, fontSize: 12, fontWeight: '900' }} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.76}>
-                    Correct variant
+                    {selectedNeedsTextReview ? 'Review finish' : 'Correct variant'}
                   </Text>
                 </TouchableOpacity>
                 <TouchableOpacity
@@ -1587,6 +1673,7 @@ function ScanResultScreen() {
             </PremiumCard>
 
             {/* Provider-neutral Stackr market range */}
+            {APP_CAPABILITIES.cardValuation && !selectedNeedsTextReview ? <>
             <View style={{
               backgroundColor: theme.colors.card,
               borderRadius: 18, padding: 16,
@@ -1714,6 +1801,12 @@ function ScanResultScreen() {
               number={selectedCard.number}
               language={selectedCard.language ?? selectedCard.raw_data?.language ?? null}
             />
+            </> : (
+              <PremiumCard style={{ marginBottom: 14 }}>
+                <Text style={{ color: theme.colors.text, fontSize: 16, fontWeight: '900', marginBottom: 4 }}>Market value unavailable</Text>
+                <Text style={{ color: theme.colors.textSoft, fontSize: 13, lineHeight: 18 }}>You can still review this match and add it to a binder.</Text>
+              </PremiumCard>
+            )}
 
             {/* Listing or binder action */}
             {isListingMode ? (
@@ -1755,6 +1848,15 @@ function ScanResultScreen() {
                   )}
                 </TouchableOpacity>
               </View>
+            ) : selectedNeedsTextReview ? (
+              <PremiumCard style={{ marginBottom: 14 }}>
+                <Text style={{ color: theme.colors.text, fontSize: 16, fontWeight: '900', marginBottom: 8 }}>Review before adding</Text>
+                <Text style={{ color: theme.colors.textSoft, fontSize: 13, lineHeight: 18, marginBottom: 12 }}>Choose a binder and quantity in collection review. New entries use the binder’s default condition, which you confirm before saving; this scan has not assessed condition or identified a finish or grade.</Text>
+                <TouchableOpacity onPress={openCollectionReview} disabled={adding} accessibilityRole="button" accessibilityState={{ busy: adding, disabled: adding }} accessibilityLabel="Review collection add"
+                  style={{ backgroundColor: theme.colors.primary, borderRadius: 14, minHeight: 48, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 14, opacity: adding ? 0.6 : 1 }}>
+                  <Text style={{ color: '#FFFFFF', fontSize: 15, fontWeight: '900' }}>{adding ? 'Opening review…' : 'Review collection add'}</Text>
+                </TouchableOpacity>
+              </PremiumCard>
             ) : !added ? (
               <View style={{
                 backgroundColor: theme.colors.card,

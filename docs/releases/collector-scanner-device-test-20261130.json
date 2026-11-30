@@ -1,0 +1,148 @@
+{
+  "schema_version": 1,
+  "prepared_at_utc": "2026-11-30T14:58:38.059523+00:00",
+  "purpose": "Ordinary iOS collector camera test candidate; Cards, Binders and Scan",
+  "source": {
+    "parent_commit": "03d4447328cda00a62ae0073f883ceed2d5f399d",
+    "reconciled_main": "665523719b1d637ec4c06fbcbfd209e565a4a01f",
+    "matching_pull_request": 465,
+    "publication_branch": "fix/build64-collection-experience-20261104",
+    "source_sha256": {
+      ".github/workflows/platform-ci.yml": "43cf8817fafdee6107657f90d9f5ffad0b2b54682b68778f191afc1f1b8a3000",
+      "app/(tabs)/_layout.tsx": "8d2c4e4a6966eefa07de7a0d4da31bae4d3286e7c2a044ab61ca07654667ab7e",
+      "app/(tabs)/binder.tsx": "5329776ebc1488600c0c98dc740e908635fcb104c71231a98fd8ef0ade0e9d1c",
+      "app/(tabs)/search.tsx": "74473af13de7ab8996a803413e779bda49cd4eb9947c27ad6c1f179ff2e6d997",
+      "app/collection/add-card.tsx": "3332f2f1055d79c7d9749f1807ffdb30fc6a8e7f5ad9dbf40b6096801edc858e",
+      "app/index.tsx": "84b3f0883c05c89806bb36ea45d8e4bc8b8eb956b37531ebb0e64204b3519df1",
+      "app/scan/result.tsx": "ff33e18a16bbad3dba775a0bd338c84a4ea214e6a3312aea7f282dc19aaae4eb",
+      "features/scan/ScanScreen.tsx": "0fc7647cf5d24cfb8b647fb11d7bbeab6ec224885695c8817e62692072e88941",
+      "lib/appCapabilities.ts": "4e55a8e941323e803b1fcd51c38e6e8f1cf8640421674d836cd583e011bf080d",
+      "lib/collectorOcrSearch.ts": "e2669ef8f4e2d5f751e4548b26b625a021486e6289f3de32364283309bd44cf0",
+      "lib/routes.ts": "cd4dbf4112da1d2e7caa722cde2672a586083b1fc28aa68c9534ff56c1798840",
+      "lib/stackrNavigationContext.ts": "110e46175ed9df7cee18fa0b82aa891777351115a8ccc2c797415e1261b47af5",
+      "package.json": "b31a88285b1baf0d0f07597e81f99f03e0c795e44a52beea2630963d8becf0c1",
+      "scripts/test-collector-ocr-search.ts": "139db480bc443a6a5020979ad25db84f4c71f88f9984f6650c386b041725b460",
+      "scripts/test-collector-scanner-runtime.ts": "11f57d38fe273b96dc19f4de7916a9b18f8beca63f4ed8ce7ff92f6ea4037e57",
+      "scripts/test-core-app-scope.mjs": "55a6764be3879583d77aecb0f16cd811ac2cf11038f26d88de86a43edd73df59",
+      "scripts/test-manual-collection-review-runtime.ts": "4f87dd90ec00dc0df1ec656ea88c9558f37de2dedd2cc7cee2cd085dfc95a319",
+      "scripts/test-stackr-navigation-context.ts": "55c1fbc1039fabf0f115680757bb282cc7a9060b9793b514da5d5a2a4978f280"
+    },
+    "exact_publication_and_ci_record": "https://github.com/tberridge86/Stackr/pull/465"
+  },
+  "preserved_scanner_evidence": {
+    "pr_471": "f8563f9ad37a29e87a42b1af99e25a2c172ef9dc",
+    "pr_472": "42c6946533c896cb9063211677b109fb4e4affea",
+    "protected_benchmarks_changed": false
+  },
+  "checks": [
+    {
+      "command": "npm run typecheck",
+      "exit_code": 0,
+      "log_sha256": "8b93571663ad926b754a9acadb99fd2debe9c22785ad9464dab4c2e1854ef94a"
+    },
+    {
+      "command": "npm run lint",
+      "exit_code": 0,
+      "log_sha256": "8ca82e391d3b185ef4c7aaea5fb6b65ca5dcf45a190f5610922a15886d9cf1d2"
+    },
+    {
+      "command": "npm run test:collector-scanner",
+      "exit_code": 0,
+      "log_sha256": "6ad688f2054e6b6c9b57e27230b5efd1b164d4b3611f68fa4db3163a95fca280"
+    },
+    {
+      "command": "npm run test:core-collection",
+      "exit_code": 0,
+      "log_sha256": "5149bf359a94bf26013ee54371f2be8e21b262d7c19e5cbd46c177fe89c46f1a"
+    },
+    {
+      "command": "node --import tsx scripts/test-stackr-navigation-context.ts",
+      "exit_code": 0,
+      "log_sha256": "03565df065ab2f377d409870267e779dfffe94c3c24e053e0c4b7590dfcffaa2"
+    },
+    {
+      "command": "node --import tsx scripts/test-manual-collection-review.ts",
+      "exit_code": 0,
+      "log_sha256": "cde71b41821e9bd27fb280d5bb53b5e025a0267cd9728419bbfbf4a390f94cc8"
+    },
+    {
+      "command": "node --import tsx scripts/test-scan-collection-save.ts",
+      "exit_code": 0,
+      "log_sha256": "25074e84b5d882f53ff40e22bf8c5a54df2ca529b8266643e3f743945b412c12"
+    },
+    {
+      "command": "node --import tsx scripts/test-scan-composite-save.ts",
+      "exit_code": 0,
+      "log_sha256": "427fdb29beff1522c3a5e1a3e96b769bd8b1fe43a8a7a6757ab45b2950d6223b"
+    },
+    {
+      "command": "npm run test:mobile-scanner-routing",
+      "exit_code": 0,
+      "log_sha256": "0343ff00e42a8621ad771f0611e36d8a1f996968889ccc62458cbcd7a7ab986b"
+    },
+    {
+      "command": "npm run test:scanner-pipeline",
+      "exit_code": 0,
+      "log_sha256": "9f8218a94abf3cc4436e44eca2e0cf2d3b2d3ed178cf8b0382b5cc8724338fc7"
+    },
+    {
+      "command": "node --import tsx scripts/test-scan-navigation-serialization.ts",
+      "exit_code": 0,
+      "log_sha256": "d6739f2ce3a7c70bd8a04661eaa653bcd480a6f39df6fbf87018589cfe728cab"
+    },
+    {
+      "command": "npm run test:local-ocr-card-matcher",
+      "exit_code": 0,
+      "log_sha256": "2fafae2653a75533293f7f72cb971ed5bf12c448e6565b3260dc830b81cf432f"
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0
+    }
+  ],
+  "lint": {
+    "errors": 0,
+    "existing_warnings": 8
+  },
+  "independent_review": {
+    "scanner_identity_pricing_account_and_capture": "evidence_analysis reviewed new_scan_sources implementation; passed after recorded alias/reset/manual-review corrections",
+    "navigation": "evidence_analysis reviewed coordinator navigation; coordinator reviewed Binder shortcut reachability repair",
+    "manual_review_account_mask": "coordinator independently reviewed evidence_analysis implementation and ran actual runtime regression"
+  },
+  "scope_limits": [
+    "Native camera/OCR/image processing and physical-card recognition accuracy unmeasured.",
+    "The eight-second deadline is only for catalogue lookup; no end-to-end latency claim.",
+    "Price availability remains disabled; no fabricated prices or assessed finish/condition/grade.",
+    "Feedback is local and review-gated; no versioned learning promotion or automatic retraining is claimed.",
+    "Seller Sweep and Ricoh import are not completed by this slice."
+  ],
+  "backend_recovery": {
+    "project_id": "d205637b-5376-41aa-9169-1015ba88fec3",
+    "environment_id": "b4304736-cac8-4ca9-92a7-93f7f6499c2f",
+    "service_id": "299d7ad4-5ed8-4301-b609-ef99274078d0",
+    "attempted_deployment_id": "92bcf761-8b24-4337-a537-5de165cee60d",
+    "attested_backend_source": "67755c1a5574e26c4aeec0ade21053641331454b",
+    "unchanged_backend_tree": "e2209b67ae86625261227c010b16ce15b6a69f76",
+    "result": "rejected_no_deployment_started",
+    "provider_error_code": "INVALID_ARGUMENT",
+    "provider_reason": "Your trial has expired. Please select a plan to continue using Railway.",
+    "additional_provider_observation": "Removed deployment reported no build to copy despite prior canRedeploy=true. Recheck after billing is active.",
+    "readback_at_utc": "2026-11-30T14:29:26Z",
+    "readback_status": "Offline; no active deployments",
+    "preserved_staged_patch": "6760f37e-07d2-4f20-b1d5-42d41ffee8b0",
+    "plan_or_billing_changed": false
+  },
+  "milestones_at_preparation": {
+    "implemented": true,
+    "local_tests_passed": true,
+    "independent_review_passed": true,
+    "published": false,
+    "hosted_ci_passed": false,
+    "merged": false,
+    "native_build_requested": false,
+    "deployed": false,
+    "device_verified": false
+  },
+  "rollback": "Revert the scanner-test source commit identified in PR465; preserve parent collection repairs and all holdings. An installed-app rollback requires the normal release lane.",
+  "next_dependency": "Activate existing Railway billing and revalidate retained-build recovery; source rebuild requires explicit offline-recovery evidence rather than bypassing current release gates."
+}

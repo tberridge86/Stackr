@@ -11,13 +11,13 @@ export type AppCapabilities = Readonly<{
 
 /**
  * Release readiness, not account authorization or an environment override.
- * Scanning and valuation must prove their normal app paths before activation;
- * neither should require enabling commerce or the full legacy presentation.
+ * The collector test revision exposes the reviewed camera/OCR path. Dedicated
+ * valuation routes remain held; neither requires the legacy commerce surface.
  */
 export const APP_CAPABILITIES: AppCapabilities = Object.freeze({
   commerce: false,
   community: false,
-  collectorScanning: false,
+  collectorScanning: true,
   cardValuation: false,
   corocoroCollections: true,
 });
@@ -95,7 +95,7 @@ export function isTabRouteEnabled(name: string, capabilities: AppCapabilities = 
 }
 
 export function isCollectorTabEnabled(key: string, capabilities: AppCapabilities = APP_CAPABILITIES): boolean {
-  if (['home', 'collection', 'search'].includes(key)) return true;
+  if (['collection', 'search'].includes(key)) return true;
   if (key === 'scan') return capabilities.collectorScanning;
   if (key === 'market') return capabilities.commerce;
   return false;

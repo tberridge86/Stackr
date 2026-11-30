@@ -12,7 +12,7 @@ export default function TabLayout() {
   const { theme } = useTheme();
   return (
     <Tabs
-      initialRouteName="index"
+      initialRouteName="search"
       screenOptions={({ route }) => ({
         headerShown: false,
         tabBarStyle: { display: 'none' },
@@ -43,7 +43,7 @@ export default function TabLayout() {
       })}
     >
       <Tabs.Protected guard={isTabRouteEnabled("index")}>
-        <Tabs.Screen name="index" options={{ title: 'Home' }} />
+        <Tabs.Screen name="index" options={{ title: 'Collection overview', href: null }} />
       </Tabs.Protected>
       <Tabs.Protected guard={isTabRouteEnabled("binder")}>
         <Tabs.Screen name="binder" options={{ title: 'Binders' }} />
@@ -55,7 +55,7 @@ export default function TabLayout() {
         <Tabs.Screen name="market" options={{ title: 'Market' }} />
       </Tabs.Protected>
       <Tabs.Protected guard={isTabRouteEnabled("search")}>
-        <Tabs.Screen name="search" options={{ title: 'Search' }} />
+        <Tabs.Screen name="search" options={{ title: 'Cards' }} />
       </Tabs.Protected>
       <Tabs.Protected guard={isTabRouteEnabled("community/index")}>
         <Tabs.Screen name="community/index" options={{ title: 'Community', href: null }} />

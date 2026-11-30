@@ -7,12 +7,39 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { Text } from '../../components/Text';
 import { StackrBackButton } from '../../components/StackrBackButton';
 import { useTheme } from '../../components/theme-context';
+import { useAuth } from '../../components/auth-context';
 import { fetchBinders, type BinderRecord } from '../../lib/binders';
 import { supabase } from '../../lib/supabase';
 import { discardManualCollectionDraft, loadManualCollectionDraft, updateManualCollectionDraft, type ManualCollectionDraft } from '../../lib/manualCollectionDraft';
 import { resumeOwnedCardBatchToBinder, createCollectionBatchRequestKey, persistVerifiedCollectionBatchRecoveryIntent } from '../../lib/collectionBatch';
 
-export default function ManualCollectionReviewScreen() {
+export default function ManualCollectionReviewRoute() {
+  const { theme } = useTheme();
+  const auth = useAuth();
+  const ownerUserId = !auth.loading && !auth.error ? auth.user?.id ?? null : null;
+
+  // Changing this key unmounts the previous account's private state during
+  // render, before effect cleanup or a delayed read can repaint the screen.
+  if (ownerUserId) return <ManualCollectionReviewScreen key={ownerUserId} ownerUserId={ownerUserId} />;
+
+  return <SafeAreaView style={{ flex: 1, backgroundColor: theme.colors.bg, padding: 16, gap: 18 }}>
+    <Stack.Screen options={{ headerShown: false }} />
+    <StackrBackButton onPress={() => router.canGoBack() ? router.back() : router.replace('/(tabs)/scan-hub' as any)} />
+    <Text accessibilityRole="header" style={{ color: theme.colors.text, fontSize: 23, fontWeight: '900' }}>Add to collection</Text>
+    {auth.loading ? <ActivityIndicator color={theme.colors.primary} /> : null}
+    <Text accessibilityRole={auth.loading ? undefined : 'alert'} style={{ color: theme.colors.textSoft, lineHeight: 21 }}>
+      {auth.loading ? 'Checking your sign-in before opening this review.'
+        : auth.error ? 'Your sign-in could not be checked. Retry before opening this review.'
+          : 'Sign in with the account that started this review.'}
+    </Text>
+    {!auth.loading ? <TouchableOpacity accessibilityRole="button" style={{ minHeight: 48, justifyContent: 'center' }}
+      onPress={() => auth.error ? void auth.refreshAuth() : router.push('/(auth)/login' as any)}>
+      <Text style={{ color: theme.colors.primary, fontWeight: '800' }}>{auth.error ? 'Retry sign-in check' : 'Sign in'}</Text>
+    </TouchableOpacity> : null}
+  </SafeAreaView>;
+}
+
+function ManualCollectionReviewScreen({ ownerUserId }: { ownerUserId: string }) {
   const { theme } = useTheme();
   const { draftId } = useLocalSearchParams<{ draftId?: string }>();
   const [draft, setDraft] = useState<ManualCollectionDraft | null>(null);
@@ -36,17 +63,18 @@ export default function ManualCollectionReviewScreen() {
     setBinders([]);
     void (async () => {
       const { data, error: authError } = await supabase.auth.getUser();
+      if (!active) return;
       if (authError) throw authError;
-      if (!data.user) throw new Error('Sign in with the account that started this review.');
-      const [restored, destinations] = await Promise.all([loadManualCollectionDraft(data.user.id), fetchBinders()]);
+      if (data.user?.id !== ownerUserId) throw new Error('Sign in with the account that started this review.');
+      const [restored, destinations] = await Promise.all([loadManualCollectionDraft(ownerUserId), fetchBinders()]);
       if (!restored || (draftId && restored.id !== draftId)) throw new Error('This review is unavailable. Resume your saved review from Scan.');
-      if (active) { setDraft(restored); setBinders(destinations); }
+      if (active) { setDraft(restored); setBinders(destinations.filter((binder) => binder.user_id === ownerUserId)); }
     })().catch((failure) => { if (active) setError(failure?.message ?? 'Could not load the collection review.'); })
       .finally(() => { if (active) setLoading(false); });
     return () => { active = false; };
   // Retry deliberately reloads the account, review and available destinations.
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [draftId, retry]));
+  }, [draftId, ownerUserId, retry]));
 
   usePreventRemove(busy && !discarded, () => Alert.alert('Saving review', 'Wait for this operation to finish before leaving.'));
   const back = () => router.canGoBack() ? router.back() : router.replace('/(tabs)/scan-hub' as any);
