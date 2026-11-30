@@ -71,7 +71,9 @@ export function buildCollectorOcrQueryPlan(regions: LocalOcrRegionText[]): Colle
     .flatMap((region) => region.text.split(/\r?\n/))
     .map((line) => normalise(line).replace(/\bHP\s*\d+\b|\b\d+\s*HP\b/gi, '')
       .replace(/\b(?:BASIC|STAGE\s*\d+)\b/gi, '').trim())
-    .find((line) => line.length >= 2 && line.length <= 80 && /\p{L}/u.test(line)) ?? '';
+    // Keep a captured fragment as name evidence. Silently discarding it would
+    // allow an unrelated card through the number-only review path.
+    .find((line) => line.length >= 1 && line.length <= 80 && /\p{L}/u.test(line)) ?? '';
   const setText = regions.filter((region) => region.role === 'set-code').map((region) => normalise(region.text)).join(' ');
   const setCode = [...setText.matchAll(/\b([A-Z]{1,4}\d{0,3}[A-Z]?)\b/g)]
     .map((match) => match[1]).find((value) => value.length >= 2 && !/^(HP|NO|ILL|TM|GX|EX|V|BASIC)$/.test(value)) ?? '';
@@ -84,12 +86,36 @@ export function buildCollectorOcrQueryPlan(regions: LocalOcrRegionText[]): Colle
   return { queries, name, printed, text };
 }
 
+function comparableName(value: unknown) {
+  // NFKC preserves script identity and composes voiced/combining characters.
+  // Ignore typography, not meaningful symbols such as Nidoran's gender sign.
+  return typeof value === 'string' ? normalise(value).toLowerCase()
+    .replace(/[\p{P}\p{Z}\p{Cf}\s]/gu, '') : '';
+}
+
+const CARD_CLASS_SUFFIX = /^(.*?)(?:vmax|vstar|lv\.?x|break|gx|ex|v)$/iu;
+const CARD_CLASS_ONLY = /^(?:vmax|vstar|lvx|break|gx|ex|v)$/u;
+
+function candidateNameRank(row: CatalogueRow, scanned: string) {
+  const scannedName = comparableName(scanned);
+  if (!scannedName || CARD_CLASS_ONLY.test(scannedName)) return 0;
+  const names = [row.name, row.local_name, row.original_name, row.english_display_name,
+    row.raw_data?.name, row.raw_data?.local_name, row.raw_data?.original_name, row.raw_data?.english_display_name];
+  if (names.some((name) => comparableName(name) === scannedName)) return 2;
+  // A name crop can omit a card-class suffix: Giratina can review Giratina V.
+  // Only omit the candidate's trailing class; a scanned V cannot match VSTAR,
+  // and partial species names (Mew/Mewtwo) or one-letter substrings never match.
+  return names.some((name) => {
+    const base = typeof name === 'string' ? normalise(name).match(CARD_CLASS_SUFFIX)?.[1] : '';
+    // Latin names need a separator: Calyrex must never become "Calyr".
+    // Japanese, Chinese and Korean names commonly adjoin a Latin class suffix.
+    return base && !/\p{Script=Latin}$/u.test(base) && comparableName(base) === scannedName;
+  }) ? 1 : 0;
+}
+
 function candidateRank(row: CatalogueRow, plan: CollectorOcrQueryPlan) {
-  const names = [row.name, row.raw_data?.local_name, row.raw_data?.english_display_name]
-    .map((value) => normalise(value).toLowerCase()).filter(Boolean);
-  const scannedName = normalise(plan.name).toLowerCase();
   return (plan.printed && normaliseNumber(row.number) === plan.printed.number ? 2 : 0)
-    + (scannedName && names.some((name) => scannedName.includes(name) || name.includes(scannedName)) ? 1 : 0);
+    + candidateNameRank(row, plan.name);
 }
 
 function reviewCandidates(rows: CatalogueRow[], language: CollectorScanLanguage, plan: CollectorOcrQueryPlan) {
@@ -100,6 +126,9 @@ function reviewCandidates(rows: CatalogueRow[], language: CollectorScanLanguage,
     if (plan.printed && normaliseNumber(row.number) !== plan.printed.number) return false;
     const total = row.raw_data?.set?.printedTotal ?? row.set_printed_total;
     if (plan.printed?.total && total != null && normaliseNumber(total) !== plan.printed.total) return false;
+    // The API may prioritise a collector number over the supplied name. Number
+    // agreement is insufficient when captured name evidence contradicts it.
+    if (plan.name && candidateNameRank(row, plan.name) === 0) return false;
     return true;
   }).sort((left, right) => candidateRank(right, plan) - candidateRank(left, plan))
     .slice(0, 3).map((row) => ({

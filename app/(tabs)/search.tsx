@@ -1,4 +1,5 @@
 import { CORE_COLLECTION_MODE } from '../../lib/appCapabilities';
+import { CollectorDiscoveryLinks } from '../../components/CollectorDiscoveryLinks';
 import { catalogueVariantLabel } from '../../lib/catalogueVariantPresentation';
 import { SearchPagination, mergeSearchRows, searchCardLookupIds, searchOwnedQuantities, type SearchPageMetadata, type SearchPageState } from '../../lib/searchPagination';
 import { StackrBrowseToolbar } from '../../components/StackrBrowseControls';
@@ -1700,7 +1701,7 @@ export default function GlobalSearchScreen() {
             icon={searchIcons.search}
             imageIcon={stackrIcons.searchCard}
             title="Search your collecting world"
-            body={CORE_COLLECTION_MODE ? "Find cards and sets for your binders." : "Find cards, sets, sealed products and Market listings."}
+            body={CORE_COLLECTION_MODE ? "Find a card, browse set card lists, or open the CoroCoro magazine archive." : "Find cards, sets, sealed products and Market listings."}
           />
           {recentSearches.length > 0 ? (
             <View style={{ gap: 10 }}>
@@ -2040,6 +2041,7 @@ export default function GlobalSearchScreen() {
                 title={showcaseConfig?.title ?? (CORE_COLLECTION_MODE ? 'Cards' : 'Search')}
                 accentText={showcaseConfig ? undefined : CORE_COLLECTION_MODE ? 'ds' : 'rch'}
               />
+              {CORE_COLLECTION_MODE && !showcaseConfig ? <CollectorDiscoveryLinks /> : null}
               <StackrBrowseToolbar
                 horizontalInset={0}
                 search={query}

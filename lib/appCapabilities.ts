@@ -12,7 +12,8 @@ export type AppCapabilities = Readonly<{
 /**
  * Release readiness, not account authorization or an environment override.
  * The collector test revision exposes the reviewed camera/OCR path. Dedicated
- * valuation routes remain held; neither requires the legacy commerce surface.
+ * valuation routes remain held. A reviewed single-scan price check belongs to
+ * collectorScanning; neither requires the legacy commerce surface.
  */
 export const APP_CAPABILITIES: AppCapabilities = Object.freeze({
   commerce: false,

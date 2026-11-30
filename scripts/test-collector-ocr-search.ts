@@ -21,10 +21,10 @@ const regions = [
   { role: 'collector-number' as const, text: '199/165' },
   { role: 'set-code' as const, text: 'MEW' },
 ];
-function card(id: string, language = 'en', number = '199') {
-  return { id, language, number, name: 'Charizard ex', set_id: 'canonical-set', set_name: '151',
+function card(id: string, language = 'en', number = '199', name = 'Charizard ex', total = 165) {
+  return { id, language, number, name, set_id: 'canonical-set', set_name: '151',
     raw_data: { stackr: { canonical: true, cardId: id, defaultVariantId: `${id}-normal`,
-      variants: [{ variantId: `${id}-normal`, variantCode: 'normal' }, { variantId: `${id}-holo`, variantCode: 'holo' }] }, set: { printedTotal: 165 } } };
+      variants: [{ variantId: `${id}-normal`, variantCode: 'normal' }, { variantId: `${id}-holo`, variantCode: 'holo' }] }, set: { printedTotal: total } } };
 }
 async function run() {
   const plan = buildCollectorOcrQueryPlan(regions);
@@ -60,10 +60,69 @@ async function run() {
 
   const prefixRegions = [{ role: 'name' as const, text: 'Mew' }, { role: 'collector-number' as const, text: 'TG19/TG30' }];
   const prefixed = await searchCollectorOcrCandidates(prefixRegions, 'en', { search: async () => [
-    { ...card('prefix', 'en', 'TG19'), raw_data: { ...card('prefix').raw_data, set: {} } },
-    { ...card('plain', 'en', '19'), raw_data: { ...card('plain').raw_data, set: {} } },
+    { ...card('prefix', 'en', 'TG19', 'Mew'), raw_data: { ...card('prefix').raw_data, set: {} } },
+    { ...card('plain', 'en', '19', 'Mew'), raw_data: { ...card('plain').raw_data, set: {} } },
   ] });
   assert.equal(prefixed.cards.map((entry) => entry.id).join(','), 'prefix');
+
+  // Reproduce a live API response that promotes number-only matches over a
+  // supplied name. All totals deliberately match so only the name guard wins.
+  const giratinaRegions = [{ role: 'name' as const, text: 'BASIC Giratina V HP 220' },
+    { role: 'collector-number' as const, text: '186/196' }];
+  const unrelated = [card('crustle', 'en', '186', 'Crustle', 196),
+    card('aurora', 'en', '186', 'Aurora Energy', 196), card('medicham', 'en', '186', 'Medicham V', 196)];
+  const wrongNames = await searchCollectorOcrCandidates(giratinaRegions, 'en', { search: async () => unrelated });
+  assert.equal(wrongNames.status, 'no_candidates');
+  assert.equal(wrongNames.cards.length, 0, 'unrelated number-186 cards cannot survive a clear Giratina V name');
+  const correctName = await searchCollectorOcrCandidates(giratinaRegions, 'en', { search: async () => [
+    ...unrelated, card('giratina-v', 'en', '186', 'Giratina V', 196),
+    card('giratina-vstar', 'en', '186', 'Giratina VSTAR', 196),
+  ] });
+  assert.equal(correctName.cards.map(entry => entry.id).join(','), 'giratina-v', 'a captured card-class suffix cannot match a conflicting class');
+  const withoutClass = await searchCollectorOcrCandidates([
+    { role: 'name', text: 'Giratina' }, { role: 'collector-number', text: '186/196' },
+  ], 'en', { search: async () => [...unrelated, card('giratina-v', 'en', '186', 'Giratina V', 196)] });
+  assert.equal(withoutClass.cards.map(entry => entry.id).join(','), 'giratina-v', 'an omitted trailing class can remain a review candidate, never an accepted identity');
+  assert.equal(withoutClass.cards[0].scan_confidence, null);
+
+  for (const [scanned, candidate] of [['Ｇｉｒａｔｉｎａ　Ｖ', 'Giratina V'],
+    ['Farfetch’d', "Farfetch'd"], ['Mr Mime', 'Mr. Mime'], ['Ho–Oh', 'Ho-Oh'], ['Flabe\u0301be\u0301', 'Flabébé']]) {
+    const typography = await searchCollectorOcrCandidates([{ role: 'name', text: scanned }], 'en', {
+      search: async () => [card('typography', 'en', '199', candidate)],
+    });
+    assert.equal(typography.cards.map(entry => entry.id).join(','), 'typography', `Unicode and punctuation typography remains usable: ${scanned}`);
+  }
+
+  for (const [language, nativeName, field] of [
+    ['ja', 'ギラティナV', 'original_name'], ['zh-cn', '骑拉帝纳V', 'local_name'],
+    ['zh-tw', '騎拉帝納V', 'name'], ['ko', '기라티나V', 'local_name'],
+  ] as const) {
+    const local = card(`local-${language}`, language, '186', 'Giratina V', 196);
+    const native = { ...local, raw_data: { ...local.raw_data, [field]: nativeName, english_display_name: 'Giratina V' } };
+    const localized = await searchCollectorOcrCandidates([
+      { role: 'name', text: nativeName.normalize('NFD') }, { role: 'collector-number', text: '186/196' },
+    ], language, { search: async () => [
+      native, card('english-proxy', 'en', '186', nativeName, 196),
+      card('unrelated-local', language, '186', 'Medicham V', 196),
+    ] });
+    assert.equal(localized.cards.map(entry => entry.id).join(','), local.id, `${language} uses its own canonical native identity, including normalized combining characters`);
+    assert.equal(localized.cards[0].language, language);
+  }
+
+  for (const [scanned, candidate] of [['Mew', 'Mewtwo'], ['Calyr', 'Calyrex'], ['G', 'Giratina V'], ['V', 'Giratina V'],
+    ['G1ratlna V', 'Giratina V'], ['Nidoran♀', 'Nidoran♂'], ['キャラドス', 'ギャラドス']]) {
+    const uncertain = await searchCollectorOcrCandidates([
+      { role: 'name', text: scanned }, { role: 'collector-number', text: '186/196' },
+    ], 'en', { search: async () => [card('unrelated-or-uncertain', 'en', '186', candidate, 196)] });
+    assert.equal(uncertain.status, 'no_candidates', `uncertain or contradictory name evidence needs manual recovery: ${scanned}`);
+    assert.equal(uncertain.cards.length, 0);
+  }
+  const numberOnly = await searchCollectorOcrCandidates([{ role: 'collector-number', text: '186/196' }], 'en', {
+    search: async () => unrelated,
+  });
+  assert.equal(numberOnly.status, 'review_required');
+  assert.equal(numberOnly.cards.length, 3, 'without captured name evidence, number candidates remain available for explicit review');
+  assert.ok(numberOnly.cards.every(entry => entry.scan_confidence === null));
 
   const deadline = await searchCollectorOcrCandidates(regions, 'en', { deadlineMs: 15, search: () => new Promise(() => {}) });
   assert.equal(deadline.status, 'timed_out', 'an uncooperative transport cannot keep the screen waiting');
@@ -96,6 +155,6 @@ async function run() {
   const noText = await searchCollectorOcrCandidates([], 'en', { search: async () => { throw new Error('Must not search empty text'); } });
   assert.equal(noText.status, 'no_text');
   assert.equal(noText.queryCount, 0);
-  console.log('Collector OCR search: canonical language/printing, review-only evidence, request budget, deadline and cancellation checks passed.');
+  console.log('Collector OCR search: canonical language/printing/name, Unicode typography, conservative uncertain-name rejection, review-only evidence, request budget, deadline and cancellation checks passed.');
 }
 void run().catch((error) => { console.error(error); process.exitCode = 1; });

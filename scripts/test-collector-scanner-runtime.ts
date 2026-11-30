@@ -43,6 +43,8 @@ let photoCount = 0;
 let ownershipWrites = 0;
 let priceRequests = 0;
 let authUserId: string | null = null;
+let authLoading = false;
+let authError: string | null = null;
 let authLookup: () => Promise<any> = async () => ({ data: { user: authUserId ? { id: authUserId } : null }, error: null });
 const draftStorage = new Map<string, string>();
 let draftWriteFails = false;
@@ -139,8 +141,9 @@ const captureDependencies = {
 const Capture = load('features/scan/ScanScreen.tsx', captureDependencies).default;
 const resultDependencies = {
   ...common,
+  '../../components/ScanCardValuation': { ScanCardValuation: 'ScanCardValuation' },
   '@react-navigation/native': { useIsFocused: () => true },
-  '../../components/auth-context': { useAuth: () => ({ user: authUserId ? { id: authUserId } : null }) },
+  '../../components/auth-context': { useAuth: () => ({ user: authUserId ? { id: authUserId } : null, loading: authLoading, error: authError }) },
   '../../lib/manualCollectionDraft': { createManualCollectionDraft: (userId: string, card: Record<string, unknown>) => {
     draftCalls.push({ userId, card }); return manualDrafts.createManualCollectionDraft(userId, card);
   } },
@@ -207,10 +210,20 @@ async function run() {
   assert.equal(choice.props.accessibilityState.selected, false, 'even one OCR candidate requires an explicit review choice');
   await act(async () => { choice.props.onPress(); });
   assert.equal(renderer.root.findAllByProps({ label: 'Traditional Chinese (Taiwan)' }).length, 1, 'actual result language normalizer labels the accepted alias correctly');
-  assert.equal(priceRequests, 0, 'held valuation starts no quote request');
+  assert.equal(priceRequests, 0, 'a possible match starts no automatic quote request');
   assert.equal(ownershipWrites, 0, 'review mount creates no holdings');
   const rendered = renderer.root.findAllByType('Text' as any).map((node) => node.children.filter((child) => typeof child === 'string').join('')).join('\n');
-  assert.match(rendered, /Market value unavailable/);
+  assert.doesNotMatch(rendered, /Market value unavailable/, 'the old unavailable panel must not contradict reviewed valuation');
+  assert.equal(renderer.root.findByType('ScanCardValuation' as any).props.card.id, 'canonical-card');
+  assert.equal(renderer.root.findByType('ScanCardValuation' as any).props.active, true);
+  authLoading = true;
+  await act(async () => renderer.update(React.createElement(Result)));
+  assert.equal(renderer.root.findByType('ScanCardValuation' as any).props.active, false, 'pending auth hides the quote even when the user ID is unchanged');
+  authLoading = false; authError = 'Could not verify account';
+  await act(async () => renderer.update(React.createElement(Result)));
+  assert.equal(renderer.root.findByType('ScanCardValuation' as any).props.active, false, 'failed auth hides the quote');
+  authError = null;
+  await act(async () => renderer.update(React.createElement(Result)));
   assert.match(rendered, /Finish, edition, condition, and grade have not been identified/);
   assert.doesNotMatch(rendered, /Add to Chase|Remove Chase|Match confidence|Select for listing|Central estimate/);
   assert.equal(renderer.root.findAllByProps({ accessibilityLabel: 'Add selected card to binder' }).length, 0, 'unresolved text scan cannot use the direct default-condition save');

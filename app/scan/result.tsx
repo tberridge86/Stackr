@@ -24,6 +24,7 @@ import { useProfile } from '../../components/profile-context';
 import { useOptionalTrade } from '../../components/trade-context';
 import { APP_CAPABILITIES } from '../../lib/appCapabilities';
 import { COLLECTOR_OCR_PROVIDER, COLLECTOR_SCAN_LANGUAGES } from '../../lib/collectorOcrSearch';
+import { ScanCardValuation } from '../../components/ScanCardValuation';
 import { useAppMode } from '../../components/app-mode-context';
 import EditionAwareCardImage from '../../components/EditionAwareCardImage';
 import PokeTraceMarketInsights from '../../components/PokeTraceMarketInsights';
@@ -302,7 +303,7 @@ function ScanResultScreen() {
   const { inspectCard } = useCardInspection();
   const { theme } = useTheme();
   const { profile } = useProfile();
-  const { user: activeUser } = useAuth();
+  const { user: activeUser, loading: authLoading, error: authError } = useAuth();
   const isFocused = useIsFocused();
   const trade = useOptionalTrade();
   const params = useLocalSearchParams<{
@@ -1539,6 +1540,15 @@ function ScanResultScreen() {
               </View>
             </PremiumCard>
 
+            {APP_CAPABILITIES.collectorScanning && selectedNeedsTextReview ? (
+              <ScanCardValuation
+                card={selectedCard}
+                userId={activeUser?.id ?? null}
+                active={isFocused && !authLoading && !authError}
+                onSignIn={() => router.push('/(auth)/login' as any)}
+              />
+            ) : null}
+
             <PremiumCard style={{ marginBottom: 14 }}>
               <Text style={{ color: theme.colors.text, fontSize: 16, lineHeight: 20, fontWeight: '900', marginBottom: 4 }}>
                 Recognition feedback
@@ -1801,7 +1811,7 @@ function ScanResultScreen() {
               number={selectedCard.number}
               language={selectedCard.language ?? selectedCard.raw_data?.language ?? null}
             />
-            </> : (
+            </> : APP_CAPABILITIES.collectorScanning && selectedNeedsTextReview ? null : (
               <PremiumCard style={{ marginBottom: 14 }}>
                 <Text style={{ color: theme.colors.text, fontSize: 16, fontWeight: '900', marginBottom: 4 }}>Market value unavailable</Text>
                 <Text style={{ color: theme.colors.textSoft, fontSize: 13, lineHeight: 18 }}>You can still review this match and add it to a binder.</Text>
