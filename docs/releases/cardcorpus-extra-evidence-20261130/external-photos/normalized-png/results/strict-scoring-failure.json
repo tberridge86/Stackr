@@ -1,0 +1,14 @@
+{
+  "stage": "Strict post-inference scoring",
+  "command": "python recognition-service/external-benchmark/evaluate.py score --protocol <normalized-png/protocol.json> --labels <normalized-png/labels.json> --predictions <results/predictions.jsonl> --output <new-directory>",
+  "exit_code": 1,
+  "exception_type": "ValueError",
+  "message": "Invalid candidate roster",
+  "predictions_sha256": "a3a113d754e0adb5a45c98b4abbeb1a5f13fadf69f7c8301ced6382a4d0c9547",
+  "cause": "11 baseline responses contain a duplicate exact printing ID within their five original candidate slots; no response exceeds five slots.",
+  "duplicate_response_images": 11,
+  "affected_policy": "baseline",
+  "scorer_or_scanner_changed": false,
+  "predictions_repaired_or_filtered": false,
+  "followup": "Separate descriptive-analysis preserves original slots, flags every duplicate and recounts observable exact first/shortlist outcomes. It does not convert this failed strict check to a pass."
+}

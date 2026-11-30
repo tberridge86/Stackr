@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "experiment": "Frozen independent-source real-photo exact-print evaluation",
+  "protocol_created_at_utc": "2026-11-30T11:25:52.831672+00:00",
+  "cohort_frozen_at_utc": "2026-11-30T11:20:21.176350Z",
+  "source_repo": "stevelohwc/pokemon_card_image_for_authenticity_classification",
+  "source_revision": "91851c4aa6644071f7b0cf7f43ea1305f8bd1af1",
+  "selection": "All publisher labels=1 rows at the pinned revision, selected before predictions; original full-frame images only.",
+  "cohort_manifest_sha256": "8e638278731d551bdacb37357d0947082388bab74fc8d8253618bbe8b4f7bd5b",
+  "selection_manifest_sha256": "f0a4bfa6632da5fbaf041b53d54af6059b24df78bfa47754bcaae0f9263d3129",
+  "labels_sha256": "f68dac0fa90567a1cfe5a91fc080e4f10e9af3c2021ce4d9919340f4a7732602",
+  "roster_sha256": "ec551783ee03a0541a749acc2d0fa50320eb5fcf0238878e5d65a92486fa05e2",
+  "images": 94,
+  "front_images": 47,
+  "back_images": 47,
+  "distinct_exact_front_printings": 39,
+  "front_languages": {
+    "en": 46,
+    "ja": 1
+  },
+  "previous_archive_exact_byte_overlap": 0,
+  "scanner_source_commit": "2ae01ec944a3acbfabc3a8b536d443d752bc1a5c",
+  "scanner_source_sha256": {
+    "app/cardcorpus.py": "29991dd0cdcb57ab7ac0e1647349f729e04aa1003f1d112e58a1bb2e39591695",
+    "app/owner_siglip.py": "dfeac6984bbaa0368b5c4fcb9f1d06b644359de9f41148445681a06068991042",
+    "full-benchmark/recognize.py": "5f9118fca57b4edf46933732babc763b550960e3f0e2974f30c01113932be079",
+    "external-benchmark/evaluate.py": "85a67c00f739389748a485416bded9e5a466709ca6e87793d24a1923bae506ef",
+    "requirements-cardcorpus.txt": "259e073021832c8cdaf016b9fba97dd9c6e7d50959b5bfa4fc82d2f8957e5605",
+    "requirements.txt": "06819a439bc0ba3b0ef2d98ab1fb2658a1906bea8ea564b1f7e86c34e68d76b9"
+  },
+  "scanner_package_source_revision": "f5363cb51363078b3e58a568ddededacec24a820",
+  "model_revision": "7023a525f30e7f5c09a7d0f74a0aeabc3a0167be",
+  "snapshot_manifest_sha256": "1027e930313a470ed4c5e5de9872af243f70adaaa3897f29c670083a52170d7c",
+  "policies": [
+    "baseline",
+    "linked-print-evidence-v1",
+    "linked-print-review-v1",
+    "text-review-rank-v2"
+  ],
+  "policy_implementation": "Unchanged scanner methods. One pixel-only visual search supplies baseline/evidence; review-only preserves baseline acceptance; text-v2 reorders evidence-v1 review suggestions and inherits its strong decisions.",
+  "preprocessing": "Existing mobile_import: decode EXIF orientation; resize longest edge to at most1600px with LANCZOS; JPEGquality90. No ground-truth card crop, orientation or expected-language hint.",
+  "inference_inputs": "Only anonymous hash-sorted ID and original SHA256 roster; original filenames and exact-card labels are absent from inference inputs.",
+  "network": "Require isolated Linux network namespace with loopback only; pinned local weights and catalogue.",
+  "metrics": [
+    "Exact language/set/collector printing first",
+    "Exact printing anywhere in first five",
+    "Per-print balanced exact first",
+    "Strong wrong suggestion",
+    "Backs with any/strong identity suggestion",
+    "Processing errors retained in denominator",
+    "Paired gains and losses per policy versus baseline"
+  ],
+  "exclusions_after_prediction": "None; any processing error remains a failed front trial or reported back error.",
+  "independent_label_review": "All47 front labels visually transcribed and independently checked by root before any scanner predictions; all47 backs separately visually checked.",
+  "default_policy_change": false,
+  "model_training_performed": false,
+  "inventory_writes": false,
+  "deployment_performed": false,
+  "limitations": [
+    "Independent-source evidence is not proof the upstream pretrained model never saw these images.",
+    "Exact byte overlap excludes identical files only; transformed overlap and physical-card reuse are unknown.",
+    "Mostly one recent English set; one Japanese front is not multilingual validation; no Traditional Chinese or Korean fronts.",
+    "This is card identification, not authenticity, finish, condition, grading or value estimation. Publisher-authentic is an unverified source category.",
+    "47backs are negative controls and are never added to the47front accuracy denominator.",
+    "Local CPU inference is not an installed-phone/Ricoh test or a production throughput, latency or cost test.",
+    "The original full-archive promotion gate remains failed; this supplement does not redefine it.",
+    "Tesseract and other local runtime versions are recorded; this environment is not asserted identical to the earlier GitHub Actions runtime."
+  ],
+  "protocol_frozen_at_utc": "2026-11-30T11:27:07.812604+00:00",
+  "review": "Independent evaluator review cleared the run before freeze; four scoring integrity tests passed and all94 staged payloads matched frozen source hashes.",
+  "preflight_amendment": {
+    "previous_protocol_sha256": "32227e9824c6cbb6c2c1c6eb30fa01b26d1f9e488332f1874406d1435a79ba70",
+    "reason": "The host denied socket.if_nameindex netlink inspection before model load/inference. Read /proc/net/dev instead; isolated namespace still requires exactly loopback. No image processed and no predictions produced. Labels, roster, scanner code and policies unchanged."
+  }
+}

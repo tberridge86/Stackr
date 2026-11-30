@@ -76,7 +76,7 @@ if (args.cardcorpus) {
   // The baseline-only image keeps its existing dependency set and size.
   dockerfile = dockerfile.replace('COPY requirements.txt .', 'COPY requirements.txt requirements-cardcorpus.txt ./')
     .replace('--requirement requirements.txt', '--requirement requirements.txt --requirement requirements-cardcorpus.txt')
-    .replace('RUN useradd', 'RUN apt-get update && apt-get install -y --no-install-recommends libgomp1 && rm -rf /var/lib/apt/lists/*\n\nRUN useradd');
+    .replace('RUN useradd', 'RUN apt-get update && apt-get install -y --no-install-recommends libgomp1 tesseract-ocr tesseract-ocr-eng && rm -rf /var/lib/apt/lists/*\n\nRUN useradd');
 }
 if (args.volumeArtifacts) {
   dockerfile = dockerfile.replace('uvicorn app.owner_siglip:app', 'uvicorn ${OWNER_SIGLIP_APP_MODULE:-app.owner_siglip:app}');

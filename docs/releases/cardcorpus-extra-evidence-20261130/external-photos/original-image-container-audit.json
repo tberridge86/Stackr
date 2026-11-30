@@ -1,0 +1,3506 @@
+{
+  "summary": {
+    "images": 94,
+    "formats": {
+      "MPO": 94
+    },
+    "frame_counts": {
+      "2": 94
+    },
+    "primary_modes": {
+      "RGB": 94
+    },
+    "primary_orientation_counts": {
+      "6": 92,
+      "None": 2
+    },
+    "primary_sizes": {
+      "(4032, 3024)": 92,
+      "(1536, 2048)": 2
+    },
+    "frame_schemas": {
+      "((0, 'RGB', (4032, 3024), 6), (1, 'L', (2016, 1512), 6))": 92,
+      "((0, 'RGB', (1536, 2048), None), (1, 'L', (768, 1024), None))": 2
+    }
+  },
+  "records": [
+    {
+      "id": "5625.jpeg",
+      "source_sha256": "3ad756690834f462474d3b6f03f05aa49e89903ad142e1476ba688cf5ced00ef",
+      "format": "MPO",
+      "n_frames": 2,
+      "mode": "RGB",
+      "primary_size": [
+        4032,
+        3024
+      ],
+      "primary_exif_orientation": 6,
+      "frames": [
+        {
+          "index": 0,
+          "mode": "RGB",
+          "size": [
+            4032,
+            3024
+          ],
+          "exif_orientation": 6
+        },
+        {
+          "index": 1,
+          "mode": "L",
+          "size": [
+            2016,
+            1512
+          ],
+          "exif_orientation": 6
+        }
+      ],
+      "upright_primary_size": [
+        3024,
+        4032
+      ],
+      "upright_primary_rgb_sha256": "bd8da262646b83a98d36ff7e4aec8d65ec5cd8c2b8b9b059389412e524e5d246"
+    },
+    {
+      "id": "5626.jpeg",
+      "source_sha256": "1caccbf89f479484f65c6d908346b280deb5c51607f7ce8475afa8eff6114c62",
+      "format": "MPO",
+      "n_frames": 2,
+      "mode": "RGB",
+      "primary_size": [
+        4032,
+        3024
+      ],
+      "primary_exif_orientation": 6,
+      "frames": [
+        {
+          "index": 0,
+          "mode": "RGB",
+          "size": [
+            4032,
+            3024
+          ],
+          "exif_orientation": 6
+        },
+        {
+          "index": 1,
+          "mode": "L",
+          "size": [
+            2016,
+            1512
+          ],
+          "exif_orientation": 6
+        }
+      ],
+      "upright_primary_size": [
+        3024,
+        4032
+      ],
+      "upright_primary_rgb_sha256": "2b86ea4b76ca0bfb4e091fee0ce50d97b91ff4d584adcd7dd48138bb3bc6b748"
+    },
+    {
+      "id": "5627.jpeg",
+      "source_sha256": "a669ca7075ce18d5177387ea2e1e4c60cd30654dbe626986d12ea10e74187b79",
+      "format": "MPO",
+      "n_frames": 2,
+      "mode": "RGB",
+      "primary_size": [
+        4032,
+        3024
+      ],
+      "primary_exif_orientation": 6,
+      "frames": [
+        {
+          "index": 0,
+          "mode": "RGB",
+          "size": [
+            4032,
+            3024
+          ],
+          "exif_orientation": 6
+        },
+        {
+          "index": 1,
+          "mode": "L",
+          "size": [
+            2016,
+            1512
+          ],
+          "exif_orientation": 6
+        }
+      ],
+      "upright_primary_size": [
+        3024,
+        4032
+      ],
+      "upright_primary_rgb_sha256": "28a51b53bd04da708853459ef8f4932504ab3a2bc60efc93061f8fb7564446bc"
+    },
+    {
+      "id": "5628.jpeg",
+      "source_sha256": "baa3ed01b05c92f72a08d5d767b5c60ff29682f026afe4b338d7780db563224f",
+      "format": "MPO",
+      "n_frames": 2,
+      "mode": "RGB",
+      "primary_size": [
+        4032,
+        3024
+      ],
+      "primary_exif_orientation": 6,
+      "frames": [
+        {
+          "index": 0,
+          "mode": "RGB",
+          "size": [
+            4032,
+            3024
+          ],
+          "exif_orientation": 6
+        },
+        {
+          "index": 1,
+          "mode": "L",
+          "size": [
+            2016,
+            1512
+          ],
+          "exif_orientation": 6
+        }
+      ],
+      "upright_primary_size": [
+        3024,
+        4032
+      ],
+      "upright_primary_rgb_sha256": "d67933a3de287779f2a9088b122e97eadd24a88421f151801eb858f525dca516"
+    },
+    {
+      "id": "5629.jpeg",
+      "source_sha256": "36406b387dc5519dc5cc4e2f330c0eb1713974b6001c23261e58ccd8d36eae37",
+      "format": "MPO",
+      "n_frames": 2,
+      "mode": "RGB",
+      "primary_size": [
+        4032,
+        3024
+      ],
+      "primary_exif_orientation": 6,
+      "frames": [
+        {
+          "index": 0,
+          "mode": "RGB",
+          "size": [
+            4032,
+            3024
+          ],
+          "exif_orientation": 6
+        },
+        {
+          "index": 1,
+          "mode": "L",
+          "size": [
+            2016,
+            1512
+          ],
+          "exif_orientation": 6
+        }
+      ],
+      "upright_primary_size": [
+        3024,
+        4032
+      ],
+      "upright_primary_rgb_sha256": "ff528fdb9a387b755e2a620f3ba5ffa001989462f6ae93e905b8077d7c9360d8"
+    },
+    {
+      "id": "5630.jpeg",
+      "source_sha256": "6c45a3bfafab9f60ed9b6ac4a834948328871eb88a43ec9a168b8673161d37a3",
+      "format": "MPO",
+      "n_frames": 2,
+      "mode": "RGB",
+      "primary_size": [
+        4032,
+        3024
+      ],
+      "primary_exif_orientation": 6,
+      "frames": [
+        {
+          "index": 0,
+          "mode": "RGB",
+          "size": [
+            4032,
+            3024
+          ],
+          "exif_orientation": 6
+        },
+        {
+          "index": 1,
+          "mode": "L",
+          "size": [
+            2016,
+            1512
+          ],
+          "exif_orientation": 6
+        }
+      ],
+      "upright_primary_size": [
+        3024,
+        4032
+      ],
+      "upright_primary_rgb_sha256": "bfce7a061d79537f2b532b6c09c7712066319275d2381d4cfd097efaa9163c9c"
+    },
+    {
+      "id": "5631.jpeg",
+      "source_sha256": "41c4046066b58b0ebabe06b2f3c213a0fae85f14e393cd60daa2c7020aacd5f0",
+      "format": "MPO",
+      "n_frames": 2,
+      "mode": "RGB",
+      "primary_size": [
+        4032,
+        3024
+      ],
+      "primary_exif_orientation": 6,
+      "frames": [
+        {
+          "index": 0,
+          "mode": "RGB",
+          "size": [
+            4032,
+            3024
+          ],
+          "exif_orientation": 6
+        },
+        {
+          "index": 1,
+          "mode": "L",
+          "size": [
+            2016,
+            1512
+          ],
+          "exif_orientation": 6
+        }
+      ],
+      "upright_primary_size": [
+        3024,
+        4032
+      ],
+      "upright_primary_rgb_sha256": "427b738941e2ba13b8c56aac4e115e7ba2521b07c48b5c8f24800ca027b50f79"
+    },
+    {
+      "id": "5632.jpeg",
+      "source_sha256": "a2abaa5a13cabc2eb70db3cfd8080f470f07ee17ca895dc5bed34b9579869ca1",
+      "format": "MPO",
+      "n_frames": 2,
+      "mode": "RGB",
+      "primary_size": [
+        4032,
+        3024
+      ],
+      "primary_exif_orientation": 6,
+      "frames": [
+        {
+          "index": 0,
+          "mode": "RGB",
+          "size": [
+            4032,
+            3024
+          ],
+          "exif_orientation": 6
+        },
+        {
+          "index": 1,
+          "mode": "L",
+          "size": [
+            2016,
+            1512
+          ],
+          "exif_orientation": 6
+        }
+      ],
+      "upright_primary_size": [
+        3024,
+        4032
+      ],
+      "upright_primary_rgb_sha256": "e1b82bab3b79c51ec8e99f0cd5ed4403a5cb01f8b081ec82ae1ba27527e60179"
+    },
+    {
+      "id": "5633.jpeg",
+      "source_sha256": "69a2345d3cce37972256a6648a301a5eaa664e35c872e5b860b040247ed99574",
+      "format": "MPO",
+      "n_frames": 2,
+      "mode": "RGB",
+      "primary_size": [
+        4032,
+        3024
+      ],
+      "primary_exif_orientation": 6,
+      "frames": [
+        {
+          "index": 0,
+          "mode": "RGB",
+          "size": [
+            4032,
+            3024
+          ],
+          "exif_orientation": 6
+        },
+        {
+          "index": 1,
+          "mode": "L",
+          "size": [
+            2016,
+            1512
+          ],
+          "exif_orientation": 6
+        }
+      ],
+      "upright_primary_size": [
+        3024,
+        4032
+      ],
+      "upright_primary_rgb_sha256": "2cc7969de838e0ec34a67abc3497cbd49f8fe0c422c057811af2b76bee2af46c"
+    },
+    {
+      "id": "5634.jpeg",
+      "source_sha256": "5700bccf3063aa066a0ece6d3b6bd65d585de12560c96cb9e1449b7d4d37409c",
+      "format": "MPO",
+      "n_frames": 2,
+      "mode": "RGB",
+      "primary_size": [
+        4032,
+        3024
+      ],
+      "primary_exif_orientation": 6,
+      "frames": [
+        {
+          "index": 0,
+          "mode": "RGB",
+          "size": [
+            4032,
+            3024
+          ],
+          "exif_orientation": 6
+        },
+        {
+          "index": 1,
+          "mode": "L",
+          "size": [
+            2016,
+            1512
+          ],
+          "exif_orientation": 6
+        }
+      ],
+      "upright_primary_size": [
+        3024,
+        4032
+      ],
+      "upright_primary_rgb_sha256": "34523a43f50979ee3b633b8fe86e43f17a68937d9ba14d8442557923fb5f5365"
+    },
+    {
+      "id": "5635.jpeg",
+      "source_sha256": "fc15ea7c36be9ccf988374eea458d5f8eba753ea81e157730fc61d01de413747",
+      "format": "MPO",
+      "n_frames": 2,
+      "mode": "RGB",
+      "primary_size": [
+        4032,
+        3024
+      ],
+      "primary_exif_orientation": 6,
+      "frames": [
+        {
+          "index": 0,
+          "mode": "RGB",
+          "size": [
+            4032,
+            3024
+          ],
+          "exif_orientation": 6
+        },
+        {
+          "index": 1,
+          "mode": "L",
+          "size": [
+            2016,
+            1512
+          ],
+          "exif_orientation": 6
+        }
+      ],
+      "upright_primary_size": [
+        3024,
+        4032
+      ],
+      "upright_primary_rgb_sha256": "9fce7d2728a35d24978124cf80e32a15f6aee7cf5f58dd69ed052ff09a8937b4"
+    },
+    {
+      "id": "5636.jpeg",
+      "source_sha256": "b8ef222eecaaad33d5fd94f0a717abe9b2ba32c651f5fd3190bbde6b09c8022c",
+      "format": "MPO",
+      "n_frames": 2,
+      "mode": "RGB",
+      "primary_size": [
+        4032,
+        3024
+      ],
+      "primary_exif_orientation": 6,
+      "frames": [
+        {
+          "index": 0,
+          "mode": "RGB",
+          "size": [
+            4032,
+            3024
+          ],
+          "exif_orientation": 6
+        },
+        {
+          "index": 1,
+          "mode": "L",
+          "size": [
+            2016,
+            1512
+          ],
+          "exif_orientation": 6
+        }
+      ],
+      "upright_primary_size": [
+        3024,
+        4032
+      ],
+      "upright_primary_rgb_sha256": "0863b03ee11ea28dc7725410a94e65710cd07f3057b24db46e16340fbe248add"
+    },
+    {
+      "id": "5637.jpeg",
+      "source_sha256": "655d53dfac6dca9f706f97ea6c25372b6049a929d696503d86204450bb0102b2",
+      "format": "MPO",
+      "n_frames": 2,
+      "mode": "RGB",
+      "primary_size": [
+        4032,
+        3024
+      ],
+      "primary_exif_orientation": 6,
+      "frames": [
+        {
+          "index": 0,
+          "mode": "RGB",
+          "size": [
+            4032,
+            3024
+          ],
+          "exif_orientation": 6
+        },
+        {
+          "index": 1,
+          "mode": "L",
+          "size": [
+            2016,
+            1512
+          ],
+          "exif_orientation": 6
+        }
+      ],
+      "upright_primary_size": [
+        3024,
+        4032
+      ],
+      "upright_primary_rgb_sha256": "379332807559e20145b1b8506a0e7cbfb55ef5e7e413496bab04e32e4d7b5c09"
+    },
+    {
+      "id": "5638.jpeg",
+      "source_sha256": "8bf32e3ba8361ed823d121f3e8d7fb06927582b12c0b921f273d5e02b1386be3",
+      "format": "MPO",
+      "n_frames": 2,
+      "mode": "RGB",
+      "primary_size": [
+        4032,
+        3024
+      ],
+      "primary_exif_orientation": 6,
+      "frames": [
+        {
+          "index": 0,
+          "mode": "RGB",
+          "size": [
+            4032,
+            3024
+          ],
+          "exif_orientation": 6
+        },
+        {
+          "index": 1,
+          "mode": "L",
+          "size": [
+            2016,
+            1512
+          ],
+          "exif_orientation": 6
+        }
+      ],
+      "upright_primary_size": [
+        3024,
+        4032
+      ],
+      "upright_primary_rgb_sha256": "0f2713a0ec9530a7d7e690da13bd9d3ba7ccf27fef7f73d18c064f83a76e08a6"
+    },
+    {
+      "id": "5639.jpeg",
+      "source_sha256": "42f7d53efcff46249a64a176b28996652f8402ea7a87956fb020d9b03859d752",
+      "format": "MPO",
+      "n_frames": 2,
+      "mode": "RGB",
+      "primary_size": [
+        4032,
+        3024
+      ],
+      "primary_exif_orientation": 6,
+      "frames": [
+        {
+          "index": 0,
+          "mode": "RGB",
+          "size": [
+            4032,
+            3024
+          ],
+          "exif_orientation": 6
+        },
+        {
+          "index": 1,
+          "mode": "L",
+          "size": [
+            2016,
+            1512
+          ],
+          "exif_orientation": 6
+        }
+      ],
+      "upright_primary_size": [
+        3024,
+        4032
+      ],
+      "upright_primary_rgb_sha256": "77b3b449734be6f0b301be319fda0fd9cf4f8b00bc85f4abf7a2ef137039b51a"
+    },
+    {
+      "id": "5640.jpeg",
+      "source_sha256": "0af16ed296f7a704dd66e431ec282c818708ad052cce7387351149112faeddcd",
+      "format": "MPO",
+      "n_frames": 2,
+      "mode": "RGB",
+      "primary_size": [
+        4032,
+        3024
+      ],
+      "primary_exif_orientation": 6,
+      "frames": [
+        {
+          "index": 0,
+          "mode": "RGB",
+          "size": [
+            4032,
+            3024
+          ],
+          "exif_orientation": 6
+        },
+        {
+          "index": 1,
+          "mode": "L",
+          "size": [
+            2016,
+            1512
+          ],
+          "exif_orientation": 6
+        }
+      ],
+      "upright_primary_size": [
+        3024,
+        4032
+      ],
+      "upright_primary_rgb_sha256": "65f4eb582f4c72d3c944f22eb2cc2579b4f6292f0d3c8bc843decad004d308ef"
+    },
+    {
+      "id": "5641.jpeg",
+      "source_sha256": "2486568a4e01cc24d4a3039ce6f7388d8b0d9b641ce269ff738d6721c4356048",
+      "format": "MPO",
+      "n_frames": 2,
+      "mode": "RGB",
+      "primary_size": [
+        4032,
+        3024
+      ],
+      "primary_exif_orientation": 6,
+      "frames": [
+        {
+          "index": 0,
+          "mode": "RGB",
+          "size": [
+            4032,
+            3024
+          ],
+          "exif_orientation": 6
+        },
+        {
+          "index": 1,
+          "mode": "L",
+          "size": [
+            2016,
+            1512
+          ],
+          "exif_orientation": 6
+        }
+      ],
+      "upright_primary_size": [
+        3024,
+        4032
+      ],
+      "upright_primary_rgb_sha256": "6280c8a4f28a32a4893b558fdfe6face8cebd43f6c1960919a1f6d0212eaee2a"
+    },
+    {
+      "id": "5642.jpeg",
+      "source_sha256": "a370f0eb22bdcae56d4f9d9a531971bd7482940edf1e5dfdda072dcc193f8c2f",
+      "format": "MPO",
+      "n_frames": 2,
+      "mode": "RGB",
+      "primary_size": [
+        4032,
+        3024
+      ],
+      "primary_exif_orientation": 6,
+      "frames": [
+        {
+          "index": 0,
+          "mode": "RGB",
+          "size": [
+            4032,
+            3024
+          ],
+          "exif_orientation": 6
+        },
+        {
+          "index": 1,
+          "mode": "L",
+          "size": [
+            2016,
+            1512
+          ],
+          "exif_orientation": 6
+        }
+      ],
+      "upright_primary_size": [
+        3024,
+        4032
+      ],
+      "upright_primary_rgb_sha256": "246ab5e790bea9e16170783366fb0cf72feb2b0a178aa43eaae2c6f70a791995"
+    },
+    {
+      "id": "5643.jpeg",
+      "source_sha256": "bd3afb941718ca5eb221b88989ec5dbb61e6a6118fca816481f028f17dd01d25",
+      "format": "MPO",
+      "n_frames": 2,
+      "mode": "RGB",
+      "primary_size": [
+        4032,
+        3024
+      ],
+      "primary_exif_orientation": 6,
+      "frames": [
+        {
+          "index": 0,
+          "mode": "RGB",
+          "size": [
+            4032,
+            3024
+          ],
+          "exif_orientation": 6
+        },
+        {
+          "index": 1,
+          "mode": "L",
+          "size": [
+            2016,
+            1512
+          ],
+          "exif_orientation": 6
+        }
+      ],
+      "upright_primary_size": [
+        3024,
+        4032
+      ],
+      "upright_primary_rgb_sha256": "ebd01d903d131246deb8e3557674d02cad578e3ffa4c0be80b87422f6ae0cc17"
+    },
+    {
+      "id": "5644.jpeg",
+      "source_sha256": "5a16d16d48cdf977df8fdd4023664b5e96d7c2560ec812121bb1887e23e11bed",
+      "format": "MPO",
+      "n_frames": 2,
+      "mode": "RGB",
+      "primary_size": [
+        4032,
+        3024
+      ],
+      "primary_exif_orientation": 6,
+      "frames": [
+        {
+          "index": 0,
+          "mode": "RGB",
+          "size": [
+            4032,
+            3024
+          ],
+          "exif_orientation": 6
+        },
+        {
+          "index": 1,
+          "mode": "L",
+          "size": [
+            2016,
+            1512
+          ],
+          "exif_orientation": 6
+        }
+      ],
+      "upright_primary_size": [
+        3024,
+        4032
+      ],
+      "upright_primary_rgb_sha256": "1b289c25062491dbd61e5063447b266c6a164e61575aaa1793c62dd89c77f3cf"
+    },
+    {
+      "id": "5645.jpeg",
+      "source_sha256": "5ef5e8d7af540d078a14fc92eadc410847b34fa9b268a96f2af15eacad381c1d",
+      "format": "MPO",
+      "n_frames": 2,
+      "mode": "RGB",
+      "primary_size": [
+        4032,
+        3024
+      ],
+      "primary_exif_orientation": 6,
+      "frames": [
+        {
+          "index": 0,
+          "mode": "RGB",
+          "size": [
+            4032,
+            3024
+          ],
+          "exif_orientation": 6
+        },
+        {
+          "index": 1,
+          "mode": "L",
+          "size": [
+            2016,
+            1512
+          ],
+          "exif_orientation": 6
+        }
+      ],
+      "upright_primary_size": [
+        3024,
+        4032
+      ],
+      "upright_primary_rgb_sha256": "82cd43ea5f2cb2111923c014546bc4b1188dfc208e1823446961f6e4ac5b8628"
+    },
+    {
+      "id": "5646.jpeg",
+      "source_sha256": "53c7eee6d175df08fa66ac0b0c3ca2a1cd869447db982de2c4bd4b0ac043cc70",
+      "format": "MPO",
+      "n_frames": 2,
+      "mode": "RGB",
+      "primary_size": [
+        4032,
+        3024
+      ],
+      "primary_exif_orientation": 6,
+      "frames": [
+        {
+          "index": 0,
+          "mode": "RGB",
+          "size": [
+            4032,
+            3024
+          ],
+          "exif_orientation": 6
+        },
+        {
+          "index": 1,
+          "mode": "L",
+          "size": [
+            2016,
+            1512
+          ],
+          "exif_orientation": 6
+        }
+      ],
+      "upright_primary_size": [
+        3024,
+        4032
+      ],
+      "upright_primary_rgb_sha256": "21b0acc9425f8f6b10bd7a0154d475797ed06df2219778e77966472911fb847f"
+    },
+    {
+      "id": "5647.jpeg",
+      "source_sha256": "19afe9c71e4e7ca309802df50779aa977a6915c883da98a4f7dd22afa0c43042",
+      "format": "MPO",
+      "n_frames": 2,
+      "mode": "RGB",
+      "primary_size": [
+        4032,
+        3024
+      ],
+      "primary_exif_orientation": 6,
+      "frames": [
+        {
+          "index": 0,
+          "mode": "RGB",
+          "size": [
+            4032,
+            3024
+          ],
+          "exif_orientation": 6
+        },
+        {
+          "index": 1,
+          "mode": "L",
+          "size": [
+            2016,
+            1512
+          ],
+          "exif_orientation": 6
+        }
+      ],
+      "upright_primary_size": [
+        3024,
+        4032
+      ],
+      "upright_primary_rgb_sha256": "3b4b63f607934cb5538079b928fd4715adfeab337bf9ce553911adf45a425baf"
+    },
+    {
+      "id": "5648.jpeg",
+      "source_sha256": "a91e7a644a1796897844a0d0be6f5cd542e6b86e5a85d62fd65b51e17fbcdfcd",
+      "format": "MPO",
+      "n_frames": 2,
+      "mode": "RGB",
+      "primary_size": [
+        4032,
+        3024
+      ],
+      "primary_exif_orientation": 6,
+      "frames": [
+        {
+          "index": 0,
+          "mode": "RGB",
+          "size": [
+            4032,
+            3024
+          ],
+          "exif_orientation": 6
+        },
+        {
+          "index": 1,
+          "mode": "L",
+          "size": [
+            2016,
+            1512
+          ],
+          "exif_orientation": 6
+        }
+      ],
+      "upright_primary_size": [
+        3024,
+        4032
+      ],
+      "upright_primary_rgb_sha256": "c37e7efb9abcd76ddbc7f0e83b2e33e3bdd9cb812c19090cb4a0acb139e54e99"
+    },
+    {
+      "id": "5649.jpeg",
+      "source_sha256": "8276a14d08bd8fc0e38a9e8ae400836669a857c80ce543a07c35b424ac969726",
+      "format": "MPO",
+      "n_frames": 2,
+      "mode": "RGB",
+      "primary_size": [
+        4032,
+        3024
+      ],
+      "primary_exif_orientation": 6,
+      "frames": [
+        {
+          "index": 0,
+          "mode": "RGB",
+          "size": [
+            4032,
+            3024
+          ],
+          "exif_orientation": 6
+        },
+        {
+          "index": 1,
+          "mode": "L",
+          "size": [
+            2016,
+            1512
+          ],
+          "exif_orientation": 6
+        }
+      ],
+      "upright_primary_size": [
+        3024,
+        4032
+      ],
+      "upright_primary_rgb_sha256": "9179f2eeed9c3acb13439dd4b04e69f15a107cd665c03bd79bc49fb1f47ff27c"
+    },
+    {
+      "id": "5650.jpeg",
+      "source_sha256": "c879b3b512b9cbe3e25c76bcf284f0d477d8ecf3fe5f8181e10515776b6ac4a4",
+      "format": "MPO",
+      "n_frames": 2,
+      "mode": "RGB",
+      "primary_size": [
+        4032,
+        3024
+      ],
+      "primary_exif_orientation": 6,
+      "frames": [
+        {
+          "index": 0,
+          "mode": "RGB",
+          "size": [
+            4032,
+            3024
+          ],
+          "exif_orientation": 6
+        },
+        {
+          "index": 1,
+          "mode": "L",
+          "size": [
+            2016,
+            1512
+          ],
+          "exif_orientation": 6
+        }
+      ],
+      "upright_primary_size": [
+        3024,
+        4032
+      ],
+      "upright_primary_rgb_sha256": "29e3bde45ad6302db6fb66691f566b41bcea976bf2b7672d7f4b269fd8727628"
+    },
+    {
+      "id": "5651.jpeg",
+      "source_sha256": "0882ad038ce70e6b4d0cd57ae70e0c0f35a0bc70682bfb3c2628f0d241d0db69",
+      "format": "MPO",
+      "n_frames": 2,
+      "mode": "RGB",
+      "primary_size": [
+        4032,
+        3024
+      ],
+      "primary_exif_orientation": 6,
+      "frames": [
+        {
+          "index": 0,
+          "mode": "RGB",
+          "size": [
+            4032,
+            3024
+          ],
+          "exif_orientation": 6
+        },
+        {
+          "index": 1,
+          "mode": "L",
+          "size": [
+            2016,
+            1512
+          ],
+          "exif_orientation": 6
+        }
+      ],
+      "upright_primary_size": [
+        3024,
+        4032
+      ],
+      "upright_primary_rgb_sha256": "4d0cb74237644c3f69d068aae3a4b613e8dfc90de4387d1d69cdf6bdb698fc0d"
+    },
+    {
+      "id": "5652.jpeg",
+      "source_sha256": "f9ca811335fc863eed2c20a03ccaae1e3cb5eac40143a80615728ba12d1e3667",
+      "format": "MPO",
+      "n_frames": 2,
+      "mode": "RGB",
+      "primary_size": [
+        4032,
+        3024
+      ],
+      "primary_exif_orientation": 6,
+      "frames": [
+        {
+          "index": 0,
+          "mode": "RGB",
+          "size": [
+            4032,
+            3024
+          ],
+          "exif_orientation": 6
+        },
+        {
+          "index": 1,
+          "mode": "L",
+          "size": [
+            2016,
+            1512
+          ],
+          "exif_orientation": 6
+        }
+      ],
+      "upright_primary_size": [
+        3024,
+        4032
+      ],
+      "upright_primary_rgb_sha256": "f0b6d6b8606ed5fca6c69e4ba618abfff3d18a292f9fe0b8ab1cd77093036957"
+    },
+    {
+      "id": "5653.jpeg",
+      "source_sha256": "bd0a657c40363147ad712c8c779ab43f38ea0a43ae7309ead9cdaafa839ffdcf",
+      "format": "MPO",
+      "n_frames": 2,
+      "mode": "RGB",
+      "primary_size": [
+        4032,
+        3024
+      ],
+      "primary_exif_orientation": 6,
+      "frames": [
+        {
+          "index": 0,
+          "mode": "RGB",
+          "size": [
+            4032,
+            3024
+          ],
+          "exif_orientation": 6
+        },
+        {
+          "index": 1,
+          "mode": "L",
+          "size": [
+            2016,
+            1512
+          ],
+          "exif_orientation": 6
+        }
+      ],
+      "upright_primary_size": [
+        3024,
+        4032
+      ],
+      "upright_primary_rgb_sha256": "b16f3ff9d216623846edc209b9315aa2a24fb3c56916f1704c20e6ed3d017b1d"
+    },
+    {
+      "id": "5654.jpeg",
+      "source_sha256": "a5b7f20c0777db4a2a0d8aaaea9fef2293125b6b59cc85ae924c4325ad1c101a",
+      "format": "MPO",
+      "n_frames": 2,
+      "mode": "RGB",
+      "primary_size": [
+        4032,
+        3024
+      ],
+      "primary_exif_orientation": 6,
+      "frames": [
+        {
+          "index": 0,
+          "mode": "RGB",
+          "size": [
+            4032,
+            3024
+          ],
+          "exif_orientation": 6
+        },
+        {
+          "index": 1,
+          "mode": "L",
+          "size": [
+            2016,
+            1512
+          ],
+          "exif_orientation": 6
+        }
+      ],
+      "upright_primary_size": [
+        3024,
+        4032
+      ],
+      "upright_primary_rgb_sha256": "6bc1e4b284da1a88e381aa68b58c774d77079f24834f94c3495f750fe2278306"
+    },
+    {
+      "id": "5655.jpeg",
+      "source_sha256": "f010b8202a8f47fe1e5f66f4fae21952ca68fbeadc2fcafb5fa2d3fa1ef29132",
+      "format": "MPO",
+      "n_frames": 2,
+      "mode": "RGB",
+      "primary_size": [
+        4032,
+        3024
+      ],
+      "primary_exif_orientation": 6,
+      "frames": [
+        {
+          "index": 0,
+          "mode": "RGB",
+          "size": [
+            4032,
+            3024
+          ],
+          "exif_orientation": 6
+        },
+        {
+          "index": 1,
+          "mode": "L",
+          "size": [
+            2016,
+            1512
+          ],
+          "exif_orientation": 6
+        }
+      ],
+      "upright_primary_size": [
+        3024,
+        4032
+      ],
+      "upright_primary_rgb_sha256": "428ea4030cfe98ad8a54ac346c25ac7cf5d949f8c8720a2a819246133858a1f6"
+    },
+    {
+      "id": "5656.jpeg",
+      "source_sha256": "cef43c7927e8942d1dec99ad9f1dc09f3c295c6a144a7a8551657885b760ab83",
+      "format": "MPO",
+      "n_frames": 2,
+      "mode": "RGB",
+      "primary_size": [
+        4032,
+        3024
+      ],
+      "primary_exif_orientation": 6,
+      "frames": [
+        {
+          "index": 0,
+          "mode": "RGB",
+          "size": [
+            4032,
+            3024
+          ],
+          "exif_orientation": 6
+        },
+        {
+          "index": 1,
+          "mode": "L",
+          "size": [
+            2016,
+            1512
+          ],
+          "exif_orientation": 6
+        }
+      ],
+      "upright_primary_size": [
+        3024,
+        4032
+      ],
+      "upright_primary_rgb_sha256": "af50aade62bf19b68a84d2bdc6f6849969c8d753516f637400b04c863a208dbc"
+    },
+    {
+      "id": "5657.jpeg",
+      "source_sha256": "45217cc4981bee8223b79dc20ede4f4effbd711471759a35c8852d2e2011ad96",
+      "format": "MPO",
+      "n_frames": 2,
+      "mode": "RGB",
+      "primary_size": [
+        4032,
+        3024
+      ],
+      "primary_exif_orientation": 6,
+      "frames": [
+        {
+          "index": 0,
+          "mode": "RGB",
+          "size": [
+            4032,
+            3024
+          ],
+          "exif_orientation": 6
+        },
+        {
+          "index": 1,
+          "mode": "L",
+          "size": [
+            2016,
+            1512
+          ],
+          "exif_orientation": 6
+        }
+      ],
+      "upright_primary_size": [
+        3024,
+        4032
+      ],
+      "upright_primary_rgb_sha256": "d46064985a9821b627dfeb9eb1ad428091666febdc99905b9ffd06a2e8422a49"
+    },
+    {
+      "id": "5859.jpeg",
+      "source_sha256": "afa7249f5b8f273e523bfae5a7791cbc0a7048271a02ac90b72b1a146c0e1577",
+      "format": "MPO",
+      "n_frames": 2,
+      "mode": "RGB",
+      "primary_size": [
+        4032,
+        3024
+      ],
+      "primary_exif_orientation": 6,
+      "frames": [
+        {
+          "index": 0,
+          "mode": "RGB",
+          "size": [
+            4032,
+            3024
+          ],
+          "exif_orientation": 6
+        },
+        {
+          "index": 1,
+          "mode": "L",
+          "size": [
+            2016,
+            1512
+          ],
+          "exif_orientation": 6
+        }
+      ],
+      "upright_primary_size": [
+        3024,
+        4032
+      ],
+      "upright_primary_rgb_sha256": "ca412589fe98670d57d4a0c7eeacdf9b6c0227c1b43f345e643baa2b3eb004b3"
+    },
+    {
+      "id": "5861.jpeg",
+      "source_sha256": "3626d18d61a53acde5dd983f5ea27b27e80b237d1e5f9c301aecc42d38629787",
+      "format": "MPO",
+      "n_frames": 2,
+      "mode": "RGB",
+      "primary_size": [
+        4032,
+        3024
+      ],
+      "primary_exif_orientation": 6,
+      "frames": [
+        {
+          "index": 0,
+          "mode": "RGB",
+          "size": [
+            4032,
+            3024
+          ],
+          "exif_orientation": 6
+        },
+        {
+          "index": 1,
+          "mode": "L",
+          "size": [
+            2016,
+            1512
+          ],
+          "exif_orientation": 6
+        }
+      ],
+      "upright_primary_size": [
+        3024,
+        4032
+      ],
+      "upright_primary_rgb_sha256": "f875c7003c1706bbfdfedd5fb422c62d3d937c18967e6057996f5feac7861ee7"
+    },
+    {
+      "id": "5863.jpeg",
+      "source_sha256": "48315ef56f184b35c09e6d18258cc884984aadf716fb2e59035d207a3497e161",
+      "format": "MPO",
+      "n_frames": 2,
+      "mode": "RGB",
+      "primary_size": [
+        4032,
+        3024
+      ],
+      "primary_exif_orientation": 6,
+      "frames": [
+        {
+          "index": 0,
+          "mode": "RGB",
+          "size": [
+            4032,
+            3024
+          ],
+          "exif_orientation": 6
+        },
+        {
+          "index": 1,
+          "mode": "L",
+          "size": [
+            2016,
+            1512
+          ],
+          "exif_orientation": 6
+        }
+      ],
+      "upright_primary_size": [
+        3024,
+        4032
+      ],
+      "upright_primary_rgb_sha256": "bcfbefc0751d7dd1fda042aa80b679fc03336c6cc35104a16513fc2d09ba79a3"
+    },
+    {
+      "id": "5865.jpeg",
+      "source_sha256": "8e4bdd26839b80838793379b1ea9cfe3b2afdf70f9b2f45ed6a5709171e3c40e",
+      "format": "MPO",
+      "n_frames": 2,
+      "mode": "RGB",
+      "primary_size": [
+        4032,
+        3024
+      ],
+      "primary_exif_orientation": 6,
+      "frames": [
+        {
+          "index": 0,
+          "mode": "RGB",
+          "size": [
+            4032,
+            3024
+          ],
+          "exif_orientation": 6
+        },
+        {
+          "index": 1,
+          "mode": "L",
+          "size": [
+            2016,
+            1512
+          ],
+          "exif_orientation": 6
+        }
+      ],
+      "upright_primary_size": [
+        3024,
+        4032
+      ],
+      "upright_primary_rgb_sha256": "0e54312b98b74421539a34b7a4b0042d68c6782f3ad630d12d0f1d7b6ce7155e"
+    },
+    {
+      "id": "5867.jpeg",
+      "source_sha256": "45bf9b819dac5fc9089b89741669fa1a9d90e7656ef308b1597606864efa3500",
+      "format": "MPO",
+      "n_frames": 2,
+      "mode": "RGB",
+      "primary_size": [
+        4032,
+        3024
+      ],
+      "primary_exif_orientation": 6,
+      "frames": [
+        {
+          "index": 0,
+          "mode": "RGB",
+          "size": [
+            4032,
+            3024
+          ],
+          "exif_orientation": 6
+        },
+        {
+          "index": 1,
+          "mode": "L",
+          "size": [
+            2016,
+            1512
+          ],
+          "exif_orientation": 6
+        }
+      ],
+      "upright_primary_size": [
+        3024,
+        4032
+      ],
+      "upright_primary_rgb_sha256": "8e5b3e35005c4bc7b05b4a6fa75547fde0fb8a7eadc6f9ba6882001e1dc9d4af"
+    },
+    {
+      "id": "5869.jpeg",
+      "source_sha256": "cb51e52d4ef94a2198085cee4703d87c75711c015b328e7f70fcc291e3134cd8",
+      "format": "MPO",
+      "n_frames": 2,
+      "mode": "RGB",
+      "primary_size": [
+        4032,
+        3024
+      ],
+      "primary_exif_orientation": 6,
+      "frames": [
+        {
+          "index": 0,
+          "mode": "RGB",
+          "size": [
+            4032,
+            3024
+          ],
+          "exif_orientation": 6
+        },
+        {
+          "index": 1,
+          "mode": "L",
+          "size": [
+            2016,
+            1512
+          ],
+          "exif_orientation": 6
+        }
+      ],
+      "upright_primary_size": [
+        3024,
+        4032
+      ],
+      "upright_primary_rgb_sha256": "694ba29f4231ebeaa0baa964f7d8c44f6fbef257b626b4ed2e9cf89a9cd43772"
+    },
+    {
+      "id": "5871.jpeg",
+      "source_sha256": "23a5393098926b1126256a34e49d220352312db517f93cffd10537291ef16f28",
+      "format": "MPO",
+      "n_frames": 2,
+      "mode": "RGB",
+      "primary_size": [
+        4032,
+        3024
+      ],
+      "primary_exif_orientation": 6,
+      "frames": [
+        {
+          "index": 0,
+          "mode": "RGB",
+          "size": [
+            4032,
+            3024
+          ],
+          "exif_orientation": 6
+        },
+        {
+          "index": 1,
+          "mode": "L",
+          "size": [
+            2016,
+            1512
+          ],
+          "exif_orientation": 6
+        }
+      ],
+      "upright_primary_size": [
+        3024,
+        4032
+      ],
+      "upright_primary_rgb_sha256": "4ac6162e9fc2022904eb1f6a1ab218e98b80cfbf7f9e792294463f6699b994e9"
+    },
+    {
+      "id": "5873.jpeg",
+      "source_sha256": "cad1146935595b63283bb138a4ce8b6f30bd3c2cd42d361d6353a03a3ad588c9",
+      "format": "MPO",
+      "n_frames": 2,
+      "mode": "RGB",
+      "primary_size": [
+        4032,
+        3024
+      ],
+      "primary_exif_orientation": 6,
+      "frames": [
+        {
+          "index": 0,
+          "mode": "RGB",
+          "size": [
+            4032,
+            3024
+          ],
+          "exif_orientation": 6
+        },
+        {
+          "index": 1,
+          "mode": "L",
+          "size": [
+            2016,
+            1512
+          ],
+          "exif_orientation": 6
+        }
+      ],
+      "upright_primary_size": [
+        3024,
+        4032
+      ],
+      "upright_primary_rgb_sha256": "643a8185de5a495f396694645ffac0615d63b76d49c3ab5c1828d9d35036604f"
+    },
+    {
+      "id": "5875.jpeg",
+      "source_sha256": "c135af4bb0d32c44d2636aeff98950133a81015b9473b1133f8fcb54e1cfcab2",
+      "format": "MPO",
+      "n_frames": 2,
+      "mode": "RGB",
+      "primary_size": [
+        4032,
+        3024
+      ],
+      "primary_exif_orientation": 6,
+      "frames": [
+        {
+          "index": 0,
+          "mode": "RGB",
+          "size": [
+            4032,
+            3024
+          ],
+          "exif_orientation": 6
+        },
+        {
+          "index": 1,
+          "mode": "L",
+          "size": [
+            2016,
+            1512
+          ],
+          "exif_orientation": 6
+        }
+      ],
+      "upright_primary_size": [
+        3024,
+        4032
+      ],
+      "upright_primary_rgb_sha256": "c7f18def23da5e6581b0ead61de048ed92a5e125ff78474e76335b31bd928991"
+    },
+    {
+      "id": "5877.jpeg",
+      "source_sha256": "23c42df2728fb4927943b2d228f2c89ba931260110e98647b0164c41c3cf7a45",
+      "format": "MPO",
+      "n_frames": 2,
+      "mode": "RGB",
+      "primary_size": [
+        4032,
+        3024
+      ],
+      "primary_exif_orientation": 6,
+      "frames": [
+        {
+          "index": 0,
+          "mode": "RGB",
+          "size": [
+            4032,
+            3024
+          ],
+          "exif_orientation": 6
+        },
+        {
+          "index": 1,
+          "mode": "L",
+          "size": [
+            2016,
+            1512
+          ],
+          "exif_orientation": 6
+        }
+      ],
+      "upright_primary_size": [
+        3024,
+        4032
+      ],
+      "upright_primary_rgb_sha256": "1227ae68ef9729761bb9d85df0f1cff0f4093c712ef99b6e4945a9334481a95d"
+    },
+    {
+      "id": "sample_card_but_detected_as_no_card_20260118_front.jpeg",
+      "source_sha256": "cf3f93587fcdd0b3f3f339a1ddc874c88974b05a7921db2cc5c20bcd180c36d8",
+      "format": "MPO",
+      "n_frames": 2,
+      "mode": "RGB",
+      "primary_size": [
+        4032,
+        3024
+      ],
+      "primary_exif_orientation": 6,
+      "frames": [
+        {
+          "index": 0,
+          "mode": "RGB",
+          "size": [
+            4032,
+            3024
+          ],
+          "exif_orientation": 6
+        },
+        {
+          "index": 1,
+          "mode": "L",
+          "size": [
+            2016,
+            1512
+          ],
+          "exif_orientation": 6
+        }
+      ],
+      "upright_primary_size": [
+        3024,
+        4032
+      ],
+      "upright_primary_rgb_sha256": "144f1c57a7a2fb193d7fa5503a909cdf7b93cc38fd6390e4c0bd307a2b825804"
+    },
+    {
+      "id": "sample_card_but_difference_series_of_card_20260118_front.jpeg",
+      "source_sha256": "8ccb2d5078b1bd00315733532d0a21e03529f612a6860bbc31efe4303f2dd080",
+      "format": "MPO",
+      "n_frames": 2,
+      "mode": "RGB",
+      "primary_size": [
+        4032,
+        3024
+      ],
+      "primary_exif_orientation": 6,
+      "frames": [
+        {
+          "index": 0,
+          "mode": "RGB",
+          "size": [
+            4032,
+            3024
+          ],
+          "exif_orientation": 6
+        },
+        {
+          "index": 1,
+          "mode": "L",
+          "size": [
+            2016,
+            1512
+          ],
+          "exif_orientation": 6
+        }
+      ],
+      "upright_primary_size": [
+        3024,
+        4032
+      ],
+      "upright_primary_rgb_sha256": "d2c1a15e7e3457d8a6aa4d3e548a6ef751f5b1e683782b8ec1bc63c2484f1760"
+    },
+    {
+      "id": "sample_card_with_hand_hold_20260219_front.jpeg",
+      "source_sha256": "9197d8ec8d4a069956fc371c6ff93153d825ac33e83518c945b97e93e709c224",
+      "format": "MPO",
+      "n_frames": 2,
+      "mode": "RGB",
+      "primary_size": [
+        1536,
+        2048
+      ],
+      "primary_exif_orientation": null,
+      "frames": [
+        {
+          "index": 0,
+          "mode": "RGB",
+          "size": [
+            1536,
+            2048
+          ],
+          "exif_orientation": null
+        },
+        {
+          "index": 1,
+          "mode": "L",
+          "size": [
+            768,
+            1024
+          ],
+          "exif_orientation": null
+        }
+      ],
+      "upright_primary_size": [
+        1536,
+        2048
+      ],
+      "upright_primary_rgb_sha256": "2151bc2e43e973287651911708d694a5bfd11b28fda766a2af3cd351127d661c"
+    },
+    {
+      "id": "sample_new_authentic_card_20260118_front.jpeg",
+      "source_sha256": "583ff24a884a2c6dce3c02db14cdda0bfc6bf498f87928f5a984e49d214c0a36",
+      "format": "MPO",
+      "n_frames": 2,
+      "mode": "RGB",
+      "primary_size": [
+        4032,
+        3024
+      ],
+      "primary_exif_orientation": 6,
+      "frames": [
+        {
+          "index": 0,
+          "mode": "RGB",
+          "size": [
+            4032,
+            3024
+          ],
+          "exif_orientation": 6
+        },
+        {
+          "index": 1,
+          "mode": "L",
+          "size": [
+            2016,
+            1512
+          ],
+          "exif_orientation": 6
+        }
+      ],
+      "upright_primary_size": [
+        3024,
+        4032
+      ],
+      "upright_primary_rgb_sha256": "12eded1854a339b8d813426f9605283076fbc86cf601da592da8047967889c35"
+    },
+    {
+      "id": "5729.jpeg",
+      "source_sha256": "d4ab7a7d4a3f06d210ef8c80cc27d73a6dbfa94dac91f3efac9cc69b3a7b8c7b",
+      "format": "MPO",
+      "n_frames": 2,
+      "mode": "RGB",
+      "primary_size": [
+        4032,
+        3024
+      ],
+      "primary_exif_orientation": 6,
+      "frames": [
+        {
+          "index": 0,
+          "mode": "RGB",
+          "size": [
+            4032,
+            3024
+          ],
+          "exif_orientation": 6
+        },
+        {
+          "index": 1,
+          "mode": "L",
+          "size": [
+            2016,
+            1512
+          ],
+          "exif_orientation": 6
+        }
+      ],
+      "upright_primary_size": [
+        3024,
+        4032
+      ],
+      "upright_primary_rgb_sha256": "4a22524ea7c805da1aa2e0b2df9230d7ab0da1b41d74e46c5281481ce7b840a7"
+    },
+    {
+      "id": "5730.jpeg",
+      "source_sha256": "baa8648a54777fa1b7e8c688fe6f9dcf9396ac96d9ecb13c8a08d202ef13fbce",
+      "format": "MPO",
+      "n_frames": 2,
+      "mode": "RGB",
+      "primary_size": [
+        4032,
+        3024
+      ],
+      "primary_exif_orientation": 6,
+      "frames": [
+        {
+          "index": 0,
+          "mode": "RGB",
+          "size": [
+            4032,
+            3024
+          ],
+          "exif_orientation": 6
+        },
+        {
+          "index": 1,
+          "mode": "L",
+          "size": [
+            2016,
+            1512
+          ],
+          "exif_orientation": 6
+        }
+      ],
+      "upright_primary_size": [
+        3024,
+        4032
+      ],
+      "upright_primary_rgb_sha256": "9f63cd372c4ae7a251f8454483c878ca20cc1fe7f12594a8171a0ef6b5bc3ac2"
+    },
+    {
+      "id": "5731.jpeg",
+      "source_sha256": "c6e3fda3560187d5880d84d8c71ef89d9eb8d0a04cd81f290b0368aae7b3d277",
+      "format": "MPO",
+      "n_frames": 2,
+      "mode": "RGB",
+      "primary_size": [
+        4032,
+        3024
+      ],
+      "primary_exif_orientation": 6,
+      "frames": [
+        {
+          "index": 0,
+          "mode": "RGB",
+          "size": [
+            4032,
+            3024
+          ],
+          "exif_orientation": 6
+        },
+        {
+          "index": 1,
+          "mode": "L",
+          "size": [
+            2016,
+            1512
+          ],
+          "exif_orientation": 6
+        }
+      ],
+      "upright_primary_size": [
+        3024,
+        4032
+      ],
+      "upright_primary_rgb_sha256": "6bcf51070a100bc5659bf30f45b8dcc5c5f36a2249d0ff7cde9ec2a8726c812e"
+    },
+    {
+      "id": "5732.jpeg",
+      "source_sha256": "84d25310173bc87998bb080426ee6f491c1f0204ee9c013cbb85c456f001e904",
+      "format": "MPO",
+      "n_frames": 2,
+      "mode": "RGB",
+      "primary_size": [
+        4032,
+        3024
+      ],
+      "primary_exif_orientation": 6,
+      "frames": [
+        {
+          "index": 0,
+          "mode": "RGB",
+          "size": [
+            4032,
+            3024
+          ],
+          "exif_orientation": 6
+        },
+        {
+          "index": 1,
+          "mode": "L",
+          "size": [
+            2016,
+            1512
+          ],
+          "exif_orientation": 6
+        }
+      ],
+      "upright_primary_size": [
+        3024,
+        4032
+      ],
+      "upright_primary_rgb_sha256": "97090e41d9883b95e26217b9ffe0bf3f121d980f95de74b7a2f11f7d6a001cf9"
+    },
+    {
+      "id": "5733.jpeg",
+      "source_sha256": "36ec5ebab7d31ef320c77a3bbb29f6b1f78b9f1aff696a9597684fea1917e821",
+      "format": "MPO",
+      "n_frames": 2,
+      "mode": "RGB",
+      "primary_size": [
+        4032,
+        3024
+      ],
+      "primary_exif_orientation": 6,
+      "frames": [
+        {
+          "index": 0,
+          "mode": "RGB",
+          "size": [
+            4032,
+            3024
+          ],
+          "exif_orientation": 6
+        },
+        {
+          "index": 1,
+          "mode": "L",
+          "size": [
+            2016,
+            1512
+          ],
+          "exif_orientation": 6
+        }
+      ],
+      "upright_primary_size": [
+        3024,
+        4032
+      ],
+      "upright_primary_rgb_sha256": "36cccf94d9ebdbf2859681dee228dfdf1af6042858797572280a975d0e204553"
+    },
+    {
+      "id": "5734.jpeg",
+      "source_sha256": "08c0006dce4ecdb672783f990412949a976e182f42dabbc21959f6de194e7ee3",
+      "format": "MPO",
+      "n_frames": 2,
+      "mode": "RGB",
+      "primary_size": [
+        4032,
+        3024
+      ],
+      "primary_exif_orientation": 6,
+      "frames": [
+        {
+          "index": 0,
+          "mode": "RGB",
+          "size": [
+            4032,
+            3024
+          ],
+          "exif_orientation": 6
+        },
+        {
+          "index": 1,
+          "mode": "L",
+          "size": [
+            2016,
+            1512
+          ],
+          "exif_orientation": 6
+        }
+      ],
+      "upright_primary_size": [
+        3024,
+        4032
+      ],
+      "upright_primary_rgb_sha256": "55847eb35f20f229f587d3cc039c2810def31d42e22e0c29a9ed93cfc0e1c53c"
+    },
+    {
+      "id": "5735.jpeg",
+      "source_sha256": "5f6e41960275d4d6ce6da3d48cc377c7c3cb0df11dd7bb62025abfd6501a42dd",
+      "format": "MPO",
+      "n_frames": 2,
+      "mode": "RGB",
+      "primary_size": [
+        4032,
+        3024
+      ],
+      "primary_exif_orientation": 6,
+      "frames": [
+        {
+          "index": 0,
+          "mode": "RGB",
+          "size": [
+            4032,
+            3024
+          ],
+          "exif_orientation": 6
+        },
+        {
+          "index": 1,
+          "mode": "L",
+          "size": [
+            2016,
+            1512
+          ],
+          "exif_orientation": 6
+        }
+      ],
+      "upright_primary_size": [
+        3024,
+        4032
+      ],
+      "upright_primary_rgb_sha256": "630184d8edff58bacbba866f61fe1b54f1b85e86615d822dfc3d01013c91dc1f"
+    },
+    {
+      "id": "5736.jpeg",
+      "source_sha256": "f4fa66af742935d42fb9cd9e26ee4e5f51c02ab3c35ad4ddd7a0060892c988bd",
+      "format": "MPO",
+      "n_frames": 2,
+      "mode": "RGB",
+      "primary_size": [
+        4032,
+        3024
+      ],
+      "primary_exif_orientation": 6,
+      "frames": [
+        {
+          "index": 0,
+          "mode": "RGB",
+          "size": [
+            4032,
+            3024
+          ],
+          "exif_orientation": 6
+        },
+        {
+          "index": 1,
+          "mode": "L",
+          "size": [
+            2016,
+            1512
+          ],
+          "exif_orientation": 6
+        }
+      ],
+      "upright_primary_size": [
+        3024,
+        4032
+      ],
+      "upright_primary_rgb_sha256": "11f10868d8f7639bc20b379868ade6fb525c010b5592d9e57d441e5948af2832"
+    },
+    {
+      "id": "5737.jpeg",
+      "source_sha256": "43addb3d0a10a55d85d1b9591988097fdca04f7c288e7ebe35520c832baf988c",
+      "format": "MPO",
+      "n_frames": 2,
+      "mode": "RGB",
+      "primary_size": [
+        4032,
+        3024
+      ],
+      "primary_exif_orientation": 6,
+      "frames": [
+        {
+          "index": 0,
+          "mode": "RGB",
+          "size": [
+            4032,
+            3024
+          ],
+          "exif_orientation": 6
+        },
+        {
+          "index": 1,
+          "mode": "L",
+          "size": [
+            2016,
+            1512
+          ],
+          "exif_orientation": 6
+        }
+      ],
+      "upright_primary_size": [
+        3024,
+        4032
+      ],
+      "upright_primary_rgb_sha256": "42a13c2b252900bec2324d283446aef3e24add8f9d30fae5f97f094eb5278c98"
+    },
+    {
+      "id": "5738.jpeg",
+      "source_sha256": "50e659bef2ec89cb0cfc31736742364f447fbc97462d410e92c49a970393c082",
+      "format": "MPO",
+      "n_frames": 2,
+      "mode": "RGB",
+      "primary_size": [
+        4032,
+        3024
+      ],
+      "primary_exif_orientation": 6,
+      "frames": [
+        {
+          "index": 0,
+          "mode": "RGB",
+          "size": [
+            4032,
+            3024
+          ],
+          "exif_orientation": 6
+        },
+        {
+          "index": 1,
+          "mode": "L",
+          "size": [
+            2016,
+            1512
+          ],
+          "exif_orientation": 6
+        }
+      ],
+      "upright_primary_size": [
+        3024,
+        4032
+      ],
+      "upright_primary_rgb_sha256": "6b8b6994ccf61b80931f6a4ffd5ac815cb37b4c538488150ef8c6fc75da98d1a"
+    },
+    {
+      "id": "5739.jpeg",
+      "source_sha256": "05722cde2f0b1c07685d8fca9b1f175d9280acc98022d3964c105605fa0ed607",
+      "format": "MPO",
+      "n_frames": 2,
+      "mode": "RGB",
+      "primary_size": [
+        4032,
+        3024
+      ],
+      "primary_exif_orientation": 6,
+      "frames": [
+        {
+          "index": 0,
+          "mode": "RGB",
+          "size": [
+            4032,
+            3024
+          ],
+          "exif_orientation": 6
+        },
+        {
+          "index": 1,
+          "mode": "L",
+          "size": [
+            2016,
+            1512
+          ],
+          "exif_orientation": 6
+        }
+      ],
+      "upright_primary_size": [
+        3024,
+        4032
+      ],
+      "upright_primary_rgb_sha256": "77b3b1640ac0de5d28c160480776df89dc3036cb0f6442fbae6ce61454ce08a5"
+    },
+    {
+      "id": "5740.jpeg",
+      "source_sha256": "5a4adfee27a164e8042796ce0b5331025814af3e89b1ebd4d35d08e648d6b52f",
+      "format": "MPO",
+      "n_frames": 2,
+      "mode": "RGB",
+      "primary_size": [
+        4032,
+        3024
+      ],
+      "primary_exif_orientation": 6,
+      "frames": [
+        {
+          "index": 0,
+          "mode": "RGB",
+          "size": [
+            4032,
+            3024
+          ],
+          "exif_orientation": 6
+        },
+        {
+          "index": 1,
+          "mode": "L",
+          "size": [
+            2016,
+            1512
+          ],
+          "exif_orientation": 6
+        }
+      ],
+      "upright_primary_size": [
+        3024,
+        4032
+      ],
+      "upright_primary_rgb_sha256": "9bccfef546e145df386b4c0215f0b92e2b70c098948e3eb781dfb91d605cb4b4"
+    },
+    {
+      "id": "5741.jpeg",
+      "source_sha256": "950dcc233527cfb2a2776df1da5f9cc82d69599e3656ea4bd3c57962a39a797b",
+      "format": "MPO",
+      "n_frames": 2,
+      "mode": "RGB",
+      "primary_size": [
+        4032,
+        3024
+      ],
+      "primary_exif_orientation": 6,
+      "frames": [
+        {
+          "index": 0,
+          "mode": "RGB",
+          "size": [
+            4032,
+            3024
+          ],
+          "exif_orientation": 6
+        },
+        {
+          "index": 1,
+          "mode": "L",
+          "size": [
+            2016,
+            1512
+          ],
+          "exif_orientation": 6
+        }
+      ],
+      "upright_primary_size": [
+        3024,
+        4032
+      ],
+      "upright_primary_rgb_sha256": "a064b3306cb8b76d740f0041f93d9f2f0f87d6c211de5bb7ffab4b2db066399e"
+    },
+    {
+      "id": "5742.jpeg",
+      "source_sha256": "f94cb1a371da2cf57dd2a268b9feb4328378d3a32f2fa6cc5a713e1d9204685d",
+      "format": "MPO",
+      "n_frames": 2,
+      "mode": "RGB",
+      "primary_size": [
+        4032,
+        3024
+      ],
+      "primary_exif_orientation": 6,
+      "frames": [
+        {
+          "index": 0,
+          "mode": "RGB",
+          "size": [
+            4032,
+            3024
+          ],
+          "exif_orientation": 6
+        },
+        {
+          "index": 1,
+          "mode": "L",
+          "size": [
+            2016,
+            1512
+          ],
+          "exif_orientation": 6
+        }
+      ],
+      "upright_primary_size": [
+        3024,
+        4032
+      ],
+      "upright_primary_rgb_sha256": "1d5e216ab5647ac4d711288d9773a6762a5b270fdb3b8466b262077a816d17f0"
+    },
+    {
+      "id": "5743.jpeg",
+      "source_sha256": "604ca22fe45544f2039c1a05753b366b94e88a43a23926a004edc5b58840e625",
+      "format": "MPO",
+      "n_frames": 2,
+      "mode": "RGB",
+      "primary_size": [
+        4032,
+        3024
+      ],
+      "primary_exif_orientation": 6,
+      "frames": [
+        {
+          "index": 0,
+          "mode": "RGB",
+          "size": [
+            4032,
+            3024
+          ],
+          "exif_orientation": 6
+        },
+        {
+          "index": 1,
+          "mode": "L",
+          "size": [
+            2016,
+            1512
+          ],
+          "exif_orientation": 6
+        }
+      ],
+      "upright_primary_size": [
+        3024,
+        4032
+      ],
+      "upright_primary_rgb_sha256": "b8bd4c40b7fb5fada5a2f345ba942e03c41f87b4b72fafcd636d7d885a136ddc"
+    },
+    {
+      "id": "5744.jpeg",
+      "source_sha256": "26071a6d7d2e917d9f6cf63e036672042d4f8e659f9fbc0dabc5b7f2a4cb31d7",
+      "format": "MPO",
+      "n_frames": 2,
+      "mode": "RGB",
+      "primary_size": [
+        4032,
+        3024
+      ],
+      "primary_exif_orientation": 6,
+      "frames": [
+        {
+          "index": 0,
+          "mode": "RGB",
+          "size": [
+            4032,
+            3024
+          ],
+          "exif_orientation": 6
+        },
+        {
+          "index": 1,
+          "mode": "L",
+          "size": [
+            2016,
+            1512
+          ],
+          "exif_orientation": 6
+        }
+      ],
+      "upright_primary_size": [
+        3024,
+        4032
+      ],
+      "upright_primary_rgb_sha256": "b62ca06d9e435abe3a2b0587521c89c49b8b4cea35a8a03afe0db132f4de9890"
+    },
+    {
+      "id": "5745.jpeg",
+      "source_sha256": "c5eb9f5d8e9f003035fd09c7b792b099ffef19e1e495c25aab404955b548d9b4",
+      "format": "MPO",
+      "n_frames": 2,
+      "mode": "RGB",
+      "primary_size": [
+        4032,
+        3024
+      ],
+      "primary_exif_orientation": 6,
+      "frames": [
+        {
+          "index": 0,
+          "mode": "RGB",
+          "size": [
+            4032,
+            3024
+          ],
+          "exif_orientation": 6
+        },
+        {
+          "index": 1,
+          "mode": "L",
+          "size": [
+            2016,
+            1512
+          ],
+          "exif_orientation": 6
+        }
+      ],
+      "upright_primary_size": [
+        3024,
+        4032
+      ],
+      "upright_primary_rgb_sha256": "d773a1ee92b65a2737dfeda9d481a506876b070a723c4cb72e85e165464d97d4"
+    },
+    {
+      "id": "5746.jpeg",
+      "source_sha256": "15d717ab6d41ded77960d3574dba83d29b8c1ba0dec8ea53eb3e5a7072e5fbf6",
+      "format": "MPO",
+      "n_frames": 2,
+      "mode": "RGB",
+      "primary_size": [
+        4032,
+        3024
+      ],
+      "primary_exif_orientation": 6,
+      "frames": [
+        {
+          "index": 0,
+          "mode": "RGB",
+          "size": [
+            4032,
+            3024
+          ],
+          "exif_orientation": 6
+        },
+        {
+          "index": 1,
+          "mode": "L",
+          "size": [
+            2016,
+            1512
+          ],
+          "exif_orientation": 6
+        }
+      ],
+      "upright_primary_size": [
+        3024,
+        4032
+      ],
+      "upright_primary_rgb_sha256": "7d477c191f81e71ab19e5601d69e0182a8ce4935088512b3955d29c8c5d02a8c"
+    },
+    {
+      "id": "5747.jpeg",
+      "source_sha256": "8fc418fbc96642cadb816c72668fafe3fc9ecd2ff855d8151e53b1eef2857fe7",
+      "format": "MPO",
+      "n_frames": 2,
+      "mode": "RGB",
+      "primary_size": [
+        4032,
+        3024
+      ],
+      "primary_exif_orientation": 6,
+      "frames": [
+        {
+          "index": 0,
+          "mode": "RGB",
+          "size": [
+            4032,
+            3024
+          ],
+          "exif_orientation": 6
+        },
+        {
+          "index": 1,
+          "mode": "L",
+          "size": [
+            2016,
+            1512
+          ],
+          "exif_orientation": 6
+        }
+      ],
+      "upright_primary_size": [
+        3024,
+        4032
+      ],
+      "upright_primary_rgb_sha256": "838edd98d3da655c968c39eadeb821132aaa7295c56b809bd9c583ed6d3fd033"
+    },
+    {
+      "id": "5748.jpeg",
+      "source_sha256": "fe59b3b336cee02119ebed12544fad6715f10478d86453b79259cc8b33410f04",
+      "format": "MPO",
+      "n_frames": 2,
+      "mode": "RGB",
+      "primary_size": [
+        4032,
+        3024
+      ],
+      "primary_exif_orientation": 6,
+      "frames": [
+        {
+          "index": 0,
+          "mode": "RGB",
+          "size": [
+            4032,
+            3024
+          ],
+          "exif_orientation": 6
+        },
+        {
+          "index": 1,
+          "mode": "L",
+          "size": [
+            2016,
+            1512
+          ],
+          "exif_orientation": 6
+        }
+      ],
+      "upright_primary_size": [
+        3024,
+        4032
+      ],
+      "upright_primary_rgb_sha256": "861f6f435b352f9055083729217dcc8fb2242e0cc1f8ac99b9984c7fd0938860"
+    },
+    {
+      "id": "5749.jpeg",
+      "source_sha256": "c5110c5b1616f72f80f80a248c1fa9316ab843e8bd35522f202aa67c2ba425ba",
+      "format": "MPO",
+      "n_frames": 2,
+      "mode": "RGB",
+      "primary_size": [
+        4032,
+        3024
+      ],
+      "primary_exif_orientation": 6,
+      "frames": [
+        {
+          "index": 0,
+          "mode": "RGB",
+          "size": [
+            4032,
+            3024
+          ],
+          "exif_orientation": 6
+        },
+        {
+          "index": 1,
+          "mode": "L",
+          "size": [
+            2016,
+            1512
+          ],
+          "exif_orientation": 6
+        }
+      ],
+      "upright_primary_size": [
+        3024,
+        4032
+      ],
+      "upright_primary_rgb_sha256": "547ce1fd0de39389575207a524cae0ee0e0daf642a8842824e548a4de18a0aef"
+    },
+    {
+      "id": "5750.jpeg",
+      "source_sha256": "09523ba25e5c43afb31dc0891656ea7375cc565a0f8070bba4e69c7650c3d5b7",
+      "format": "MPO",
+      "n_frames": 2,
+      "mode": "RGB",
+      "primary_size": [
+        4032,
+        3024
+      ],
+      "primary_exif_orientation": 6,
+      "frames": [
+        {
+          "index": 0,
+          "mode": "RGB",
+          "size": [
+            4032,
+            3024
+          ],
+          "exif_orientation": 6
+        },
+        {
+          "index": 1,
+          "mode": "L",
+          "size": [
+            2016,
+            1512
+          ],
+          "exif_orientation": 6
+        }
+      ],
+      "upright_primary_size": [
+        3024,
+        4032
+      ],
+      "upright_primary_rgb_sha256": "c85a8f25776081efa0514bd5d16f38f2f72024119b4b4226cdeeb8e2202549be"
+    },
+    {
+      "id": "5751.jpeg",
+      "source_sha256": "c11f8dad0f617ebc62ec77d94ebe11222b3350986104cc0c5a8ab5708a543ce8",
+      "format": "MPO",
+      "n_frames": 2,
+      "mode": "RGB",
+      "primary_size": [
+        4032,
+        3024
+      ],
+      "primary_exif_orientation": 6,
+      "frames": [
+        {
+          "index": 0,
+          "mode": "RGB",
+          "size": [
+            4032,
+            3024
+          ],
+          "exif_orientation": 6
+        },
+        {
+          "index": 1,
+          "mode": "L",
+          "size": [
+            2016,
+            1512
+          ],
+          "exif_orientation": 6
+        }
+      ],
+      "upright_primary_size": [
+        3024,
+        4032
+      ],
+      "upright_primary_rgb_sha256": "e370b7cae587339830c8f4d49531c7a6aa38d76c1da3c9bced8e250767014b04"
+    },
+    {
+      "id": "5752.jpeg",
+      "source_sha256": "f1d3132c2abecf2d5018d4bb1898e836105d9a610021f893f0d2e94aedbe1f30",
+      "format": "MPO",
+      "n_frames": 2,
+      "mode": "RGB",
+      "primary_size": [
+        4032,
+        3024
+      ],
+      "primary_exif_orientation": 6,
+      "frames": [
+        {
+          "index": 0,
+          "mode": "RGB",
+          "size": [
+            4032,
+            3024
+          ],
+          "exif_orientation": 6
+        },
+        {
+          "index": 1,
+          "mode": "L",
+          "size": [
+            2016,
+            1512
+          ],
+          "exif_orientation": 6
+        }
+      ],
+      "upright_primary_size": [
+        3024,
+        4032
+      ],
+      "upright_primary_rgb_sha256": "07277c62b4e43bf3f50ef8c15283b065ff0c370b97062d0a442adbd5d36cd236"
+    },
+    {
+      "id": "5753.jpeg",
+      "source_sha256": "5fb937ae5b36f131add1d207d7d8873fac7ee83ee26d7d74f00b15e02f3b084f",
+      "format": "MPO",
+      "n_frames": 2,
+      "mode": "RGB",
+      "primary_size": [
+        4032,
+        3024
+      ],
+      "primary_exif_orientation": 6,
+      "frames": [
+        {
+          "index": 0,
+          "mode": "RGB",
+          "size": [
+            4032,
+            3024
+          ],
+          "exif_orientation": 6
+        },
+        {
+          "index": 1,
+          "mode": "L",
+          "size": [
+            2016,
+            1512
+          ],
+          "exif_orientation": 6
+        }
+      ],
+      "upright_primary_size": [
+        3024,
+        4032
+      ],
+      "upright_primary_rgb_sha256": "0423d9ab6c78ef446be452288505f7083daf461f43138ed59e5b369c7295372b"
+    },
+    {
+      "id": "5754.jpeg",
+      "source_sha256": "91820ea3d204e0b891a0d1e52efd93c21a41f896db76c93abe67b6c6ad7b97d7",
+      "format": "MPO",
+      "n_frames": 2,
+      "mode": "RGB",
+      "primary_size": [
+        4032,
+        3024
+      ],
+      "primary_exif_orientation": 6,
+      "frames": [
+        {
+          "index": 0,
+          "mode": "RGB",
+          "size": [
+            4032,
+            3024
+          ],
+          "exif_orientation": 6
+        },
+        {
+          "index": 1,
+          "mode": "L",
+          "size": [
+            2016,
+            1512
+          ],
+          "exif_orientation": 6
+        }
+      ],
+      "upright_primary_size": [
+        3024,
+        4032
+      ],
+      "upright_primary_rgb_sha256": "fee0c6af7206426c1f82f29ba4219ddfa76e6de2eae93501f880754b7db31081"
+    },
+    {
+      "id": "5755.jpeg",
+      "source_sha256": "ba72086c88b5a6bf931b9f91503db36e021df43e889aeae0a933718265b35585",
+      "format": "MPO",
+      "n_frames": 2,
+      "mode": "RGB",
+      "primary_size": [
+        4032,
+        3024
+      ],
+      "primary_exif_orientation": 6,
+      "frames": [
+        {
+          "index": 0,
+          "mode": "RGB",
+          "size": [
+            4032,
+            3024
+          ],
+          "exif_orientation": 6
+        },
+        {
+          "index": 1,
+          "mode": "L",
+          "size": [
+            2016,
+            1512
+          ],
+          "exif_orientation": 6
+        }
+      ],
+      "upright_primary_size": [
+        3024,
+        4032
+      ],
+      "upright_primary_rgb_sha256": "4be149bbbc6bbfecf16d77bba2e81b308437e964d5205c7de89c5ff9a2e0cfd1"
+    },
+    {
+      "id": "5756.jpeg",
+      "source_sha256": "1bb5a7ac52a114f5f6ae3be61ceebdc89ffc92027f612b6529d8f391ab68b469",
+      "format": "MPO",
+      "n_frames": 2,
+      "mode": "RGB",
+      "primary_size": [
+        4032,
+        3024
+      ],
+      "primary_exif_orientation": 6,
+      "frames": [
+        {
+          "index": 0,
+          "mode": "RGB",
+          "size": [
+            4032,
+            3024
+          ],
+          "exif_orientation": 6
+        },
+        {
+          "index": 1,
+          "mode": "L",
+          "size": [
+            2016,
+            1512
+          ],
+          "exif_orientation": 6
+        }
+      ],
+      "upright_primary_size": [
+        3024,
+        4032
+      ],
+      "upright_primary_rgb_sha256": "3854c3541675845458966c89a8038e9af543bd618fec4ca42f4bbb7a5a90e53a"
+    },
+    {
+      "id": "5757.jpeg",
+      "source_sha256": "69cffffd1b7f50d95d67c2c2dfb3e7f266c09c03d1389bcc062e13550b66909c",
+      "format": "MPO",
+      "n_frames": 2,
+      "mode": "RGB",
+      "primary_size": [
+        4032,
+        3024
+      ],
+      "primary_exif_orientation": 6,
+      "frames": [
+        {
+          "index": 0,
+          "mode": "RGB",
+          "size": [
+            4032,
+            3024
+          ],
+          "exif_orientation": 6
+        },
+        {
+          "index": 1,
+          "mode": "L",
+          "size": [
+            2016,
+            1512
+          ],
+          "exif_orientation": 6
+        }
+      ],
+      "upright_primary_size": [
+        3024,
+        4032
+      ],
+      "upright_primary_rgb_sha256": "20ff99d53f61a69548076989cc629de203d53eba544fbfe0e8253715b5328b0d"
+    },
+    {
+      "id": "5758.jpeg",
+      "source_sha256": "8672e7ad7158102f3a54071dcd333ff5201e617a1a909a8dc2de66082f25cb4e",
+      "format": "MPO",
+      "n_frames": 2,
+      "mode": "RGB",
+      "primary_size": [
+        4032,
+        3024
+      ],
+      "primary_exif_orientation": 6,
+      "frames": [
+        {
+          "index": 0,
+          "mode": "RGB",
+          "size": [
+            4032,
+            3024
+          ],
+          "exif_orientation": 6
+        },
+        {
+          "index": 1,
+          "mode": "L",
+          "size": [
+            2016,
+            1512
+          ],
+          "exif_orientation": 6
+        }
+      ],
+      "upright_primary_size": [
+        3024,
+        4032
+      ],
+      "upright_primary_rgb_sha256": "a4409f2e14cf9f991a59cf81081e75286821a1343b0be5228f28cd4d3c7b0732"
+    },
+    {
+      "id": "5759.jpeg",
+      "source_sha256": "e10602af51ccdd09ea49e910f298d5da58daf74c87010ab2831a0e4bf031675a",
+      "format": "MPO",
+      "n_frames": 2,
+      "mode": "RGB",
+      "primary_size": [
+        4032,
+        3024
+      ],
+      "primary_exif_orientation": 6,
+      "frames": [
+        {
+          "index": 0,
+          "mode": "RGB",
+          "size": [
+            4032,
+            3024
+          ],
+          "exif_orientation": 6
+        },
+        {
+          "index": 1,
+          "mode": "L",
+          "size": [
+            2016,
+            1512
+          ],
+          "exif_orientation": 6
+        }
+      ],
+      "upright_primary_size": [
+        3024,
+        4032
+      ],
+      "upright_primary_rgb_sha256": "5f1e6f3a48fb162f00a7b7294e350eb99ec470e4e57fa90133c1ab588ee7cbeb"
+    },
+    {
+      "id": "5760.jpeg",
+      "source_sha256": "8b683fbed3b54735ddce3ff491848bab77d18d7e37a6cffb9dd02d04ec5cf73f",
+      "format": "MPO",
+      "n_frames": 2,
+      "mode": "RGB",
+      "primary_size": [
+        4032,
+        3024
+      ],
+      "primary_exif_orientation": 6,
+      "frames": [
+        {
+          "index": 0,
+          "mode": "RGB",
+          "size": [
+            4032,
+            3024
+          ],
+          "exif_orientation": 6
+        },
+        {
+          "index": 1,
+          "mode": "L",
+          "size": [
+            2016,
+            1512
+          ],
+          "exif_orientation": 6
+        }
+      ],
+      "upright_primary_size": [
+        3024,
+        4032
+      ],
+      "upright_primary_rgb_sha256": "f8565b27490fbded5ef3d62401416bb8dda5d60d5b285a54ad9b8a65430cf1a0"
+    },
+    {
+      "id": "5761.jpeg",
+      "source_sha256": "ff8e12626b6c032c9267e8e817d2dfc11b7b16646ea60f838c4df4e3f57bb25f",
+      "format": "MPO",
+      "n_frames": 2,
+      "mode": "RGB",
+      "primary_size": [
+        4032,
+        3024
+      ],
+      "primary_exif_orientation": 6,
+      "frames": [
+        {
+          "index": 0,
+          "mode": "RGB",
+          "size": [
+            4032,
+            3024
+          ],
+          "exif_orientation": 6
+        },
+        {
+          "index": 1,
+          "mode": "L",
+          "size": [
+            2016,
+            1512
+          ],
+          "exif_orientation": 6
+        }
+      ],
+      "upright_primary_size": [
+        3024,
+        4032
+      ],
+      "upright_primary_rgb_sha256": "4e37c9a8d195bf19a0a684303397e28c4db05f7edee9963697ef8085dd4c4b2c"
+    },
+    {
+      "id": "5860.jpeg",
+      "source_sha256": "b0d97ea8b4ca124cef0aa2ba3b1386f432ee03ceb6645bc16c8c3360e309ff5e",
+      "format": "MPO",
+      "n_frames": 2,
+      "mode": "RGB",
+      "primary_size": [
+        4032,
+        3024
+      ],
+      "primary_exif_orientation": 6,
+      "frames": [
+        {
+          "index": 0,
+          "mode": "RGB",
+          "size": [
+            4032,
+            3024
+          ],
+          "exif_orientation": 6
+        },
+        {
+          "index": 1,
+          "mode": "L",
+          "size": [
+            2016,
+            1512
+          ],
+          "exif_orientation": 6
+        }
+      ],
+      "upright_primary_size": [
+        3024,
+        4032
+      ],
+      "upright_primary_rgb_sha256": "75bf3643fb017203351a035b16d210aaafe5dc1689af666268d83917c2dcd76e"
+    },
+    {
+      "id": "5862.jpeg",
+      "source_sha256": "036a4ac8030908054f9701b6f0d91d7d8f83d67f3195777b611414c7d3aec10e",
+      "format": "MPO",
+      "n_frames": 2,
+      "mode": "RGB",
+      "primary_size": [
+        4032,
+        3024
+      ],
+      "primary_exif_orientation": 6,
+      "frames": [
+        {
+          "index": 0,
+          "mode": "RGB",
+          "size": [
+            4032,
+            3024
+          ],
+          "exif_orientation": 6
+        },
+        {
+          "index": 1,
+          "mode": "L",
+          "size": [
+            2016,
+            1512
+          ],
+          "exif_orientation": 6
+        }
+      ],
+      "upright_primary_size": [
+        3024,
+        4032
+      ],
+      "upright_primary_rgb_sha256": "03e9aee3b77b0da00cdc7eba1ed73d01cb2dae75c006ef9ff9bf0815ed1149ba"
+    },
+    {
+      "id": "5864.jpeg",
+      "source_sha256": "bd28d530a6a6950c1904c9d1352e9b929e21129091758e7b5a184ea12fa5c34e",
+      "format": "MPO",
+      "n_frames": 2,
+      "mode": "RGB",
+      "primary_size": [
+        4032,
+        3024
+      ],
+      "primary_exif_orientation": 6,
+      "frames": [
+        {
+          "index": 0,
+          "mode": "RGB",
+          "size": [
+            4032,
+            3024
+          ],
+          "exif_orientation": 6
+        },
+        {
+          "index": 1,
+          "mode": "L",
+          "size": [
+            2016,
+            1512
+          ],
+          "exif_orientation": 6
+        }
+      ],
+      "upright_primary_size": [
+        3024,
+        4032
+      ],
+      "upright_primary_rgb_sha256": "5af7e3e0afff76311ea36168c9f5d2a861b068ae45e315ffce07b4ac8b508057"
+    },
+    {
+      "id": "5866.jpeg",
+      "source_sha256": "9344ad3669f59f5f55d85f5319694e1d5abcbd6017505510479857bef9b764a2",
+      "format": "MPO",
+      "n_frames": 2,
+      "mode": "RGB",
+      "primary_size": [
+        4032,
+        3024
+      ],
+      "primary_exif_orientation": 6,
+      "frames": [
+        {
+          "index": 0,
+          "mode": "RGB",
+          "size": [
+            4032,
+            3024
+          ],
+          "exif_orientation": 6
+        },
+        {
+          "index": 1,
+          "mode": "L",
+          "size": [
+            2016,
+            1512
+          ],
+          "exif_orientation": 6
+        }
+      ],
+      "upright_primary_size": [
+        3024,
+        4032
+      ],
+      "upright_primary_rgb_sha256": "5c09de80bf13993f9bcfe0b361aa2b6e781a177167675bc3970a39de2cdbfc70"
+    },
+    {
+      "id": "5868.jpeg",
+      "source_sha256": "a6e5475b6d01ef14c3ef2548d239dc09ac86400d6a82eb97701a9c8443cb81cc",
+      "format": "MPO",
+      "n_frames": 2,
+      "mode": "RGB",
+      "primary_size": [
+        4032,
+        3024
+      ],
+      "primary_exif_orientation": 6,
+      "frames": [
+        {
+          "index": 0,
+          "mode": "RGB",
+          "size": [
+            4032,
+            3024
+          ],
+          "exif_orientation": 6
+        },
+        {
+          "index": 1,
+          "mode": "L",
+          "size": [
+            2016,
+            1512
+          ],
+          "exif_orientation": 6
+        }
+      ],
+      "upright_primary_size": [
+        3024,
+        4032
+      ],
+      "upright_primary_rgb_sha256": "f537a32e941a31cb7977925df91f2208c2d3deb13d38cb573039b98e87a89281"
+    },
+    {
+      "id": "5870.jpeg",
+      "source_sha256": "cff5a2232ca308f44c823f6a5bd742648db188a748c0f3a4a4c7fc5c2f7ed27b",
+      "format": "MPO",
+      "n_frames": 2,
+      "mode": "RGB",
+      "primary_size": [
+        4032,
+        3024
+      ],
+      "primary_exif_orientation": 6,
+      "frames": [
+        {
+          "index": 0,
+          "mode": "RGB",
+          "size": [
+            4032,
+            3024
+          ],
+          "exif_orientation": 6
+        },
+        {
+          "index": 1,
+          "mode": "L",
+          "size": [
+            2016,
+            1512
+          ],
+          "exif_orientation": 6
+        }
+      ],
+      "upright_primary_size": [
+        3024,
+        4032
+      ],
+      "upright_primary_rgb_sha256": "dd6d4a51badd4b509acb951f1c0631e89d7c8d78bb3bba9a15e3f47f342029f1"
+    },
+    {
+      "id": "5872.jpeg",
+      "source_sha256": "aaa400dd638cecee3313ab1dd4a8d5e3aab3fe931b7aef1653db34821ced1f38",
+      "format": "MPO",
+      "n_frames": 2,
+      "mode": "RGB",
+      "primary_size": [
+        4032,
+        3024
+      ],
+      "primary_exif_orientation": 6,
+      "frames": [
+        {
+          "index": 0,
+          "mode": "RGB",
+          "size": [
+            4032,
+            3024
+          ],
+          "exif_orientation": 6
+        },
+        {
+          "index": 1,
+          "mode": "L",
+          "size": [
+            2016,
+            1512
+          ],
+          "exif_orientation": 6
+        }
+      ],
+      "upright_primary_size": [
+        3024,
+        4032
+      ],
+      "upright_primary_rgb_sha256": "265eab0883e5163dd8967c432fe017c07c42ea26eea2a995b87294c8431a13aa"
+    },
+    {
+      "id": "5874.jpeg",
+      "source_sha256": "f42ffdb2d1c6eb71938a2dd10341b83ab967df337aab05e256e792a473a7170c",
+      "format": "MPO",
+      "n_frames": 2,
+      "mode": "RGB",
+      "primary_size": [
+        4032,
+        3024
+      ],
+      "primary_exif_orientation": 6,
+      "frames": [
+        {
+          "index": 0,
+          "mode": "RGB",
+          "size": [
+            4032,
+            3024
+          ],
+          "exif_orientation": 6
+        },
+        {
+          "index": 1,
+          "mode": "L",
+          "size": [
+            2016,
+            1512
+          ],
+          "exif_orientation": 6
+        }
+      ],
+      "upright_primary_size": [
+        3024,
+        4032
+      ],
+      "upright_primary_rgb_sha256": "cd63b4369292bdad0aebc52748f2559ff3a24c2df46bf6da47e80251faf0c571"
+    },
+    {
+      "id": "5876.jpeg",
+      "source_sha256": "002e51acc5701401cc60ade14250b844c87fc5e50760a9e475c2620222eb5c58",
+      "format": "MPO",
+      "n_frames": 2,
+      "mode": "RGB",
+      "primary_size": [
+        4032,
+        3024
+      ],
+      "primary_exif_orientation": 6,
+      "frames": [
+        {
+          "index": 0,
+          "mode": "RGB",
+          "size": [
+            4032,
+            3024
+          ],
+          "exif_orientation": 6
+        },
+        {
+          "index": 1,
+          "mode": "L",
+          "size": [
+            2016,
+            1512
+          ],
+          "exif_orientation": 6
+        }
+      ],
+      "upright_primary_size": [
+        3024,
+        4032
+      ],
+      "upright_primary_rgb_sha256": "e260ca7a90e0c8e7c423be3a3559e76bdd53e56aa7fdccdc71ba79a9dad27880"
+    },
+    {
+      "id": "5878.jpeg",
+      "source_sha256": "abfe683850c1fde14773b42d9b620f70420833f80e5d2f49ef6c8bff33deb488",
+      "format": "MPO",
+      "n_frames": 2,
+      "mode": "RGB",
+      "primary_size": [
+        4032,
+        3024
+      ],
+      "primary_exif_orientation": 6,
+      "frames": [
+        {
+          "index": 0,
+          "mode": "RGB",
+          "size": [
+            4032,
+            3024
+          ],
+          "exif_orientation": 6
+        },
+        {
+          "index": 1,
+          "mode": "L",
+          "size": [
+            2016,
+            1512
+          ],
+          "exif_orientation": 6
+        }
+      ],
+      "upright_primary_size": [
+        3024,
+        4032
+      ],
+      "upright_primary_rgb_sha256": "b639297970345e18fab86117b17f8d45d82c58088f8b2f6d7ed5909592e28008"
+    },
+    {
+      "id": "sample_card_but_detected_as_no_card_20260118_back.jpeg",
+      "source_sha256": "c71b8826d2c983d04e03c9def8b368ff27c491b0f313957ac79ae965f62699b9",
+      "format": "MPO",
+      "n_frames": 2,
+      "mode": "RGB",
+      "primary_size": [
+        4032,
+        3024
+      ],
+      "primary_exif_orientation": 6,
+      "frames": [
+        {
+          "index": 0,
+          "mode": "RGB",
+          "size": [
+            4032,
+            3024
+          ],
+          "exif_orientation": 6
+        },
+        {
+          "index": 1,
+          "mode": "L",
+          "size": [
+            2016,
+            1512
+          ],
+          "exif_orientation": 6
+        }
+      ],
+      "upright_primary_size": [
+        3024,
+        4032
+      ],
+      "upright_primary_rgb_sha256": "c3586927a4bbd58ef793b58197bab99632388f969469a2aac100d0dd7ae05893"
+    },
+    {
+      "id": "sample_card_but_difference_series_of_card_20260118_back.jpeg",
+      "source_sha256": "c3ce406acc1f477f2e204770445be5740c744519cddf874b6828ddd3a355fb29",
+      "format": "MPO",
+      "n_frames": 2,
+      "mode": "RGB",
+      "primary_size": [
+        4032,
+        3024
+      ],
+      "primary_exif_orientation": 6,
+      "frames": [
+        {
+          "index": 0,
+          "mode": "RGB",
+          "size": [
+            4032,
+            3024
+          ],
+          "exif_orientation": 6
+        },
+        {
+          "index": 1,
+          "mode": "L",
+          "size": [
+            2016,
+            1512
+          ],
+          "exif_orientation": 6
+        }
+      ],
+      "upright_primary_size": [
+        3024,
+        4032
+      ],
+      "upright_primary_rgb_sha256": "75ca37656e70c07e0924980c0407260b57cfa9fb6e031f1d04a745c48eeb43e9"
+    },
+    {
+      "id": "sample_card_with_hand_hold_20260219_back.jpeg",
+      "source_sha256": "8be4f7c0059bd88c72be9110a860e7c656b07927f99e26d2d707f0ef6569b26e",
+      "format": "MPO",
+      "n_frames": 2,
+      "mode": "RGB",
+      "primary_size": [
+        1536,
+        2048
+      ],
+      "primary_exif_orientation": null,
+      "frames": [
+        {
+          "index": 0,
+          "mode": "RGB",
+          "size": [
+            1536,
+            2048
+          ],
+          "exif_orientation": null
+        },
+        {
+          "index": 1,
+          "mode": "L",
+          "size": [
+            768,
+            1024
+          ],
+          "exif_orientation": null
+        }
+      ],
+      "upright_primary_size": [
+        1536,
+        2048
+      ],
+      "upright_primary_rgb_sha256": "e970660aa7524bb376a1e4192d535b8f8e398ce816a5e0188041a1f19f7903be"
+    },
+    {
+      "id": "sample_new_authentic_card_20260118_back.jpeg",
+      "source_sha256": "e0b7237599e61fc13973b04d02f495b5bf26c7750f3f175b9c0ebfc4eba57d32",
+      "format": "MPO",
+      "n_frames": 2,
+      "mode": "RGB",
+      "primary_size": [
+        4032,
+        3024
+      ],
+      "primary_exif_orientation": 6,
+      "frames": [
+        {
+          "index": 0,
+          "mode": "RGB",
+          "size": [
+            4032,
+            3024
+          ],
+          "exif_orientation": 6
+        },
+        {
+          "index": 1,
+          "mode": "L",
+          "size": [
+            2016,
+            1512
+          ],
+          "exif_orientation": 6
+        }
+      ],
+      "upright_primary_size": [
+        3024,
+        4032
+      ],
+      "upright_primary_rgb_sha256": "79ea264c19a6cbd916484c06293c3224e13a5e433aac30506bf6f620a1e84d51"
+    }
+  ]
+}

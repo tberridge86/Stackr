@@ -1,0 +1,16 @@
+{
+  "images": 51,
+  "identity_annotation_files": 51,
+  "boxes": 832,
+  "unknown_boxes": 196,
+  "known_boxes": 636,
+  "known_unique_ids": 214,
+  "identity_annotation_token_counts": {
+    "11": 832
+  },
+  "zip_identity_annotation_files_matching_pinned_repo_after_whitespace_normalization": 51,
+  "zip_identity_annotation_files_byte_identical_to_pinned_repo": 0,
+  "annotation_mismatch_names": [],
+  "zip_bytes": 168692834,
+  "zip_sha256": "fb1219340cfc4344f61bb1819ee70e47573043ea69815e06bf6fd1a0d2edbf38"
+}

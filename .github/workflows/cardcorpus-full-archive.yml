@@ -1,0 +1,123 @@
+name: CardCorpus full physical-scan benchmark
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cardcorpus-full-archive-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  BENCH: recognition-service/full-benchmark
+  PYTHONUNBUFFERED: "1"
+
+jobs:
+  index:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: recognition-service/full-benchmark
+      - run: python3 "$BENCH/archive.py" index --shard "${{ matrix.shard }}" --dest "$RUNNER_TEMP/parts"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: index-${{ matrix.shard }}
+          path: ${{ runner.temp }}/parts/*.json
+          if-no-files-found: error
+          retention-days: 7
+          overwrite: true
+
+  scan:
+    needs: index
+    runs-on: ubuntu-24.04
+    timeout-minutes: 110
+    strategy:
+      fail-fast: false
+      max-parallel: 16
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+        part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: recognition-service
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: index-${{ matrix.shard }}
+          path: ${{ runner.temp }}/parts
+      - name: Install CPU inference dependencies
+        run: |
+          python -m venv "$RUNNER_TEMP/scan-env"
+          "$RUNNER_TEMP/scan-env/bin/pip" install --retries 4 -r recognition-service/requirements.txt -r recognition-service/requirements-cardcorpus.txt
+      - name: Fetch pinned model and source bytes
+        run: |
+          python "$BENCH/archive.py" model --dest "$RUNNER_TEMP/weights"
+          python "$BENCH/archive.py" part --parts "$RUNNER_TEMP/parts/shard-${{ matrix.shard }}.json" --shard "${{ matrix.shard }}" --part "${{ matrix.part }}" --dest "$RUNNER_TEMP/input.tar"
+      - name: Compare Stackr policies with internet access disabled
+        run: |
+          mkdir -p results
+          sudo unshare --net -- setpriv --reuid="$(id -u)" --regid="$(id -g)" --init-groups env \
+            HF_HUB_OFFLINE=1 HF_HUB_DISABLE_TELEMETRY=1 DO_NOT_TRACK=1 OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=2 \
+            "$RUNNER_TEMP/scan-env/bin/python" "$BENCH/recognize.py" --weights "$RUNNER_TEMP/weights" \
+            --parts "$RUNNER_TEMP/parts/shard-${{ matrix.shard }}.json" --shard "${{ matrix.shard }}" --part "${{ matrix.part }}" \
+            --archive "$RUNNER_TEMP/input.tar" --output "results/predictions-${{ matrix.shard }}-${{ matrix.part }}.jsonl"
+          gzip -9 results/*.jsonl
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: scored-${{ matrix.shard }}-${{ matrix.part }}
+          path: results/*.jsonl.gz
+          if-no-files-found: error
+          retention-days: 7
+          overwrite: true
+
+  score:
+    needs: scan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            recognition-service
+            docs/releases/cardcorpus-scan-20261129
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: scored-*
+          merge-multiple: true
+          path: ${{ runner.temp }}/predictions
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: index-*
+          merge-multiple: true
+          path: ${{ runner.temp }}/parts
+      - name: Reconcile every source file and score protected families
+        run: |
+          mkdir results
+          python3 "$BENCH/archive.py" metadata --dest "$RUNNER_TEMP/labels.csv"
+          python3 "$BENCH/archive.py" catalogue --dest "$RUNNER_TEMP/cards.jsonl.gz"
+          python3 "$BENCH/label_map.py" --metadata "$RUNNER_TEMP/labels.csv" --index "$RUNNER_TEMP/cards.jsonl.gz" --output "$RUNNER_TEMP/truth.csv" --exposed docs/releases/cardcorpus-scan-20261129/results.csv
+          python3 "$BENCH/reconcile_archive.py" --labels "$RUNNER_TEMP/truth.csv" --source-audit "$BENCH/source-audit.json" --aliases "$BENCH/source-aliases.csv" --parts "$RUNNER_TEMP/parts" --predictions "$RUNNER_TEMP/predictions" --output results
+          cp "$BENCH/source-audit.json" "$BENCH/source-aliases.csv" results/
+          python3 "$BENCH/report_archive.py" results > results/README.md
+          cat results/README.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: full-archive-results
+          path: results/
+          if-no-files-found: error
+          retention-days: 30
+          overwrite: true

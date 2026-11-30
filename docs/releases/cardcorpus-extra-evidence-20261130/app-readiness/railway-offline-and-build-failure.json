@@ -1,0 +1,39 @@
+{
+  "observed_date_utc": "2026-11-30",
+  "source": "Read-only Railway environment-status and deployment build-log responses",
+  "production_backend": {
+    "serviceId": "299d7ad4-5ed8-4301-b609-ef99274078d0",
+    "serviceName": "pocketvault",
+    "state": "offline",
+    "statusText": "Offline",
+    "activeDeployments": [],
+    "replicaStatus": null,
+    "cronJob": null,
+    "issues": {
+      "warningCount": 0,
+      "criticalCount": 0
+    },
+    "recentFailures": 0,
+    "recentFailedDeployments": [],
+    "hasIssues": false,
+    "isCronJob": false,
+    "hasVolume": false
+  },
+  "staged_changes_present": true,
+  "failed_deployment_id": "c7f6e505-4abb-495e-adf7-ef283d12b14b",
+  "failed_deployment_status": "FAILED",
+  "build_log_messages": [
+    {
+      "timestamp": "2026-10-20T20:44:34.510743480Z",
+      "severity": "info",
+      "message": "npm error code 1\nnpm error path /app/node_modules/onnxruntime-node\nnpm error command failed\nnpm error command sh -c node ./script/install\nnpm error Downloading https://api.nuget.org/v3-flatcontainer/microsoft.ml.onnxruntime.gpu.linux/1.30.0/microsoft.ml.onnxruntime.gpu.linux.1.30.0.nupkg\nnpm error node:internal/process/promises:394\nnpm error     triggerUncaughtException(err, true /* fromPromise */);\nnpm error     ^\nnpm error\nnpm error AggregateError [ETIMEDOUT]: \nnpm error     at internalConnectMultiple (node:net:1135:18)\nnpm error     at internalConnectMultiple (node:net:1211:5)\nnpm error     at Timeout.internalConnectMultipleTimeout (node:net:1743:5)\nnpm error     at listOnTimeout (node:internal/timers:587:11)\nnpm error     at process.processTimers (node:internal/timers:521:7) {\nnpm error   code: 'ETIMEDOUT',\nnpm error   [errors]: [\nnpm error     Error: connect ETIMEDOUT 150.171.109.34:443\nnpm error         at createConnectionError (node:net:1679:14)\nnpm error         at Timeout.internalConnectMultipleTimeout (node:net:1738:38)\nnpm error         at listOnTimeout (node:internal/timers:587:11)\nnpm error         at process.processTimers (node:internal/timers:521:7) {\nnpm error       errno: -110,\nnpm error       code: 'ETIMEDOUT',\nnpm error       syscall: 'connect',\nnpm error       address: '150.171.109.34',\nnpm error       port: 443\nnpm error     },\nnpm error     Error: connect ENETUNREACH 2603:1061:14:20::1:443 - Local (:::0)\nnpm error         at internalConnectMultiple (node:net:1207:16)\nnpm error         at Timeout.internalConnectMultipleTimeout (node:net:1743:5)\nnpm error         at listOnTimeout (node:internal/timers:587:11)\nnpm error         at process.processTimers (node:internal/timers:521:7) {\nnpm error       errno: -101,\nnpm error       code: 'ENETUNREACH',\nnpm error       syscall: 'connect',\nnpm error       address: '2603:1061:14:20::1',\nnpm error       port: 443\nnpm error     }\nnpm error   ]\nnpm error }\nnpm error\nnpm error Node.js v22.23.3\nnpm error A complete log of this run can be found in: /root/.npm/_logs/2026-10-20T20_44_24_265Z-debug-0.log\n"
+    },
+    {
+      "timestamp": "2026-10-20T20:44:38.731281888Z",
+      "severity": "error",
+      "message": "Build Failed: build daemon returned an error < failed to solve: process \"npm install\" did not complete successfully: exit code: 1 >"
+    }
+  ],
+  "interpretation": "The production backend is offline with no active deployments. The latest failed build log reports onnxruntime-node installation failing during a NuGet GPU runtime download with ETIMEDOUT/ENETUNREACH. This identifies that build failure, not every possible recovery blocker or the full outage history.",
+  "changes_performed": false
+}

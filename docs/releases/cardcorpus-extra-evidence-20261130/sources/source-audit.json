@@ -1,0 +1,166 @@
+{
+  "retrieved_date": "2026-11-30",
+  "ready_cohort": {
+    "source": "stevelohwc/pokemon_card_image_for_authenticity_classification",
+    "revision": "91851c4aa6644071f7b0cf7f43ea1305f8bd1af1",
+    "publisher_declared_license": "MIT in README YAML",
+    "source_total_rows": 290,
+    "source_counts": {
+      "publisher_authentic_front": 47,
+      "publisher_authentic_back": 47,
+      "publisher_counterfeit_front": 98,
+      "publisher_counterfeit_back": 98
+    },
+    "manifest": "cohort-frozen.json",
+    "manifest_sha256": "8e638278731d551bdacb37357d0947082388bab74fc8d8253618bbe8b4f7bd5b",
+    "summary": {
+      "images": 94,
+      "front_images": 47,
+      "back_images": 47,
+      "front_language_counts": {
+        "en": 46,
+        "ja": 1
+      },
+      "unique_exact_print_ids": 39,
+      "front_set_counts": {
+        "english/mega-evolution-base-set": 42,
+        "english/mega-evolution-basic-energy": 4,
+        "japanese/mega-brave": 1
+      },
+      "label_ambiguous_fronts": 0,
+      "all_source_hashes_unique": true,
+      "source_bytes": 168868893,
+      "existing_archive_rows_checked": 51965,
+      "existing_archive_distinct_source_hashes": 51689,
+      "exact_source_hash_overlap_with_existing_archive": 0
+    },
+    "supporting_metadata_hashes": [
+      {
+        "file": "authenticity-README.md",
+        "sha256": "7a8fbc6845ad1eae0081d89617852c21de4886b8ae0bc22e16ee7ced97126aa8",
+        "bytes": 937
+      },
+      {
+        "file": "authenticity-labels.csv",
+        "sha256": "2d1a86c25a7b24b52c71e6abd777ffb84eb0ae3298caf0414eca0104f9023efe",
+        "bytes": 4940
+      },
+      {
+        "file": "authenticity-Images-metadata.jsonl",
+        "sha256": "c507f9a112b7cd7130cee0b2b88e8d39f5364e79f849897d134059655e234206",
+        "bytes": 21452
+      },
+      {
+        "file": "selected-authentic-records.json",
+        "sha256": "f0a4bfa6632da5fbaf041b53d54af6059b24df78bfa47754bcaae0f9263d3129",
+        "bytes": 6639
+      },
+      {
+        "file": "cohort-frozen.json",
+        "sha256": "8e638278731d551bdacb37357d0947082388bab74fc8d8253618bbe8b4f7bd5b",
+        "bytes": 113628
+      },
+      {
+        "file": "cohort-frozen.csv",
+        "sha256": "134d46a7f414a52ed493188b317af57bfbfa22d6b4c4a819dd434d877c597ed6",
+        "bytes": 41964
+      }
+    ],
+    "metadata_pin_verification": "README.md, labels.csv, Images/metadata.jsonl each match pinned Git blob oid. All94 image hashes match pinned LFS SHA256."
+  },
+  "other_sources": [
+    {
+      "source": "ULiege-VIULab/tcg-ar",
+      "revision": "ee69f2f5a1dc128e3a2932a33b90268f3a530285",
+      "source_url": "https://github.com/ULiege-VIULab/tcg-ar",
+      "paper_url": "https://arxiv.org/abs/2607.02090",
+      "repository_license": "GPL-3.0; CITATION.cff GPL-3.0-or-later",
+      "data_specific_licence_caveat": "No separate photo licence located; repository licence and citation statement mention data. Underlying Pokemon artwork rights are not resolved by repository licence.",
+      "author_download_file_id": "1q34Ka2J5w6Xz_wUnY-MzdBQmRqukZWbH",
+      "local_zip": "tcgar-real.zip",
+      "observed_inventory": {
+        "images": 51,
+        "identity_annotation_files": 51,
+        "boxes": 832,
+        "unknown_boxes": 196,
+        "known_boxes": 636,
+        "known_unique_ids": 214,
+        "identity_annotation_token_counts": {
+          "11": 832
+        },
+        "zip_identity_annotation_files_matching_pinned_repo_after_whitespace_normalization": 51,
+        "zip_identity_annotation_files_byte_identical_to_pinned_repo": 0,
+        "annotation_mismatch_names": [],
+        "zip_bytes": 168692834,
+        "zip_sha256": "fb1219340cfc4344f61bb1819ee70e47573043ea69815e06bf6fd1a0d2edbf38"
+      },
+      "use": "Optional separate multi-card control cohort, or independently relabelled oracle-localized card crops. Not included in frozen94imagecohort.",
+      "label_schema": "x1 y1 x2 y2 x3 y3 x4 y4 card_id difficulty orientation; card_id is PokemonTCGAPI ID or unknown",
+      "limitations": [
+        "First board visually French while supplied reference labels are English PokemonTCGAPI IDs; exact-language scoring needs independent relabelling.",
+        "Repeated board scenes/cards mean636knownboxes are not636independentphysicalcards.",
+        "Ground-truth crop and orientation information would be an oracle and must be reported separately from full scanner performance.",
+        "No upstream archive checksum located; downloaded ZIP digest is local observation.",
+        "CardCorpus training overlap unknown."
+      ]
+    },
+    {
+      "source": "Artur-Gar/pokemon-card-identification-computer-vision",
+      "revision": "29988d5847dc888df25ea51b26f2d2fe5c95b9a4",
+      "source_url": "https://github.com/Artur-Gar/pokemon-card-identification-computer-vision",
+      "query_images": 29,
+      "csv_rows": 29,
+      "status": "rejected_for_current_exact_print_cohort",
+      "reasons": [
+        "No explicit licence file or README licence located.",
+        "Some real queries are French but reference CSV targets English catalogue images; unsuitable exact-language ground truth as supplied.",
+        "At least4filename mapping typos and an Aquapolis Suicune mapping whose filename says Expedition.",
+        "Repeated exact-card targets; physical-card and transformed-duplicate overlap not established."
+      ]
+    },
+    {
+      "source": "cardcorpus/pokemon-card-scanner examples",
+      "revision": "f5363cb51363078b3e58a568ddededacec24a820",
+      "source_url": "https://github.com/cardcorpus/pokemon-card-scanner",
+      "example_photo_json_pairs": 6,
+      "status": "not_independent_evidence",
+      "reason": "Vendor-supplied regression/example photos; may already be part of vendor development and verification."
+    }
+  ],
+  "remaining_gaps": [
+    "No verified real-capture zh-tw or ko exact-labelled openly licensed cohort found in this bounded primary-source search.",
+    "No actual Ricoh device captures or device model supplied in task context.",
+    "No source proves unseen-by-CardCorpus training status; independence from our previous test archive is only exact-byte checked."
+  ],
+  "post_freeze_input_compatibility_finding": {
+    "original_container_summary": {
+      "images": 94,
+      "formats": {
+        "MPO": 94
+      },
+      "frame_counts": {
+        "2": 94
+      },
+      "primary_modes": {
+        "RGB": 94
+      },
+      "primary_orientation_counts": {
+        "6": 92,
+        "None": 2
+      },
+      "primary_sizes": {
+        "(4032, 3024)": 92,
+        "(1536, 2048)": 2
+      },
+      "frame_schemas": {
+        "((0, 'RGB', (4032, 3024), 6), (1, 'L', (2016, 1512), 6))": 92,
+        "((0, 'RGB', (1536, 2048), None), (1, 'L', (768, 1024), None))": 2
+      }
+    },
+    "raw_evaluator_outcome": "Root reported94of94 ValueError JPEG or PNG required before visual search; no successful raw identity trials.",
+    "secondary_normalization": "All94 primary frame0,EXIF orientation,RGB,losslessPNG at original oriented dimensions; independently verified every output pixel hash equals upright original frame0.",
+    "normalization_manifest_sha256": "29b6a30ae778e049e520608950b0df413345bd491f6d5461737c3a3404a4341d",
+    "normalization_review_receipt": "normalization-review-receipt.json",
+    "scope": "Raw failures remain separate; normalized test does not establish native app/Ricoh export compatibility."
+  }
+}

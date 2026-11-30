@@ -1,0 +1,363 @@
+{
+  "verified_at_utc": "2026-11-30T11:39:07.720698+00:00",
+  "verification_script_sha256": "d71b83163de486e5fc815bd077b3f797c8610a01df01555b95016d3cd1e68df1",
+  "verifier": "Independent recount; no import or execution of external-benchmark/evaluate.py",
+  "arm": "Frozen independent-source real-photo exact-print evaluation",
+  "file_sha256": {
+    "protocol.json": "43cc069966c2d13647e0b3cb7bbf0d6163dc8df646fc738780dea9b4f2cae98d",
+    "labels.json": "f68dac0fa90567a1cfe5a91fc080e4f10e9af3c2021ce4d9919340f4a7732602",
+    "inference-roster.json": "ec551783ee03a0541a749acc2d0fa50320eb5fcf0238878e5d65a92486fa05e2",
+    "runtime-start.json": "aba083af81cc29193793ae1591af39432d530a0f3a4778d0b40df82ef6774c8e",
+    "runtime.json": "14d0c819c428ddfd89f6560e88b2064731832b9838cedfd7a042ea239cb5c82f",
+    "predictions.jsonl": "37d4a8d78ae2d67c123cacbd525905075c8e39e9122313aa71f9cecc6581333d",
+    "result.json": "7c71454dceb4e679311e2084fc002c05ef7494ebd83a6509a6d73ad6ea85bf72",
+    "per-image.jsonl": "fb81d5ce073f3874e10a27d91e712b04b7ac63a9bfc5059b5c2abd487f561f28"
+  },
+  "protocol_before_runtime": true,
+  "all_runtime_protocol_label_roster_prediction_hash_bindings_match": true,
+  "runtime_start_preserved_in_completed_runtime": true,
+  "all_anonymous_id_and_payload_hash_rosters_equal": true,
+  "no_labels_or_source_filenames_in_inference_roster": true,
+  "scanner_source_files": {
+    "app/cardcorpus.py": {
+      "sha256": "29991dd0cdcb57ab7ac0e1647349f729e04aa1003f1d112e58a1bb2e39591695",
+      "matches_frozen_protocol": true
+    },
+    "app/owner_siglip.py": {
+      "sha256": "dfeac6984bbaa0368b5c4fcb9f1d06b644359de9f41148445681a06068991042",
+      "matches_frozen_protocol": true
+    },
+    "full-benchmark/recognize.py": {
+      "sha256": "5f9118fca57b4edf46933732babc763b550960e3f0e2974f30c01113932be079",
+      "matches_frozen_protocol": true
+    },
+    "external-benchmark/evaluate.py": {
+      "sha256": "85a67c00f739389748a485416bded9e5a466709ca6e87793d24a1923bae506ef",
+      "matches_frozen_protocol": true
+    },
+    "requirements-cardcorpus.txt": {
+      "sha256": "259e073021832c8cdaf016b9fba97dd9c6e7d50959b5bfa4fc82d2f8957e5605",
+      "matches_frozen_protocol": true
+    },
+    "requirements.txt": {
+      "sha256": "06819a439bc0ba3b0ef2d98ab1fb2658a1906bea8ea564b1f7e86c34e68d76b9",
+      "matches_frozen_protocol": true
+    }
+  },
+  "model_revision": "7023a525f30e7f5c09a7d0f74a0aeabc3a0167be",
+  "snapshot_manifest_sha256": "1027e930313a470ed4c5e5de9872af243f70adaaa3897f29c670083a52170d7c",
+  "snapshot_manifest_file_independently_hashed": true,
+  "model_binary_rehash_scope": "Snapshot manifest hash checked; no second heavy rehash of model binary files by this reviewer.",
+  "source_file_verification": {
+    "verified_payloads": 94,
+    "bytes": 168868893,
+    "pillow_version": "13.0.0",
+    "formats": {
+      "MPO": 94
+    },
+    "frame_counts": {
+      "2": 94
+    },
+    "primary_modes": {
+      "RGB": 94
+    },
+    "secondary_modes": {
+      "L": 94
+    },
+    "secondary_sizes": {
+      "(2016, 1512)": 92,
+      "(768, 1024)": 2
+    },
+    "scope": "Original byte hashes and image-header/frame metadata only; no normalized-image pixel comparison."
+  },
+  "catalogue_label_verification": {
+    "sha256": "9c3d5c39beb9b0becc6699264874f4b74f5e80f438cdf528f690617215db3188",
+    "distinct_print_ids_verified_unique": 39,
+    "front_labels_checked": 47,
+    "scope": "Existence, uniqueness, language and recorded catalogue name; visual transcription was separately reviewed before freeze."
+  },
+  "normalization_bindings": null,
+  "unique_images": 94,
+  "shared_image_processing_errors": 94,
+  "processing_error_types": {
+    "ValueError: JPEG or PNG required": 94
+  },
+  "all_376_independently_recounted_policy_rows_match": true,
+  "all_published_aggregate_metrics_match": true,
+  "groups": {
+    "front": {
+      "baseline": {
+        "images": 47,
+        "unique_image_hashes": 47,
+        "processing_errors": 47,
+        "strong_suggestions": 0,
+        "wrong_strong": 0,
+        "any_suggestion": 0,
+        "quality_counts": {
+          "processing_error": 47
+        },
+        "exact_first": 0,
+        "exact_in_five": 0,
+        "distinct_printings": 39,
+        "print_balanced_exact_first_pct": 0.0,
+        "by_language": {
+          "en": {
+            "images": 46,
+            "exact_first": 0,
+            "exact_in_five": 0
+          },
+          "ja": {
+            "images": 1,
+            "exact_first": 0,
+            "exact_in_five": 0
+          }
+        }
+      },
+      "linked-print-evidence-v1": {
+        "images": 47,
+        "unique_image_hashes": 47,
+        "processing_errors": 47,
+        "strong_suggestions": 0,
+        "wrong_strong": 0,
+        "any_suggestion": 0,
+        "quality_counts": {
+          "processing_error": 47
+        },
+        "exact_first": 0,
+        "exact_in_five": 0,
+        "distinct_printings": 39,
+        "print_balanced_exact_first_pct": 0.0,
+        "by_language": {
+          "en": {
+            "images": 46,
+            "exact_first": 0,
+            "exact_in_five": 0
+          },
+          "ja": {
+            "images": 1,
+            "exact_first": 0,
+            "exact_in_five": 0
+          }
+        }
+      },
+      "linked-print-review-v1": {
+        "images": 47,
+        "unique_image_hashes": 47,
+        "processing_errors": 47,
+        "strong_suggestions": 0,
+        "wrong_strong": 0,
+        "any_suggestion": 0,
+        "quality_counts": {
+          "processing_error": 47
+        },
+        "exact_first": 0,
+        "exact_in_five": 0,
+        "distinct_printings": 39,
+        "print_balanced_exact_first_pct": 0.0,
+        "by_language": {
+          "en": {
+            "images": 46,
+            "exact_first": 0,
+            "exact_in_five": 0
+          },
+          "ja": {
+            "images": 1,
+            "exact_first": 0,
+            "exact_in_five": 0
+          }
+        }
+      },
+      "text-review-rank-v2": {
+        "images": 47,
+        "unique_image_hashes": 47,
+        "processing_errors": 47,
+        "strong_suggestions": 0,
+        "wrong_strong": 0,
+        "any_suggestion": 0,
+        "quality_counts": {
+          "processing_error": 47
+        },
+        "exact_first": 0,
+        "exact_in_five": 0,
+        "distinct_printings": 39,
+        "print_balanced_exact_first_pct": 0.0,
+        "by_language": {
+          "en": {
+            "images": 46,
+            "exact_first": 0,
+            "exact_in_five": 0
+          },
+          "ja": {
+            "images": 1,
+            "exact_first": 0,
+            "exact_in_five": 0
+          }
+        }
+      }
+    },
+    "back": {
+      "baseline": {
+        "images": 47,
+        "unique_image_hashes": 47,
+        "processing_errors": 47,
+        "strong_suggestions": 0,
+        "wrong_strong": 0,
+        "any_suggestion": 0,
+        "quality_counts": {
+          "processing_error": 47
+        }
+      },
+      "linked-print-evidence-v1": {
+        "images": 47,
+        "unique_image_hashes": 47,
+        "processing_errors": 47,
+        "strong_suggestions": 0,
+        "wrong_strong": 0,
+        "any_suggestion": 0,
+        "quality_counts": {
+          "processing_error": 47
+        }
+      },
+      "linked-print-review-v1": {
+        "images": 47,
+        "unique_image_hashes": 47,
+        "processing_errors": 47,
+        "strong_suggestions": 0,
+        "wrong_strong": 0,
+        "any_suggestion": 0,
+        "quality_counts": {
+          "processing_error": 47
+        }
+      },
+      "text-review-rank-v2": {
+        "images": 47,
+        "unique_image_hashes": 47,
+        "processing_errors": 47,
+        "strong_suggestions": 0,
+        "wrong_strong": 0,
+        "any_suggestion": 0,
+        "quality_counts": {
+          "processing_error": 47
+        }
+      }
+    }
+  },
+  "denominator_interpretation": {
+    "front": {
+      "baseline": {
+        "successfully_processed": 0,
+        "error_trials_retained": 47,
+        "wrong_among_strong_pct": null,
+        "strong_error_per_all_trials_pct": 0.0,
+        "exact_first_per_all_front_trials_pct": 0.0,
+        "exact_first_per_processed_front_pct": null,
+        "exact_in_five_per_all_front_trials_pct": 0.0,
+        "correct_among_strong_pct": null
+      },
+      "linked-print-evidence-v1": {
+        "successfully_processed": 0,
+        "error_trials_retained": 47,
+        "wrong_among_strong_pct": null,
+        "strong_error_per_all_trials_pct": 0.0,
+        "exact_first_per_all_front_trials_pct": 0.0,
+        "exact_first_per_processed_front_pct": null,
+        "exact_in_five_per_all_front_trials_pct": 0.0,
+        "correct_among_strong_pct": null
+      },
+      "linked-print-review-v1": {
+        "successfully_processed": 0,
+        "error_trials_retained": 47,
+        "wrong_among_strong_pct": null,
+        "strong_error_per_all_trials_pct": 0.0,
+        "exact_first_per_all_front_trials_pct": 0.0,
+        "exact_first_per_processed_front_pct": null,
+        "exact_in_five_per_all_front_trials_pct": 0.0,
+        "correct_among_strong_pct": null
+      },
+      "text-review-rank-v2": {
+        "successfully_processed": 0,
+        "error_trials_retained": 47,
+        "wrong_among_strong_pct": null,
+        "strong_error_per_all_trials_pct": 0.0,
+        "exact_first_per_all_front_trials_pct": 0.0,
+        "exact_first_per_processed_front_pct": null,
+        "exact_in_five_per_all_front_trials_pct": 0.0,
+        "correct_among_strong_pct": null
+      }
+    },
+    "back": {
+      "baseline": {
+        "successfully_processed": 0,
+        "error_trials_retained": 47,
+        "wrong_among_strong_pct": null,
+        "strong_error_per_all_trials_pct": 0.0,
+        "processed_unresolved_controls": 0,
+        "unresolved_per_processed_back_pct": null,
+        "processed_backs_with_no_suggestion": 0,
+        "no_suggestion_per_processed_back_pct": null
+      },
+      "linked-print-evidence-v1": {
+        "successfully_processed": 0,
+        "error_trials_retained": 47,
+        "wrong_among_strong_pct": null,
+        "strong_error_per_all_trials_pct": 0.0,
+        "processed_unresolved_controls": 0,
+        "unresolved_per_processed_back_pct": null,
+        "processed_backs_with_no_suggestion": 0,
+        "no_suggestion_per_processed_back_pct": null
+      },
+      "linked-print-review-v1": {
+        "successfully_processed": 0,
+        "error_trials_retained": 47,
+        "wrong_among_strong_pct": null,
+        "strong_error_per_all_trials_pct": 0.0,
+        "processed_unresolved_controls": 0,
+        "unresolved_per_processed_back_pct": null,
+        "processed_backs_with_no_suggestion": 0,
+        "no_suggestion_per_processed_back_pct": null
+      },
+      "text-review-rank-v2": {
+        "successfully_processed": 0,
+        "error_trials_retained": 47,
+        "wrong_among_strong_pct": null,
+        "strong_error_per_all_trials_pct": 0.0,
+        "processed_unresolved_controls": 0,
+        "unresolved_per_processed_back_pct": null,
+        "processed_backs_with_no_suggestion": 0,
+        "no_suggestion_per_processed_back_pct": null
+      }
+    }
+  },
+  "paired_vs_baseline": {
+    "linked-print-evidence-v1": {
+      "gained_ids": [],
+      "lost_ids": [],
+      "new_wrong_strong_ids_all_sides": []
+    },
+    "linked-print-review-v1": {
+      "gained_ids": [],
+      "lost_ids": [],
+      "new_wrong_strong_ids_all_sides": []
+    },
+    "text-review-rank-v2": {
+      "gained_ids": [],
+      "lost_ids": [],
+      "new_wrong_strong_ids_all_sides": []
+    }
+  },
+  "policy_invariants": {
+    "evaluable_response_rows": 0,
+    "review_only_preserved_baseline_status_rows": 0,
+    "baseline_strong_responses_preserved_exactly": 0,
+    "evidence_strong_responses_preserved_by_text_v2_exactly": 0
+  },
+  "limitations": [
+    "The raw and normalized arms are separate experiments and must both remain visible.",
+    "A back-image processing error is not successful card-back rejection; rejection percentage is null when no back is processed.",
+    "47 front trials and 47 back controls are distinct denominators; four policies are correlated results from the same images.",
+    "Independent source and zero exact-byte overlap do not prove no transformed duplicates or upstream training exposure.",
+    "Visual labels were frozen and reviewed separately; this audit checks bindings, source payloads where requested, catalogue mapping and scores.",
+    "Python raw decoding and lossless-normalized import do not establish actual Expo image export, installed-phone or Ricoh acquisition behaviour.",
+    "No policy fitting, default change, deployment or inventory writes were performed."
+  ]
+}

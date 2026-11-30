@@ -1,0 +1,49 @@
+{
+  "development_counts": {
+    "scored": 2624,
+    "baseline_correct": 2451,
+    "updated_correct": 2527,
+    "baseline_wrong_strong": 0,
+    "updated_wrong_strong": 0,
+    "new_wrong_strong": 0,
+    "baseline_in_five": 2585,
+    "updated_in_five": 2601,
+    "preserve_previous_match": 2451,
+    "preserve_correction": 76,
+    "move_correct_choice_to_first": 74,
+    "retrieve_missing_print": 23
+  },
+  "distinct_prints": 919,
+  "print_balanced_percent": {
+    "before": 89.484,
+    "after": 93.632
+  },
+  "languages": {
+    "japanese": {
+      "scans": 1668,
+      "before": 1656,
+      "after": 1657
+    },
+    "english": {
+      "scans": 953,
+      "before": 793,
+      "after": 868
+    },
+    "zh-hans": {
+      "scans": 2,
+      "before": 1,
+      "after": 1
+    },
+    "german": {
+      "scans": 1,
+      "before": 1,
+      "after": 1
+    }
+  },
+  "remaining_first_suggestion_errors": {
+    "different_language": 91,
+    "same_language_different_set": 4,
+    "no_suggestion": 2
+  },
+  "regression_cases": 970
+}

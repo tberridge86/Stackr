@@ -1,0 +1,133 @@
+filename,cert_id,side,catalog,brand,subject,source_number,label_status,reason,expected_print_id,art_family,split,source_exposed
+100091237_back.jpg,100091237,back,japanese,POKEMON JAPANESE XY GAIA VOLCANO,TEAMMATES,066,mapped,set_number_subject,japanese/gaia-volcano/066,artwork_group:a3691,development,False
+100630825_back.jpg,100630825,back,english,POKEMON ACTION FLIPZ STICKER HOLOGRAM,CHARIZARD,SR3,unmapped,unknown_set,,,unscored,False
+100635505_back.jpg,100635505,back,english,POKEMON PAR EN-PARADOX RIFT,RIKA,258,mapped,set_number_subject,english/paradox-rift/258,artwork_group:a1487,development,False
+100919115_back.jpg,100919115,back,japanese,POKEMON JAPANESE SV2a-POKEMON 151,EXEGGUTOR,103,mapped,set_number_subject,japanese/pokemon-card-151/103,artwork_group:a538,protected,False
+101117111_back.jpg,101117111,back,japanese,POKEMON JAPANESE THE TOWN ON NO MAP,SMOOCHUM,047,mapped,set_number_subject,japanese/the-town-on-no-map/047,artwork_group:a1717,protected,False
+101292201_back.jpg,101292201,back,english,POKEMON SSP EN-SURGING SPARKS,ALOLAN EXEGGUTOR ex,242,mapped,set_number_subject,english/surging-sparks/242,artwork_group:a2778,development,False
+75215810_back.jpg,75215810,back,unknown,,,,unmapped,missing_source_fields,,,unscored,False
+75215869_back.jpg,75215869,back,unknown,,,,unmapped,missing_source_fields,,,unscored,False
+75216789_back.jpg,75216789,back,unknown,,,,unmapped,missing_source_fields,,,unscored,False
+75238385_back.jpg,75238385,back,unknown,,,,unmapped,missing_source_fields,,,unscored,False
+75241102_back.jpg,75241102,back,unknown,,,,unmapped,missing_source_fields,,,unscored,False
+75241892_back.jpg,75241892,back,unknown,,,,unmapped,missing_source_fields,,,unscored,False
+75242532_back.jpg,75242532,back,unknown,,,,unmapped,missing_source_fields,,,unscored,False
+75252310_back.jpg,75252310,back,outside,TOPPS POKEMON TV ANIMATION SERIES 3 ORANGE ISLANDS,"WHRFR.ART THOU, PKMN.",OR17,outside,non_tcg_brand,,outside:toppspokemontvanimationseries3orangeislands|OR17|whrfrartthoupkmn,development,False
+75252352_back.jpg,75252352,back,outside,TOPPS POKEMON SERIES 1 CHARACTER CARDS,ASH KETCHUM,TV1,outside,non_tcg_brand,,outside:toppspokemonseries1charactercards|TV1|ashketchum,development,False
+75253757_back.jpg,75253757,back,unknown,,,,unmapped,missing_source_fields,,,unscored,False
+75253767_back.jpg,75253767,back,unknown,,,,unmapped,missing_source_fields,,,unscored,False
+75253787_back.jpg,75253787,back,unknown,,,,unmapped,missing_source_fields,,,unscored,False
+75253827_back.jpg,75253827,back,unknown,,,,unmapped,missing_source_fields,,,unscored,False
+75253909_back.jpg,75253909,back,unknown,,,,unmapped,missing_source_fields,,,unscored,False
+75253919_back.jpg,75253919,back,unknown,,,,unmapped,missing_source_fields,,,unscored,False
+75253941_back.jpg,75253941,back,unknown,,,,unmapped,missing_source_fields,,,unscored,False
+75253952_back.jpg,75253952,back,unknown,,,,unmapped,missing_source_fields,,,unscored,False
+75253982_back.jpg,75253982,back,unknown,,,,unmapped,missing_source_fields,,,unscored,False
+75254644_back.jpg,75254644,back,unknown,,,,unmapped,missing_source_fields,,,unscored,False
+75254654_back.jpg,75254654,back,unknown,,,,unmapped,missing_source_fields,,,unscored,False
+75280986_back.jpg,75280986,back,unknown,,,,unmapped,missing_source_fields,,,unscored,False
+75284571_back.jpg,75284571,back,unknown,,,,unmapped,missing_source_fields,,,unscored,False
+75287311_back.jpg,75287311,back,unknown,,,,unmapped,missing_source_fields,,,unscored,False
+75291148_back.jpg,75291148,back,unknown,,,,unmapped,missing_source_fields,,,unscored,False
+75291788_back.jpg,75291788,back,unknown,,,,unmapped,missing_source_fields,,,unscored,False
+75310958_back.jpg,75310958,back,unknown,,,,unmapped,missing_source_fields,,,unscored,False
+75311438_back.jpg,75311438,back,unknown,,,,unmapped,missing_source_fields,,,unscored,False
+75312078_back.jpg,75312078,back,unknown,,,,unmapped,missing_source_fields,,,unscored,False
+75313358_back.jpg,75313358,back,unknown,,,,unmapped,missing_source_fields,,,unscored,False
+75381790_back.jpg,75381790,back,unknown,,,,unmapped,missing_source_fields,,,unscored,False
+75382331_back.jpg,75382331,back,unknown,,,,unmapped,missing_source_fields,,,unscored,False
+75382341_back.jpg,75382341,back,unknown,,,,unmapped,missing_source_fields,,,unscored,False
+75500603_back.jpg,75500603,back,unknown,,,,unmapped,missing_source_fields,,,unscored,False
+75502561_back.jpg,75502561,back,unknown,,,,unmapped,missing_source_fields,,,unscored,False
+75504846_back.jpg,75504846,back,unknown,,,,unmapped,missing_source_fields,,,unscored,False
+75504858_back.jpg,75504858,back,unknown,,,,unmapped,missing_source_fields,,,unscored,False
+75510402_back.jpg,75510402,back,unknown,,,,unmapped,missing_source_fields,,,unscored,False
+75510414_back.jpg,75510414,back,unknown,,,,unmapped,missing_source_fields,,,unscored,False
+75510487_back.jpg,75510487,back,unknown,,,,unmapped,missing_source_fields,,,unscored,False
+75510625_back.jpg,75510625,back,unknown,,,,unmapped,missing_source_fields,,,unscored,False
+75510975_back.jpg,75510975,back,unknown,,,,unmapped,missing_source_fields,,,unscored,False
+75511005_back.jpg,75511005,back,unknown,,,,unmapped,missing_source_fields,,,unscored,False
+75512906_back.jpg,75512906,back,unknown,,,,unmapped,missing_source_fields,,,unscored,False
+75516828_back.jpg,75516828,back,unknown,,,,unmapped,missing_source_fields,,,unscored,False
+75516838_back.jpg,75516838,back,unknown,,,,unmapped,missing_source_fields,,,unscored,False
+75516861_back.jpg,75516861,back,unknown,,,,unmapped,missing_source_fields,,,unscored,False
+75516871_back.jpg,75516871,back,unknown,,,,unmapped,missing_source_fields,,,unscored,False
+75516892_back.jpg,75516892,back,unknown,,,,unmapped,missing_source_fields,,,unscored,False
+75516933_back.jpg,75516933,back,unknown,,,,unmapped,missing_source_fields,,,unscored,False
+75544052_back.jpg,75544052,back,unknown,,,,unmapped,missing_source_fields,,,unscored,False
+75544069_back.jpg,75544069,back,unknown,,,,unmapped,missing_source_fields,,,unscored,False
+75574311_back.jpg,75574311,back,unknown,,,,unmapped,missing_source_fields,,,unscored,False
+75574325_back.jpg,75574325,back,unknown,,,,unmapped,missing_source_fields,,,unscored,False
+75576971_back.jpg,75576971,back,unknown,,,,unmapped,missing_source_fields,,,unscored,False
+75577459_back.jpg,75577459,back,unknown,,,,unmapped,missing_source_fields,,,unscored,False
+75577482_back.jpg,75577482,back,unknown,,,,unmapped,missing_source_fields,,,unscored,False
+75577509_back.jpg,75577509,back,unknown,,,,unmapped,missing_source_fields,,,unscored,False
+75577944_back.jpg,75577944,back,unknown,,,,unmapped,missing_source_fields,,,unscored,False
+75578217_back.jpg,75578217,back,unknown,,,,unmapped,missing_source_fields,,,unscored,False
+75583454_back.jpg,75583454,back,unknown,,,,unmapped,missing_source_fields,,,unscored,False
+75590960_back.jpg,75590960,back,unknown,,,,unmapped,missing_source_fields,,,unscored,False
+75596100_back.jpg,75596100,back,unknown,,,,unmapped,missing_source_fields,,,unscored,False
+75596250_back.jpg,75596250,back,unknown,,,,unmapped,missing_source_fields,,,unscored,False
+75596484_back.jpg,75596484,back,unknown,,,,unmapped,missing_source_fields,,,unscored,False
+75597684_back.jpg,75597684,back,unknown,,,,unmapped,missing_source_fields,,,unscored,False
+75617322_back.jpg,75617322,back,unknown,,,,unmapped,missing_source_fields,,,unscored,False
+75649874_back.jpg,75649874,back,unknown,,,,unmapped,missing_source_fields,,,unscored,False
+75650085_back.jpg,75650085,back,unknown,,,,unmapped,missing_source_fields,,,unscored,False
+75652971_back.jpg,75652971,back,unknown,,,,unmapped,missing_source_fields,,,unscored,False
+75786468_back.jpg,75786468,back,unknown,,,,unmapped,missing_source_fields,,,unscored,False
+75786795_back.jpg,75786795,back,unknown,,,,unmapped,missing_source_fields,,,unscored,False
+75787778_back.jpg,75787778,back,unknown,,,,unmapped,missing_source_fields,,,unscored,False
+75788429_back.jpg,75788429,back,unknown,,,,unmapped,missing_source_fields,,,unscored,False
+75788453_back.jpg,75788453,back,unknown,,,,unmapped,missing_source_fields,,,unscored,False
+75788490_back.jpg,75788490,back,unknown,,,,unmapped,missing_source_fields,,,unscored,False
+75788503_back.jpg,75788503,back,unknown,,,,unmapped,missing_source_fields,,,unscored,False
+75788518_back.jpg,75788518,back,unknown,,,,unmapped,missing_source_fields,,,unscored,False
+75788605_back.jpg,75788605,back,unknown,,,,unmapped,missing_source_fields,,,unscored,False
+75788650_back.jpg,75788650,back,unknown,,,,unmapped,missing_source_fields,,,unscored,False
+75790063_back.jpg,75790063,back,unknown,,,,unmapped,missing_source_fields,,,unscored,False
+75790608_back.jpg,75790608,back,unknown,,,,unmapped,missing_source_fields,,,unscored,False
+75792519_back.jpg,75792519,back,unknown,,,,unmapped,missing_source_fields,,,unscored,False
+75797294_back.jpg,75797294,back,unknown,,,,unmapped,missing_source_fields,,,unscored,False
+75797503_back.jpg,75797503,back,unknown,,,,unmapped,missing_source_fields,,,unscored,False
+75797513_back.jpg,75797513,back,unknown,,,,unmapped,missing_source_fields,,,unscored,False
+75797883_back.jpg,75797883,back,unknown,,,,unmapped,missing_source_fields,,,unscored,False
+75798120_back.jpg,75798120,back,unknown,,,,unmapped,missing_source_fields,,,unscored,False
+75798131_back.jpg,75798131,back,unknown,,,,unmapped,missing_source_fields,,,unscored,False
+75798143_back.jpg,75798143,back,unknown,,,,unmapped,missing_source_fields,,,unscored,False
+75799141_back.jpg,75799141,back,unknown,,,,unmapped,missing_source_fields,,,unscored,False
+75799260_back.jpg,75799260,back,unknown,,,,unmapped,missing_source_fields,,,unscored,False
+75799275_back.jpg,75799275,back,unknown,,,,unmapped,missing_source_fields,,,unscored,False
+75799435_back.jpg,75799435,back,unknown,,,,unmapped,missing_source_fields,,,unscored,False
+75799576_back.jpg,75799576,back,unknown,,,,unmapped,missing_source_fields,,,unscored,False
+75799978_back.jpg,75799978,back,unknown,,,,unmapped,missing_source_fields,,,unscored,False
+75870479_back.jpg,75870479,back,unknown,,,,unmapped,missing_source_fields,,,unscored,False
+75871855_back.jpg,75871855,back,unknown,,,,unmapped,missing_source_fields,,,unscored,False
+75871875_back.jpg,75871875,back,unknown,,,,unmapped,missing_source_fields,,,unscored,False
+75871933_back.jpg,75871933,back,unknown,,,,unmapped,missing_source_fields,,,unscored,False
+75872090_back.jpg,75872090,back,unknown,,,,unmapped,missing_source_fields,,,unscored,False
+75872114_back.jpg,75872114,back,unknown,,,,unmapped,missing_source_fields,,,unscored,False
+75873092_back.jpg,75873092,back,unknown,,,,unmapped,missing_source_fields,,,unscored,False
+75882693_back.jpg,75882693,back,unknown,,,,unmapped,missing_source_fields,,,unscored,False
+75883090_back.jpg,75883090,back,english,POKEMON JUNGLE,SNORLAX-HOLO,11,mapped,set_number_subject,english/jungle/11,artwork_group:a567,development,False
+75883483_back.jpg,75883483,back,unknown,,,,unmapped,missing_source_fields,,,unscored,False
+75883939_back.jpg,75883939,back,unknown,,,,unmapped,missing_source_fields,,,unscored,False
+75884282_back.jpg,75884282,back,unknown,,,,unmapped,missing_source_fields,,,unscored,False
+75884437_back.jpg,75884437,back,unknown,,,,unmapped,missing_source_fields,,,unscored,False
+75884478_back.jpg,75884478,back,unknown,,,,unmapped,missing_source_fields,,,unscored,False
+75884727_back.jpg,75884727,back,unknown,,,,unmapped,missing_source_fields,,,unscored,False
+75884862_back.jpg,75884862,back,unknown,,,,unmapped,missing_source_fields,,,unscored,False
+75884872_back.jpg,75884872,back,unknown,,,,unmapped,missing_source_fields,,,unscored,False
+75884893_back.jpg,75884893,back,unknown,,,,unmapped,missing_source_fields,,,unscored,False
+75935742_back.jpg,75935742,back,unknown,,,,unmapped,missing_source_fields,,,unscored,False
+75935772_back.jpg,75935772,back,unknown,,,,unmapped,missing_source_fields,,,unscored,False
+75935789_back.jpg,75935789,back,unknown,,,,unmapped,missing_source_fields,,,unscored,False
+75937188_back.jpg,75937188,back,unknown,,,,unmapped,missing_source_fields,,,unscored,False
+75939645_back.jpg,75939645,back,unknown,,,,unmapped,missing_source_fields,,,unscored,False
+75940946_back.jpg,75940946,back,unknown,,,,unmapped,missing_source_fields,,,unscored,False
+95450097_back.jpg,95450097,back,japanese,POKEMON JAPANESE SV2a-POKEMON 151,MEWTWO,150,mapped,set_number_subject,japanese/pokemon-card-151/150,artwork_group:a10,development,False
+95508196_back.jpg,95508196,back,english,POKEMON PLAY! POKEMON PRIZE PACK: SERIES 3,ALOLAN VULPIX VSTAR,034,unmapped,unknown_set,,,unscored,False
+95508197_back.jpg,95508197,back,unknown,,HISUIAN GOODRA V,135,unmapped,missing_source_fields,,,unscored,False
+95651115_back.jpg,95651115,back,english,POKEMON SWORD & SHIELD EVOLVING SKIES,FA/GYARADOS VMAX,207,mapped,set_number_subject,english/evolving-skies/207,artwork_group:a2418,development,False
+95651116_back.jpg,95651116,back,english,POKEMON SWORD & SHIELD EVOLVING SKIES,FA/GYARADOS VMAX,207,mapped,set_number_subject,english/evolving-skies/207,artwork_group:a2418,development,False
+95707333_back.jpg,95707333,back,japanese,POKEMON JAPANESE KUCHIBA CITY GYM DECK,LT. SURGE'S PIKACHU,25,unmapped,unknown_set,,,unscored,False
+97252975_back.jpg,97252975,back,japanese,POKEMON JAPANESE NEO PROMO,MEGANIUM-HOLO,154,unmapped,unknown_set,,,unscored,False

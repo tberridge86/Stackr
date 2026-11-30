@@ -1,0 +1,504 @@
+{
+  "verified_at_utc": "2026-11-30T11:45:48.029605+00:00",
+  "verification_script_sha256": "90597c92d325078214a50b944eb38bcf939b92b5dbdd6dd81b980b0477aa60e2",
+  "verifier": "Independent raw-position recount and provenance audit. Does not import or execute evaluate.py or describe_results.py.",
+  "arm": "Secondary normalized-primary-frame real-photo recognition evaluation",
+  "verification_outcome": "Provenance and descriptive recount agree; the frozen strict candidate-uniqueness contract remains FAILED.",
+  "strict_acceptance_passed": false,
+  "candidate_lists_modified_or_deduplicated": false,
+  "strict_scoring_failure_sha256": "6c374a2137e3ee09bade8d5a8cff76cca5e52188c5cf2f3bf10d43de0153c774",
+  "file_sha256": {
+    "protocol.json": "edc8f82957938d7d8d8a6ef786f3f928180edc2fa4524eee6115e8bccfd944b9",
+    "labels.json": "dad64735cf923c09d313d6bfc0987262008d2ad5d15fdf33104b1f4d26b639ec",
+    "inference-roster.json": "f21fe0e604200acab6961c8500872dc670291c2964ef7d8fbe7ecfc4a9c58b96",
+    "runtime-start.json": "fc5868421c7be57ab235fa19aaec49a27ba9b27ae6f81af6e51ea885c142a093",
+    "runtime.json": "7d149a91c982ec861d156a4cdbe2da3efb573569f3f32332ccfb4d6bded6d34a",
+    "predictions.jsonl": "a3a113d754e0adb5a45c98b4abbeb1a5f13fadf69f7c8301ced6382a4d0c9547",
+    "descriptive-analysis/observations.json": "ff6e3427c74c6242a26cd8f66eae58183539b29d55f2d38ec1ea5471a3778826",
+    "descriptive-analysis/per-image.jsonl": "0d862e2cd563a907e92a7f22ae32ab6fccc2ab02ab33abc6047b5b2fa937eae8",
+    "descriptive-analysis/contract-defects.json": "570eb6aa8196a267461208f7f66ccc4e002b1987de351cfb2d85934e8c1f53cd"
+  },
+  "diagnostic_source_sha256": "14e7182c02afb60a03c7119dda4d4ae6af99a4d1b447a4df0431ec249d683a1c",
+  "protocol_before_runtime": true,
+  "all_runtime_protocol_label_roster_prediction_hash_bindings_match": true,
+  "runtime_start_preserved_in_completed_runtime": true,
+  "all_anonymous_id_and_payload_hash_rosters_equal": true,
+  "no_labels_or_source_filenames_in_inference_roster": true,
+  "scanner_source_files": {
+    "app/cardcorpus.py": {
+      "sha256": "29991dd0cdcb57ab7ac0e1647349f729e04aa1003f1d112e58a1bb2e39591695",
+      "matches_frozen_protocol": true
+    },
+    "app/owner_siglip.py": {
+      "sha256": "dfeac6984bbaa0368b5c4fcb9f1d06b644359de9f41148445681a06068991042",
+      "matches_frozen_protocol": true
+    },
+    "full-benchmark/recognize.py": {
+      "sha256": "5f9118fca57b4edf46933732babc763b550960e3f0e2974f30c01113932be079",
+      "matches_frozen_protocol": true
+    },
+    "external-benchmark/evaluate.py": {
+      "sha256": "85a67c00f739389748a485416bded9e5a466709ca6e87793d24a1923bae506ef",
+      "matches_frozen_protocol": true
+    },
+    "requirements-cardcorpus.txt": {
+      "sha256": "259e073021832c8cdaf016b9fba97dd9c6e7d50959b5bfa4fc82d2f8957e5605",
+      "matches_frozen_protocol": true
+    },
+    "requirements.txt": {
+      "sha256": "06819a439bc0ba3b0ef2d98ab1fb2658a1906bea8ea564b1f7e86c34e68d76b9",
+      "matches_frozen_protocol": true
+    },
+    "external-benchmark/prepare_image.py": {
+      "sha256": "343c31ec27bf3ad792804922f1dc97f49e336828fc211d931a04933be575d631",
+      "matches_frozen_protocol": true
+    }
+  },
+  "model_revision": "7023a525f30e7f5c09a7d0f74a0aeabc3a0167be",
+  "snapshot_manifest_sha256": "1027e930313a470ed4c5e5de9872af243f70adaaa3897f29c670083a52170d7c",
+  "snapshot_manifest_file_independently_hashed": true,
+  "model_binary_rehash_scope": "Manifest checked; no second heavy rehash of binary model files.",
+  "catalogue_label_verification": {
+    "sha256": "9c3d5c39beb9b0becc6699264874f4b74f5e80f438cdf528f690617215db3188",
+    "distinct_print_ids_verified_unique": 39,
+    "front_labels_checked": 47,
+    "scope": "Existence, uniqueness, language and recorded catalogue name; visual transcription was separately reviewed before freeze."
+  },
+  "normalization_bindings": {
+    "manifest_sha256": "29b6a30ae778e049e520608950b0df413345bd491f6d5461737c3a3404a4341d",
+    "all_94_source_to_prepared_hash_bindings_match": true,
+    "all_original_exact_labels_unchanged": true,
+    "pixel_equivalence": "Not repeated here; separate normalization reviewer receipt supplies image-pixel verification."
+  },
+  "raw_arm_independent_receipt_sha256": "cd5761f68021d608ac65876ea371a3e3342ec12ae0045935dbb06a863c0b1fe6",
+  "unique_images": 94,
+  "shared_image_processing_errors": 0,
+  "processing_error_types": {},
+  "all_376_raw_position_policy_rows_recounted_and_equal": true,
+  "all_descriptive_aggregate_metrics_equal": true,
+  "all_11_duplicate_defects_recounted_and_equal": true,
+  "duplicate_defect_context": {
+    "all_have_correct_print_in_first_slot": true,
+    "all_are_english_fronts": true,
+    "all_have_one_duplicate_slot": true,
+    "no_candidate_list_exceeds_five_slots": true
+  },
+  "candidate_contract_by_policy": {
+    "baseline": {
+      "responses": 94,
+      "duplicate_responses": 11,
+      "duplicate_slots": 11
+    },
+    "linked-print-evidence-v1": {
+      "responses": 94,
+      "duplicate_responses": 0,
+      "duplicate_slots": 0
+    },
+    "linked-print-review-v1": {
+      "responses": 94,
+      "duplicate_responses": 0,
+      "duplicate_slots": 0
+    },
+    "text-review-rank-v2": {
+      "responses": 94,
+      "duplicate_responses": 0,
+      "duplicate_slots": 0
+    }
+  },
+  "groups": {
+    "front": {
+      "baseline": {
+        "images": 47,
+        "successful_processing": 47,
+        "processing_errors": 0,
+        "strong_suggestions": 0,
+        "wrong_strong": 0,
+        "any_suggestion": 47,
+        "duplicate_shortlist_images": 11,
+        "duplicate_candidate_slots": 11,
+        "quality_counts": {
+          "printing_unclear": 29,
+          "language_review": 18
+        },
+        "exact_first": 35,
+        "exact_in_first_five_slots": 45,
+        "distinct_printings": 39,
+        "print_balanced_exact_first_pct": 74.35897435897436,
+        "review_images": 47
+      },
+      "linked-print-evidence-v1": {
+        "images": 47,
+        "successful_processing": 47,
+        "processing_errors": 0,
+        "strong_suggestions": 32,
+        "wrong_strong": 0,
+        "any_suggestion": 47,
+        "duplicate_shortlist_images": 0,
+        "duplicate_candidate_slots": 0,
+        "quality_counts": {
+          "sure": 32,
+          "language_review": 7,
+          "printing_unclear": 8
+        },
+        "exact_first": 42,
+        "exact_in_first_five_slots": 47,
+        "distinct_printings": 39,
+        "print_balanced_exact_first_pct": 87.17948717948718,
+        "review_images": 15
+      },
+      "linked-print-review-v1": {
+        "images": 47,
+        "successful_processing": 47,
+        "processing_errors": 0,
+        "strong_suggestions": 0,
+        "wrong_strong": 0,
+        "any_suggestion": 47,
+        "duplicate_shortlist_images": 0,
+        "duplicate_candidate_slots": 0,
+        "quality_counts": {
+          "printing_unclear": 22,
+          "language_review": 25
+        },
+        "exact_first": 42,
+        "exact_in_first_five_slots": 47,
+        "distinct_printings": 39,
+        "print_balanced_exact_first_pct": 87.17948717948718,
+        "review_images": 47
+      },
+      "text-review-rank-v2": {
+        "images": 47,
+        "successful_processing": 47,
+        "processing_errors": 0,
+        "strong_suggestions": 32,
+        "wrong_strong": 0,
+        "any_suggestion": 47,
+        "duplicate_shortlist_images": 0,
+        "duplicate_candidate_slots": 0,
+        "quality_counts": {
+          "sure": 32,
+          "language_review": 8,
+          "printing_unclear": 7
+        },
+        "exact_first": 43,
+        "exact_in_first_five_slots": 47,
+        "distinct_printings": 39,
+        "print_balanced_exact_first_pct": 89.74358974358974,
+        "review_images": 15
+      }
+    },
+    "back": {
+      "baseline": {
+        "images": 47,
+        "successful_processing": 47,
+        "processing_errors": 0,
+        "strong_suggestions": 0,
+        "wrong_strong": 0,
+        "any_suggestion": 0,
+        "duplicate_shortlist_images": 0,
+        "duplicate_candidate_slots": 0,
+        "quality_counts": {
+          "back": 47
+        },
+        "successfully_processed_without_suggestion": 47,
+        "no_suggestion_among_processed_pct": 100.0
+      },
+      "linked-print-evidence-v1": {
+        "images": 47,
+        "successful_processing": 47,
+        "processing_errors": 0,
+        "strong_suggestions": 0,
+        "wrong_strong": 0,
+        "any_suggestion": 0,
+        "duplicate_shortlist_images": 0,
+        "duplicate_candidate_slots": 0,
+        "quality_counts": {
+          "back": 47
+        },
+        "successfully_processed_without_suggestion": 47,
+        "no_suggestion_among_processed_pct": 100.0
+      },
+      "linked-print-review-v1": {
+        "images": 47,
+        "successful_processing": 47,
+        "processing_errors": 0,
+        "strong_suggestions": 0,
+        "wrong_strong": 0,
+        "any_suggestion": 0,
+        "duplicate_shortlist_images": 0,
+        "duplicate_candidate_slots": 0,
+        "quality_counts": {
+          "back": 47
+        },
+        "successfully_processed_without_suggestion": 47,
+        "no_suggestion_among_processed_pct": 100.0
+      },
+      "text-review-rank-v2": {
+        "images": 47,
+        "successful_processing": 47,
+        "processing_errors": 0,
+        "strong_suggestions": 0,
+        "wrong_strong": 0,
+        "any_suggestion": 0,
+        "duplicate_shortlist_images": 0,
+        "duplicate_candidate_slots": 0,
+        "quality_counts": {
+          "back": 47
+        },
+        "successfully_processed_without_suggestion": 47,
+        "no_suggestion_among_processed_pct": 100.0
+      }
+    }
+  },
+  "denominator_interpretation": {
+    "front": {
+      "baseline": {
+        "successful_processing": 47,
+        "processing_error_trials_retained": 0,
+        "strong_coverage_pct": 0.0,
+        "wrong_among_strong_pct": null,
+        "wrong_strong_per_all_trials_pct": 0.0,
+        "exact_first_pct": 74.46808510638297,
+        "exact_in_original_five_slots_pct": 95.74468085106383,
+        "correct_among_strong_pct": null,
+        "processed_review_images": 47,
+        "review_first_correct": 35,
+        "review_correct_elsewhere_in_five": 10,
+        "review_missing_from_five": 2,
+        "by_language": {
+          "en": {
+            "images": 46,
+            "exact_first": 34,
+            "exact_within_five_slots": 44,
+            "strong": 0,
+            "wrong_strong": 0
+          },
+          "ja": {
+            "images": 1,
+            "exact_first": 1,
+            "exact_within_five_slots": 1,
+            "strong": 0,
+            "wrong_strong": 0
+          }
+        }
+      },
+      "linked-print-evidence-v1": {
+        "successful_processing": 47,
+        "processing_error_trials_retained": 0,
+        "strong_coverage_pct": 68.08510638297872,
+        "wrong_among_strong_pct": 0.0,
+        "wrong_strong_per_all_trials_pct": 0.0,
+        "exact_first_pct": 89.36170212765957,
+        "exact_in_original_five_slots_pct": 100.0,
+        "correct_among_strong_pct": 100.0,
+        "processed_review_images": 15,
+        "review_first_correct": 10,
+        "review_correct_elsewhere_in_five": 5,
+        "review_missing_from_five": 0,
+        "by_language": {
+          "en": {
+            "images": 46,
+            "exact_first": 41,
+            "exact_within_five_slots": 46,
+            "strong": 32,
+            "wrong_strong": 0
+          },
+          "ja": {
+            "images": 1,
+            "exact_first": 1,
+            "exact_within_five_slots": 1,
+            "strong": 0,
+            "wrong_strong": 0
+          }
+        }
+      },
+      "linked-print-review-v1": {
+        "successful_processing": 47,
+        "processing_error_trials_retained": 0,
+        "strong_coverage_pct": 0.0,
+        "wrong_among_strong_pct": null,
+        "wrong_strong_per_all_trials_pct": 0.0,
+        "exact_first_pct": 89.36170212765957,
+        "exact_in_original_five_slots_pct": 100.0,
+        "correct_among_strong_pct": null,
+        "processed_review_images": 47,
+        "review_first_correct": 42,
+        "review_correct_elsewhere_in_five": 5,
+        "review_missing_from_five": 0,
+        "by_language": {
+          "en": {
+            "images": 46,
+            "exact_first": 41,
+            "exact_within_five_slots": 46,
+            "strong": 0,
+            "wrong_strong": 0
+          },
+          "ja": {
+            "images": 1,
+            "exact_first": 1,
+            "exact_within_five_slots": 1,
+            "strong": 0,
+            "wrong_strong": 0
+          }
+        }
+      },
+      "text-review-rank-v2": {
+        "successful_processing": 47,
+        "processing_error_trials_retained": 0,
+        "strong_coverage_pct": 68.08510638297872,
+        "wrong_among_strong_pct": 0.0,
+        "wrong_strong_per_all_trials_pct": 0.0,
+        "exact_first_pct": 91.48936170212765,
+        "exact_in_original_five_slots_pct": 100.0,
+        "correct_among_strong_pct": 100.0,
+        "processed_review_images": 15,
+        "review_first_correct": 11,
+        "review_correct_elsewhere_in_five": 4,
+        "review_missing_from_five": 0,
+        "by_language": {
+          "en": {
+            "images": 46,
+            "exact_first": 42,
+            "exact_within_five_slots": 46,
+            "strong": 32,
+            "wrong_strong": 0
+          },
+          "ja": {
+            "images": 1,
+            "exact_first": 1,
+            "exact_within_five_slots": 1,
+            "strong": 0,
+            "wrong_strong": 0
+          }
+        }
+      }
+    },
+    "back": {
+      "baseline": {
+        "successful_processing": 47,
+        "processing_error_trials_retained": 0,
+        "strong_coverage_pct": 0.0,
+        "wrong_among_strong_pct": null,
+        "wrong_strong_per_all_trials_pct": 0.0,
+        "processed_backs_with_no_suggestion": 47,
+        "no_suggestion_per_successfully_processed_back_pct": 100.0
+      },
+      "linked-print-evidence-v1": {
+        "successful_processing": 47,
+        "processing_error_trials_retained": 0,
+        "strong_coverage_pct": 0.0,
+        "wrong_among_strong_pct": null,
+        "wrong_strong_per_all_trials_pct": 0.0,
+        "processed_backs_with_no_suggestion": 47,
+        "no_suggestion_per_successfully_processed_back_pct": 100.0
+      },
+      "linked-print-review-v1": {
+        "successful_processing": 47,
+        "processing_error_trials_retained": 0,
+        "strong_coverage_pct": 0.0,
+        "wrong_among_strong_pct": null,
+        "wrong_strong_per_all_trials_pct": 0.0,
+        "processed_backs_with_no_suggestion": 47,
+        "no_suggestion_per_successfully_processed_back_pct": 100.0
+      },
+      "text-review-rank-v2": {
+        "successful_processing": 47,
+        "processing_error_trials_retained": 0,
+        "strong_coverage_pct": 0.0,
+        "wrong_among_strong_pct": null,
+        "wrong_strong_per_all_trials_pct": 0.0,
+        "processed_backs_with_no_suggestion": 47,
+        "no_suggestion_per_successfully_processed_back_pct": 100.0
+      }
+    }
+  },
+  "paired_vs_baseline": {
+    "linked-print-evidence-v1": {
+      "gained_ids": [
+        "image-0009",
+        "image-0045",
+        "image-0050",
+        "image-0061",
+        "image-0069",
+        "image-0071",
+        "image-0081"
+      ],
+      "lost_ids": [],
+      "exact_first_net_gain_pp": 14.893617021276595,
+      "gain_distinct_printings": 6,
+      "gain_by_language": {
+        "en": 7
+      },
+      "shortlist_gained_ids": [
+        "image-0009",
+        "image-0069"
+      ],
+      "shortlist_lost_ids": [],
+      "new_wrong_strong_ids_all_sides": []
+    },
+    "linked-print-review-v1": {
+      "gained_ids": [
+        "image-0009",
+        "image-0045",
+        "image-0050",
+        "image-0061",
+        "image-0069",
+        "image-0071",
+        "image-0081"
+      ],
+      "lost_ids": [],
+      "exact_first_net_gain_pp": 14.893617021276595,
+      "gain_distinct_printings": 6,
+      "gain_by_language": {
+        "en": 7
+      },
+      "shortlist_gained_ids": [
+        "image-0009",
+        "image-0069"
+      ],
+      "shortlist_lost_ids": [],
+      "new_wrong_strong_ids_all_sides": []
+    },
+    "text-review-rank-v2": {
+      "gained_ids": [
+        "image-0009",
+        "image-0028",
+        "image-0045",
+        "image-0050",
+        "image-0061",
+        "image-0069",
+        "image-0071",
+        "image-0081"
+      ],
+      "lost_ids": [],
+      "exact_first_net_gain_pp": 17.02127659574468,
+      "gain_distinct_printings": 7,
+      "gain_by_language": {
+        "en": 8
+      },
+      "shortlist_gained_ids": [
+        "image-0009",
+        "image-0069"
+      ],
+      "shortlist_lost_ids": [],
+      "new_wrong_strong_ids_all_sides": []
+    }
+  },
+  "policy_invariants": {
+    "evaluable_response_rows": 94,
+    "review_only_preserved_baseline_status_rows": 94,
+    "baseline_strong_responses_preserved_exactly": 0,
+    "evidence_strong_responses_preserved_by_text_v2_exactly": 32
+  },
+  "limitations": [
+    "Descriptive results preserve original slot positions; they are not strict acceptance or a repaired result.",
+    "This normalized follow-up was designed after the raw format failures; both arms must remain visible.",
+    "47 fronts and 47 back controls have separate denominators; all four policies use the same correlated images.",
+    "No error observed among 32 strong suggestions does not establish a zero future-error rate or production approval.",
+    "The cohort is 46 English and one Japanese front, 39 printings, concentrated in one recent English set and associated energy cards; broader language/capture performance is unmeasured.",
+    "47 backs with no suggestions is an observed outcome after successful processing, unlike the raw arm's 47 back processing errors.",
+    "Independent source and no exact-byte overlap do not rule out transformed duplicates or upstream model-training exposure.",
+    "The image-pixel equivalence audit is supplied separately; this verifier checks normalization hash bindings without repeating heavy pixel work.",
+    "Python normalized image imports do not validate installed-phone, Expo export, normal production scanner or Ricoh acquisition paths.",
+    "No inference, policy fitting, source correction, default change, deployment or inventory write was performed by this verifier."
+  ]
+}

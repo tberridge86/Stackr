@@ -1,0 +1,12 @@
+{
+  "eligible_policy": "baseline",
+  "reasons_against": {
+    "linked-print-evidence-v1": [
+      "Missing archive inputs",
+      "7 newly wrong strong suggestions on all backs"
+    ],
+    "linked-print-review-v1": [
+      "Missing archive inputs"
+    ]
+  }
+}

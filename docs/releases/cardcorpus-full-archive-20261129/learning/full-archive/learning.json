@@ -1,0 +1,81 @@
+{
+  "development_counts": {
+    "scored": 18651,
+    "baseline_correct": 16847,
+    "updated_correct": 17687,
+    "baseline_wrong_strong": 4,
+    "updated_wrong_strong": 4,
+    "new_wrong_strong": 0,
+    "baseline_in_five": 18323,
+    "updated_in_five": 18499,
+    "preserve_correction": 843,
+    "preserve_previous_match": 16844,
+    "retrieve_missing_print": 152,
+    "move_correct_choice_to_first": 809,
+    "restore_lost_match": 3
+  },
+  "distinct_prints": 3982,
+  "print_balanced_percent": {
+    "before": 88.875,
+    "after": 92.903
+  },
+  "languages": {
+    "english": {
+      "scans": 9247,
+      "before": 7652,
+      "after": 8477
+    },
+    "japanese": {
+      "scans": 9281,
+      "before": 9101,
+      "after": 9109
+    },
+    "polish": {
+      "scans": 1,
+      "before": 0,
+      "after": 0
+    },
+    "zh-hans": {
+      "scans": 29,
+      "before": 28,
+      "after": 28
+    },
+    "korean": {
+      "scans": 15,
+      "before": 15,
+      "after": 15
+    },
+    "spanish": {
+      "scans": 8,
+      "before": 1,
+      "after": 6
+    },
+    "german": {
+      "scans": 59,
+      "before": 43,
+      "after": 44
+    },
+    "french": {
+      "scans": 3,
+      "before": 1,
+      "after": 1
+    },
+    "indonesian": {
+      "scans": 1,
+      "before": 1,
+      "after": 1
+    },
+    "italian": {
+      "scans": 7,
+      "before": 5,
+      "after": 6
+    }
+  },
+  "remaining_first_suggestion_errors": {
+    "different_language": 878,
+    "same_language_different_set": 61,
+    "no_suggestion": 16,
+    "same_set_different_entry": 9
+  },
+  "regression_cases": 4513
+}
