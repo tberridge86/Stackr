@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import { APP_CAPABILITIES, isStackRouteEnabled, isTabRouteEnabled } from '../lib/appCapabilities';
 
 process.env.STACKR_NODE_TOOLING_RUNTIME = 'true';
 
@@ -115,7 +116,17 @@ assert.equal(
 );
 
 const appLayout = fs.readFileSync('components/StackrAppShell.tsx', 'utf8');
-assert.ok(appLayout.includes('CORE_COLLECTION_MODE'), 'The reduced shell must remain explicitly capability-gated');
+assert.equal(APP_CAPABILITIES.commerce, false, 'Commerce remains outside the collector release');
+assert.match(appLayout, /guard=\{isStackRouteEnabled\("marketplace"\)\}/,
+  'Marketplace navigation must use the explicit release capability');
+assert.doesNotMatch(appLayout, /!CORE_COLLECTION_MODE\s*\|\|/,
+  'Changing presentation must not bypass release capabilities');
+for (const route of ['marketplace', 'market-place', 'listing/new', 'seller/index', 'offer/new', 'orders']) {
+  assert.equal(isStackRouteEnabled(route), false, 'Commerce stack route remains held: ' + route);
+}
+for (const route of ['market', 'inventory', 'trade']) {
+  assert.equal(isTabRouteEnabled(route), false, 'Commerce tab remains held: ' + route);
+}
 assert.ok(!appLayout.includes('StripeAppProvider'), 'Core collection mode must not mount the Stripe provider');
 assert.match(
   appLayout,

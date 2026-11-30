@@ -29,18 +29,24 @@ function load(file, dependencies, extra = '') {
 }
 const policy = load('lib/appCapabilities.ts', {});
 assert.equal(policy.CORE_COLLECTION_MODE, true);
+assert.deepEqual({ ...policy.APP_CAPABILITIES }, {
+  commerce: false, community: false, collectorScanning: true,
+  cardValuation: false, corocoroCollections: true,
+});
+assert.ok(Object.isFrozen(policy.APP_CAPABILITIES), 'release capabilities cannot be changed by a caller');
 const theme = { colors: { bg: '#fff', card: '#fff', text: '#111', primary: '#6344a0', border: '#ddd' } };
-const navModes = [], activeScreens = [], activeTabs = [];
+const navModes = [], activeScreens = [], activeTabs = [], navigationPresses = [];
+const navigationContext = load('lib/stackrNavigationContext.ts', {});
 const Stack = ({ children }) => children;
 Stack.Protected = ({ guard, children }) => guard ? children : null;
 Stack.Screen = props => { activeScreens.push(props.name); return null; };
 const Tabs = ({ children }) => children;
 Tabs.Protected = Stack.Protected;
 Tabs.Screen = props => { activeTabs.push(props); return null; };
-const shell = load('components/StackrAppShell.tsx', {
+const shellDependencies = {
   react: React,
   'react-native-gesture-handler': { GestureHandlerRootView: passthrough },
-  'expo-router': { Stack, router: { push() {} }, usePathname: () => '/', useRootNavigationState: () => ({}) },
+  'expo-router': { Stack, router: { push(route) { navigationPresses.push(route); } }, usePathname: () => '/', useRootNavigationState: () => ({}) },
   'expo-status-bar': { StatusBar: () => null },
   './app-mode-context': { AppModeProvider: passthrough, useAppMode: () => ({ mode: 'seller' }) },
   './theme-context': { useTheme: () => ({ theme }) },
@@ -50,70 +56,157 @@ const shell = load('components/StackrAppShell.tsx', {
   './StackrBackdrop': { StackrBackdrop: () => null },
   './StackrNavigationIcon': { StackrNavigationIcon: () => null },
   '../lib/typography': { typeScale: {} },
-  '../lib/routes': { COLLECTOR_TABS: [
-    { key: 'home', label: 'Home', route: '/' }, { key: 'collection', label: 'Binders', route: '/binder' },
-    { key: 'scan', label: 'Scan' }, { key: 'market', label: 'Market' }, { key: 'search', label: 'Search', route: '/search' },
-  ], SELLER_TABS: [] },
-  '../lib/stackrNavigationContext': { canUseBrowsingBackGesture: () => true, resolveActiveStackrTab: (p, mode) => { navModes.push(mode); return 'home'; } },
+  '../lib/routes': load('lib/routes.ts', {}),
+  '../lib/stackrNavigationContext': { ...navigationContext, resolveActiveStackrTab: (p, mode, state) => { navModes.push(mode); return navigationContext.resolveActiveStackrTab(p, mode, state); } },
   '../lib/stackrSizing': { stackrTabBarSizes: { secondaryFrame: 32, barHeightIos: 80, paddingBottomIos: 5 } },
   '../lib/haptics': { stackrHaptics: { selection() {} } },
   './CardInspectionProvider': { CardInspectionProvider: passthrough },
   './StartupReadySignal': { StartupReadySignal: () => null },
-});
+};
+const shell = load('components/StackrAppShell.tsx', shellDependencies);
 let app;
 await act(async () => { app = Renderer.create(React.createElement(shell.default, { startupVisible: false, onReady() {} })); });
-assert.deepEqual([...new Set(activeScreens)].sort(), [...policy.CORE_STACK_ROUTES].sort());
-assert.equal(activeScreens.includes('scan'), false);
+assert.deepEqual([...new Set(activeScreens)].sort(), [...policy.CORE_STACK_ROUTES, 'corocoro',
+  'scan', 'scan/index', 'scan/camera', 'scan/card-camera', 'scan/result', 'scan/binder-page-result', 'camera'].sort());
+assert.equal(activeScreens.includes('scan'), true);
 assert.equal(activeScreens.includes('product/[id]'), false);
 assert.equal(activeScreens.includes('pokemon/[id]'), true, 'the binder Pokédex keeps its existing Pokémon detail route');
-assert.deepEqual(app.root.findAll(node => node.type === 'Button').map(node => node.props.accessibilityLabel).sort(), ['Binders', 'Home', 'Search']);
+const primaryButtons = app.root.findAll(node => node.type === 'Button');
+assert.deepEqual(primaryButtons.map(node => node.props.accessibilityLabel), ['Cards', 'Binders', 'Scan']);
+assert.equal(primaryButtons[1].props.accessibilityState.selected, true, 'the retained overview belongs to Binders');
+await act(async () => { primaryButtons.forEach(button => button.props.onPress()); });
+assert.deepEqual(navigationPresses, ['/(tabs)/search', '/(tabs)/binder', '/(tabs)/scan-hub']);
 assert.ok(navModes.length && navModes.every(mode => mode === 'collector'), 'persisted seller state cannot alter core navigation');
 await act(async () => app.unmount());
-const tabs = load('app/(tabs)/_layout.tsx', {
+const tabDependencies = {
   react: React, 'expo-router': { Tabs }, '../../lib/appCapabilities': policy,
   '../../components/StackrFunctionalIcon': { StackrFunctionalIcon: () => null },
   '../../components/theme-context': { useTheme: () => ({ theme }) },
   '../../lib/stackrIcons': { stackrIcons: {} }, '../../components/StackrScreen': { StackrCardActionIcon: () => null },
   '../../lib/stackrSizing': { stackrTabBarSizes: {} },
-});
+};
+const tabs = load('app/(tabs)/_layout.tsx', tabDependencies);
 await act(async () => { app = Renderer.create(React.createElement(tabs.default)); });
-assert.deepEqual(activeTabs.map(tab => tab.name).sort(), ['binder', 'index', 'pokedex', 'search']);
+assert.deepEqual(activeTabs.map(tab => tab.name).sort(), ['binder', 'explore', 'index', 'pokedex', 'scan-hub', 'search']);
+assert.equal(activeTabs.find(tab => tab.name === 'index').options.href, null, 'collection overview is a secondary screen');
 assert.equal(activeTabs.find(tab => tab.name === 'pokedex').options.href, null, 'Pokédex remains a Binder child rather than a primary tab');
 await act(async () => app.unmount());
 
-// Render the actual Binder header and press its actual shortcut. The route
-// remains reachable in core mode without adding another primary navigation item.
+// Exercise the real shell and tab guards under independent release-readiness
+// settings. This does not claim that the disabled engines or price service work.
+for (const scenario of [
+  { name: 'all optional paths held', patch: { collectorScanning: false, corocoroCollections: false }, scan: false, prices: false, issues: false },
+  { name: 'collector scanner only', patch: { collectorScanning: true }, scan: true, prices: false, issues: true },
+  { name: 'valuation only', patch: { collectorScanning: false, cardValuation: true }, scan: false, prices: true, issues: true },
+  { name: 'scanner and valuation without commerce', patch: { collectorScanning: true, cardValuation: true }, scan: true, prices: true, issues: true },
+]) {
+  const capabilities = { ...policy.APP_CAPABILITIES, ...scenario.patch };
+  const isolatedPolicy = {
+    ...policy,
+    // A presentation change cannot bypass release capability boundaries.
+    CORE_COLLECTION_MODE: false,
+    APP_CAPABILITIES: capabilities,
+    isStackRouteEnabled: name => policy.isStackRouteEnabled(name, capabilities),
+    isTabRouteEnabled: name => policy.isTabRouteEnabled(name, capabilities),
+    isCollectorTabEnabled: key => policy.isCollectorTabEnabled(key, capabilities),
+  };
+  activeScreens.length = 0;
+  activeTabs.length = 0;
+  navModes.length = 0;
+  const candidateShell = load('components/StackrAppShell.tsx', { ...shellDependencies, '../lib/appCapabilities': isolatedPolicy });
+  await act(async () => { app = Renderer.create(React.createElement(candidateShell.default, { startupVisible: false, onReady() {} })); });
+  const enabledScreens = new Set(activeScreens);
+  for (const name of ['scan', 'scan/index', 'scan/camera', 'scan/result', 'scan/binder-page-result', 'camera']) {
+    assert.equal(enabledScreens.has(name), scenario.scan, scenario.name + ': ' + name);
+  }
+  for (const name of ['prices/index', 'value-history']) assert.equal(enabledScreens.has(name), scenario.prices, scenario.name + ': ' + name);
+  assert.equal(enabledScreens.has('corocoro'), scenario.issues, scenario.name);
+  for (const name of ['product/[id]', 'marketplace', 'listing/new', 'seller/index', 'offer/new', 'orders', 'price-builder/index',
+    'community/index', 'scan/owner', 'scan/diagnostics', 'admin/recognition-feedback']) {
+    assert.equal(enabledScreens.has(name), false, scenario.name + ' must not activate ' + name);
+  }
+  assert.deepEqual(app.root.findAll(node => node.type === 'Button').map(node => node.props.accessibilityLabel).sort(),
+    (scenario.scan ? ['Cards', 'Binders', 'Scan'] : ['Cards', 'Binders']).sort());
+  assert.ok(navModes.length && navModes.every(mode => mode === 'collector'), 'saved seller mode cannot enable commerce');
+  await act(async () => app.unmount());
+  const candidateTabs = load('app/(tabs)/_layout.tsx', { ...tabDependencies, '../../lib/appCapabilities': isolatedPolicy });
+  await act(async () => { app = Renderer.create(React.createElement(candidateTabs.default)); });
+  assert.equal(activeTabs.some(tab => tab.name === 'scan-hub'), scenario.scan, scenario.name);
+  for (const name of ['market', 'inventory', 'trade', 'community/index', 'profile']) {
+    assert.equal(activeTabs.some(tab => tab.name === name), false, scenario.name + ': ' + name);
+  }
+  await act(async () => app.unmount());
+}
+
+const everyCapability = Object.fromEntries(Object.keys(policy.APP_CAPABILITIES).map(key => [key, true]));
+for (const name of ['unknown', 'scan/owner', 'scan/diagnostics', 'admin/recognition-feedback']) {
+  assert.equal(policy.isStackRouteEnabled(name, everyCapability), false, 'owner/diagnostic routes require their own future release decision');
+}
+assert.equal(policy.isTabRouteEnabled('unknown', everyCapability), false);
+assert.equal(policy.isCollectorTabEnabled('unknown', everyCapability), false);
+
+// Render the actual Binder main JSX, including its loading and reorder branches.
+// The secondary destinations must not depend on a successful private-data read.
 const binderSource = fs.readFileSync('app/(tabs)/binder.tsx', 'utf8');
 const binderAst = ts.createSourceFile('binder.tsx', binderSource, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
-let shortcutDeclaration, headerExpression;
-function findBinderHeader(node) {
+let shortcutDeclaration, binderRenderExpression;
+function findBinderRender(node) {
   if (ts.isVariableDeclaration(node) && node.name.getText(binderAst) === 'COLLECTION_VAULT_SHORTCUTS') {
     shortcutDeclaration = 'const ' + node.getText(binderAst) + ';';
   }
-  if (ts.isJsxSelfClosingElement(node) && node.tagName.getText(binderAst) === 'FlatList'
-    && node.attributes.properties.some(prop => prop.name?.getText(binderAst) === 'testID'
-      && prop.initializer?.text === 'collection-binder-grid')) {
-    headerExpression = node.attributes.properties.find(prop => prop.name?.getText(binderAst) === 'ListHeaderComponent')
-      ?.initializer?.expression?.getText(binderAst);
+  if (ts.isFunctionDeclaration(node) && node.name?.text === 'BinderLibraryScreen') {
+    binderRenderExpression = node.body.statements.findLast(ts.isReturnStatement)?.expression?.getText(binderAst);
   }
-  ts.forEachChild(node, findBinderHeader);
+  ts.forEachChild(node, findBinderRender);
 }
-findBinderHeader(binderAst);
-assert.ok(shortcutDeclaration && headerExpression, 'test the mounted Binder header');
-for (const [core, readOnly, expected] of [[true, false, ['Pokédex']], [false, false, ['Discover Sets', 'Pokédex', 'Duplicates']], [true, true, []]]) {
-  const pushed = [];
-  const context = { React, View: passthrough, CORE_COLLECTION_MODE: core, savedReadOnly: readOnly, styles: {},
+findBinderRender(binderAst);
+assert.ok(shortcutDeclaration && binderRenderExpression, 'test the actual Binder main render');
+for (const scenario of [
+  { name: 'loaded library', core: true },
+  { name: 'pending binder facts', core: true, loading: true },
+  { name: 'pending sign-in check', core: true, authLoading: true },
+  { name: 'failed binder facts', core: true, error: 'Collection details unavailable. Try again.' },
+  { name: 'legacy presentation', core: false },
+  { name: 'saved read-only library', core: true, readOnly: true },
+  { name: 'reordering library', core: true, reorder: true },
+  { name: 'reordering while facts reload', core: true, reorder: true, loading: true },
+]) {
+  const pushed = [], reloads = [];
+  const expected = scenario.readOnly || scenario.reorder ? []
+    : scenario.core ? ['Overview', 'Discover Sets', 'Pokédex']
+      : ['Overview', 'Discover Sets', 'Pokédex', 'Duplicates'];
+  const context = { React, View: passthrough, SafeAreaView: passthrough, Text: 'Text', TouchableOpacity: 'Button',
+    ActivityIndicator: 'Loading', CORE_COLLECTION_MODE: scenario.core, APP_CAPABILITIES: policy.APP_CAPABILITIES,
+    savedReadOnly: Boolean(scenario.readOnly), savedReadOnlyMessage: null, reorderMode: Boolean(scenario.reorder),
+    loading: Boolean(scenario.loading), libraryError: scenario.error ?? null,
+    auth: { loading: Boolean(scenario.authLoading), error: null }, activeAccountId: scenario.authLoading ? null : 'owner-a',
+    profile: null, visibleBinders: [], theme, PADDING: 16, GAP: 10, COLUMNS: 3, sortOpen: false, sortBy: 'recent',
+    SORT_OPTIONS: [], currentSortLabel: 'Recent', STACKR_ICON_OUTLINE: '#111',
+    handleScanCard() {}, setSortOpen() {}, setReorderMode() {},
+    StackrPageTitle: 'PageTitle', StackrProfileAvatar: 'Avatar', FeatureTipGate: 'FeatureTip',
+    StackrBinderButton: 'BinderButton', StackrNavigationIcon: 'NavigationIcon', Ionicons: 'Icon',
+    StackrBrowseFilterSheet: passthrough, StackrBrowseFilterGroup: 'SortChoices', RefreshControl: 'RefreshControl',
+    EmptyStateCard: 'EmptyState', BINDER_MODE_BADGE_SOURCES: {},
+    FlatList: ({ ListHeaderComponent, ListEmptyComponent }) => React.createElement('BinderGrid', null, ListHeaderComponent, ListEmptyComponent),
+    DraggableFlatList: 'ReorderList', stackrListPerformance: { cardGrid: () => ({}) }, stackrTabContentPadding: { standard: 80 },
     stackrIcons: new Proxy({}, { get: () => ({}) }),
     CollectionVaultShortcutButton: props => React.createElement('Shortcut', props),
-    router: { push: route => pushed.push(route) }, require: () => ({}),
+    router: { push: route => pushed.push(route) }, load: force => reloads.push(force), require: () => ({}),
   };
-  const header = vm.runInNewContext(compile(shortcutDeclaration + '\n(' + headerExpression + ')', 'binder-header.tsx'), context);
-  await act(async () => { app = Renderer.create(header); });
+  const screen = vm.runInNewContext(compile(shortcutDeclaration + '\n(' + binderRenderExpression + ')', 'binder-render.tsx'), context);
+  await act(async () => { app = Renderer.create(screen); });
   const shortcuts = app.root.findAllByType('Shortcut');
-  assert.deepEqual(shortcuts.map(shortcut => shortcut.props.label), expected);
-  if (core && !readOnly) {
-    await act(async () => shortcuts[0].props.onPress());
-    assert.deepEqual(pushed, ['/(tabs)/pokedex']);
+  assert.deepEqual(shortcuts.map(shortcut => shortcut.props.label), expected, scenario.name);
+  const pending = Boolean(scenario.loading || scenario.authLoading);
+  assert.equal(app.root.findAllByType('Loading').length, pending ? 1 : 0, scenario.name + ': original loading branch remains');
+  assert.equal(app.root.findAllByType('BinderGrid').length, !pending && !scenario.reorder ? 1 : 0, scenario.name + ': original grid branch remains');
+  if (scenario.core && expected.length) {
+    await act(async () => { shortcuts.forEach(shortcut => shortcut.props.onPress()); });
+    assert.deepEqual(pushed, ['/(tabs)', '/(tabs)/explore', '/(tabs)/pokedex'], scenario.name);
+  }
+  if (scenario.error) {
+    await act(async () => { app.root.findByProps({ accessibilityLabel: 'Retry collection details' }).props.onPress(); });
+    assert.deepEqual(reloads, [true], 'a failed library retains its existing forced retry action');
   }
   await act(async () => app.unmount());
 }
@@ -185,7 +278,7 @@ const indexModule = load('app/index.tsx', {
   '../lib/appCapabilities': policy,
 });
 await act(async () => { app = Renderer.create(React.createElement(indexModule.default)); });
-assert.deepEqual(destinations, ['/(tabs)']);
+assert.deepEqual(destinations, ['/(tabs)/search']);
 await act(async () => app.unmount());
 
 
@@ -264,5 +357,5 @@ await act(async () => requests[1].options.onCanonicalCard(card('card-B', 'Curren
 assert.equal(app.root.findByType('Header').props.title, 'Current');
 assert.ok(app.root.findByType('CardImage').props.uri.endsWith('/card-B/grid.png'));
 await act(async () => app.unmount());
-console.log('PASS core route/tab protection, source request suppression, local account action and canonical card race regressions');
+console.log('PASS independent collector route capabilities, CoroCoro access, commerce isolation, source request suppression, local account action and canonical card race regressions');
 

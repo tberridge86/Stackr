@@ -2037,8 +2037,8 @@ export default function GlobalSearchScreen() {
           <View>
             <View style={{ gap: 9, marginBottom: 13 }}>
               <StackrPageTitle
-                title={showcaseConfig?.title ?? 'Search'}
-                accentText={showcaseConfig ? undefined : 'rch'}
+                title={showcaseConfig?.title ?? (CORE_COLLECTION_MODE ? 'Cards' : 'Search')}
+                accentText={showcaseConfig ? undefined : CORE_COLLECTION_MODE ? 'ds' : 'rch'}
               />
               <StackrBrowseToolbar
                 horizontalInset={0}

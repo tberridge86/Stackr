@@ -42,7 +42,9 @@ function tabForSection(section: Section, mode: AppMode): StackrTabKey {
     if (section === 'scan') return 'scan';
     return 'dashboard';
   }
-  if (section === 'inventory') return 'home';
+  // Retained overview and legacy deep links stay within the three collector areas.
+  if (section === 'home' || section === 'inventory') return 'collection';
+  if (section === 'market') return 'search';
   return section;
 }
 
@@ -88,7 +90,7 @@ export function resolveActiveStackrTab(
   if (mode === 'seller') return 'dashboard';
   if (inSection(path, '/card') || inSection(path, '/product')) return 'search';
   if (inSection(path, '/set') || inSection(path, '/pokemon')) return 'collection';
-  return 'home';
+  return 'collection';
 }
 
 const browsingBackRoutes = new Set([

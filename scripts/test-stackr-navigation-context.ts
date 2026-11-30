@@ -21,14 +21,14 @@ function expect(path: string, state: StackrNavigationState | undefined, expected
 }
 
 // Each detail keeps the actually visited section, even across chains of detail pages.
-for (const [origin, expected] of [['index', 'home'], ['binder', 'collection'], ['search', 'search'], ['market', 'market'], ['scan-hub', 'scan']] as const) {
+for (const [origin, expected] of [['index', 'collection'], ['binder', 'collection'], ['search', 'search'], ['market', 'search'], ['scan-hub', 'scan']] as const) {
   for (const entity of ['card', 'set', 'product', 'pokemon']) {
     expect(`/${entity}/one`, stack(tabs(origin), route(`${entity}/[id]`)), expected);
     expect(`/${entity}/two`, stack(tabs(origin), route('set/[id]'), route(`${entity}/[id]`)), expected);
   }
 }
 expect('/card/one', stack(route('binder/[id]'), route('card/[id]')), 'collection');
-expect('/product/one', stack(route('orders'), route('product/[id]')), 'market');
+expect('/product/one', stack(route('orders'), route('product/[id]')), 'search');
 expect('/card/one', stack(route('pokedex'), route('pokemon/[id]'), route('card/[id]')), 'collection');
 
 // Direct links do not invent a Home visit from startup or a synthetic tab route.
@@ -43,8 +43,8 @@ expect('/corocoro', undefined, 'collection');
 expect('/corocoro/november', undefined, 'collection');
 expect('/(tabs)/search/index?query=card', undefined, 'search');
 expect('/(tabs)/binder/', undefined, 'collection');
-expect('/market-place', undefined, 'market');
-expect('/inventory', undefined, 'home');
+expect('/market-place', undefined, 'search');
+expect('/inventory', undefined, 'collection');
 
 // A popped route and inactive tab entries are not navigation history.
 const browsing = stack(tabs('search'), route('card/[id]'), route('notifications'));
@@ -67,7 +67,7 @@ expect('/scan-hub', undefined, 'scan', 'seller');
 expect('/card/one', stack(tabs('inventory'), route('card/[id]')), 'inventory', 'seller');
 expect('/card/one', stack(tabs('market'), route('card/[id]')), 'listings', 'seller');
 expect('/card/one', stack(tabs('search'), route('card/[id]')), 'dashboard', 'seller');
-expect('/card/one', stack(tabs('market'), route('card/[id]')), 'market');
+expect('/card/one', stack(tabs('market'), route('card/[id]')), 'search');
 expect('/card/one', undefined, 'search');
 for (const mode of ['collector', 'seller'] as const) {
   const offered = new Set<string>((mode === 'seller' ? SELLER_TABS : COLLECTOR_TABS).map(tab => tab.key));
@@ -85,7 +85,8 @@ for (const name of ['(tabs)', 'index', 'scan', 'scan/result', 'scan/camera', 'bi
   assert.equal(canUseBrowsingBackGesture(name), false, `${name} retains its restriction`); checks++;
 }
 const shell = readFileSync('components/StackrAppShell.tsx', 'utf8');
-assert.match(shell, /resolveActiveStackrTab\(pathname, CORE_COLLECTION_MODE \? 'collector' : mode, navigationState\)/, 'the live tab bar uses collector mode in the core app and the current mode/root state otherwise');
+assert.match(shell, /resolveActiveStackrTab\(pathname, sellerNavigationEnabled \? 'seller' : 'collector', navigationState\)/, 'the live tab bar uses collector navigation unless seller commerce is explicitly available');
+assert.match(shell, /sellerNavigationEnabled = APP_CAPABILITIES\.commerce && mode === 'seller'/, 'saved seller mode cannot bypass commerce readiness');
 assert.match(shell, /gestureEnabled: canUseBrowsingBackGesture\(route.name\)/, 'native screen options use the browsing allowlist');
 assert.match(shell, /fullScreenGestureEnabled: false/, 'full-screen back gestures remain disabled');
 

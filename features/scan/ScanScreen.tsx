@@ -25,7 +25,14 @@ import {
   useWindowDimensions,
 } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
-import TextRecognition from '@react-native-ml-kit/text-recognition';
+import TextRecognition, { TextRecognitionScript } from '@react-native-ml-kit/text-recognition';
+import { APP_CAPABILITIES } from '../../lib/appCapabilities';
+import {
+  COLLECTOR_SCAN_LANGUAGES,
+  searchCollectorOcrCandidates,
+  type CollectorOcrSearchResult,
+  type CollectorScanLanguage,
+} from '../../lib/collectorOcrSearch';
 import { Text } from '../../components/Text';
 import { useTheme } from '../../components/theme-context';
 import { identifyCardsDetailed, type IdentifiedCard, type ScanIdentifyDiagnostics } from '../../lib/recognition/orchestrator';
@@ -150,6 +157,7 @@ import {
 } from '../../lib/stackrCatalogueCache';
 
 const CARD_ASPECT_RATIO = 0.716;
+const COLLECTOR_TEXT_SCAN_ENABLED = APP_CAPABILITIES.collectorScanning && !APP_CAPABILITIES.commerce;
 const MAX_RESULT_CARDS = 3;
 const FRAME_CHECK_WIDTH = 180;
 const LOCALISATION_FRAME_CHECK_WIDTH = 320;
@@ -1127,6 +1135,7 @@ export default function ScanScreen() {
   const captureInFlightRef = useRef(false);
   const navigatingAwayRef = useRef(false);
   const captureAttemptRef = useRef(0);
+  const catalogueLookupRef = useRef<AbortController | null>(null);
   const scannerRouteFocusedRef = useRef(isFocused);
   renderCount.current += 1;
 
@@ -1142,9 +1151,10 @@ export default function ScanScreen() {
   const returnReason = getParamValue(params.reason);
   const requestedScanMode = getParamValue(params.scanMode);
   const returnedFromRejectedMatches = returnReason === 'none_correct';
-  const initialScanMode: ScanMode = requestedScanMode === 'manual' || returnedFromRejectedMatches ? 'manual' : 'auto';
+  const initialScanMode: ScanMode = COLLECTOR_TEXT_SCAN_ENABLED || requestedScanMode === 'manual' || returnedFromRejectedMatches ? 'manual' : 'auto';
   const initialQuery = getParamValue(params.q) ?? '';
   const [scanMode, setScanMode] = useState<ScanMode>(initialScanMode);
+  const [scanLanguage, setScanLanguage] = useState<CollectorScanLanguage>('en');
   const [binderPageLayout, setBinderPageLayout] = useState<BinderPageLayout>(DEFAULT_BINDER_PAGE_LAYOUT);
   const [binderPageProgress, setBinderPageProgress] = useState<{ processed: number; total: number } | null>(null);
   const [scanMessage, setScanMessage] = useState(
@@ -1181,6 +1191,7 @@ export default function ScanScreen() {
   );
 
   useEffect(() => {
+    if (COLLECTOR_TEXT_SCAN_ENABLED) return;
     if (
       !recognitionFeatureFlags.localRecognitionEnabled
       && !recognitionFeatureFlags.localRecognitionShadowMode
@@ -1216,7 +1227,7 @@ export default function ScanScreen() {
   ]);
 
   useEffect(() => {
-    if (!recognitionFeatureFlags.stackrApiEnabled) return;
+    if (COLLECTOR_TEXT_SCAN_ENABLED || !recognitionFeatureFlags.stackrApiEnabled) return;
 
     let cancelled = false;
     void syncStackrCatalogueInBackground({ client: stackrApiClient }).then((result) => {
@@ -1288,8 +1299,8 @@ export default function ScanScreen() {
   const shouldReplaceBinderPocket = Boolean(parentBinderPageSessionId)
     && Number.isInteger(replaceBinderPocketIndex)
     && replaceBinderPocketIndex >= 0;
-  const flow = getParamValue(params.flow);
-  const scanIntent = useMemo(() => resolveScanIntent({
+  const flow = COLLECTOR_TEXT_SCAN_ENABLED ? undefined : getParamValue(params.flow);
+  const scanIntent = useMemo(() => COLLECTOR_TEXT_SCAN_ENABLED ? 'quick_collection' : resolveScanIntent({
     intent: params.intent,
     mode: params.mode,
     flow: params.flow,
@@ -1297,11 +1308,11 @@ export default function ScanScreen() {
     binderId: params.binderId,
   }), [params.binderId, params.flow, params.intent, params.mode, params.type]);
   const scanIntentConfig = getScanIntentConfig(scanIntent);
-  const mode = getParamValue(params.mode) ?? scanIntentConfig.legacyMode;
-  const isListingFlow = isListingScanIntent(scanIntent) || mode === 'listing' || flow === 'listing';
-  const isBinderPageScan = isBinderScanIntent(scanIntent);
-  const isInventoryFlow = !isListingFlow && isPremiumSellerInventoryScan({ mode, flow });
-  const localQuickScanExperienceEnabled = recognitionFeatureFlags.localRecognitionEnabled && !isBinderPageScan;
+  const mode = COLLECTOR_TEXT_SCAN_ENABLED ? (binderId ? 'binder' : 'market') : getParamValue(params.mode) ?? scanIntentConfig.legacyMode;
+  const isListingFlow = APP_CAPABILITIES.commerce && (isListingScanIntent(scanIntent) || mode === 'listing' || flow === 'listing');
+  const isBinderPageScan = !COLLECTOR_TEXT_SCAN_ENABLED && isBinderScanIntent(scanIntent);
+  const isInventoryFlow = APP_CAPABILITIES.commerce && !isListingFlow && isPremiumSellerInventoryScan({ mode, flow });
+  const localQuickScanExperienceEnabled = !COLLECTOR_TEXT_SCAN_ENABLED && recognitionFeatureFlags.localRecognitionEnabled && !isBinderPageScan;
   const inlineManualSearchEnabled = localQuickScanExperienceEnabled && !isInventoryFlow;
   // Keep the camera guide clear of both the safe-area controls and the capture
   // panel. This is especially important on the shorter iPhones, where a large
@@ -1327,7 +1338,7 @@ export default function ScanScreen() {
       frameTop,
       // The eight-point buffer covers text scaling in the mode labels without
       // allowing the frame or diagnostics to meet the control panel.
-      bottomControls: panelContentHeight + panelBottomPadding + 8,
+      bottomControls: panelContentHeight + panelBottomPadding + 8 + (COLLECTOR_TEXT_SCAN_ENABLED ? 74 : 0),
     };
   }, [compactCameraLayout, insets.bottom, insets.top, isBinderPageScan]);
 
@@ -1576,6 +1587,7 @@ export default function ScanScreen() {
   }, [facing, setScannerState]);
 
   const switchCamera = useCallback(() => {
+    if (captureInFlightRef.current) return;
     setCameraReady(false);
     setMountError(null);
     setAcceptedPreviewUri(null);
@@ -1586,7 +1598,9 @@ export default function ScanScreen() {
 
   const runOcrFallback = useCallback(async (imageUri: string) => {
     try {
-      const result = await TextRecognition.recognize(imageUri);
+      const language = COLLECTOR_SCAN_LANGUAGES.find((entry) => entry.code === scanLanguage)!;
+      const script = COLLECTOR_TEXT_SCAN_ENABLED ? language.script as TextRecognitionScript : TextRecognitionScript.LATIN;
+      const result = await TextRecognition.recognize(imageUri, script);
       const text = result?.text?.trim() ?? '';
       if (text) {
         logCameraDiagnostic('ocr fallback text found', {
@@ -1600,9 +1614,10 @@ export default function ScanScreen() {
         routeInstanceId: routeInstanceId.current,
         error: error instanceof Error ? error.message : String(error),
       });
+      if (COLLECTOR_TEXT_SCAN_ENABLED) throw new Error('Text recognition is unavailable. Use the installed Stackr camera build or search for the card manually.');
       return '';
     }
-  }, []);
+  }, [scanLanguage]);
 
   const runTargetedCardOcr = useCallback(async (image: RecognitionImage | null): Promise<TargetedOcrResult> => {
     if (!image) return { sourceRole: 'none', regions: [], text: '' };
@@ -1627,6 +1642,7 @@ export default function ScanScreen() {
         const text = await runOcrFallback(cropped.uri);
         return { role: spec.role, text };
       } catch (error) {
+        if (COLLECTOR_TEXT_SCAN_ENABLED) throw error;
         logCameraDiagnostic('targeted ocr region failed', {
           routeInstanceId: routeInstanceId.current,
           role: spec.role,
@@ -1847,7 +1863,10 @@ export default function ScanScreen() {
       const wasActive = appStateRef.current === 'active';
       const isActive = nextState === 'active';
       appStateRef.current = nextState;
-      if (!isActive) captureAttemptRef.current += 1;
+      if (!isActive) {
+        captureAttemptRef.current += 1;
+        catalogueLookupRef.current?.abort();
+      }
       setAppActive(isActive);
 
       if (wasActive && !isActive) {
@@ -1877,6 +1896,7 @@ export default function ScanScreen() {
     navigatingAwayRef.current = !isFocused;
     if (!isFocused) {
       captureAttemptRef.current += 1;
+      catalogueLookupRef.current?.abort();
       stopAutoScanner();
       setCameraReady(false);
       setScannerState({ type: 'camera_paused' });
@@ -1885,12 +1905,14 @@ export default function ScanScreen() {
 
   useEffect(() => () => {
     captureAttemptRef.current += 1;
+    catalogueLookupRef.current?.abort();
   }, []);
 
   const closeScanner = useCallback(() => {
     logScannerLifecycleEvent('cancellation', 'closed_scanner', { source: 'close-button' });
     navigatingAwayRef.current = true;
     captureAttemptRef.current += 1;
+    catalogueLookupRef.current?.abort();
     stopAutoScanner();
     scanStore.clear();
 
@@ -2877,6 +2899,9 @@ export default function ScanScreen() {
     }
 
     captureInFlightRef.current = true;
+    catalogueLookupRef.current?.abort();
+    const catalogueController = new AbortController();
+    catalogueLookupRef.current = catalogueController;
     const captureAttemptId = captureAttemptRef.current + 1;
     captureAttemptRef.current = captureAttemptId;
     const canContinueCapture = () => canContinueScannerCapture({
@@ -3073,7 +3098,7 @@ export default function ScanScreen() {
           ...frameValidation.evidence,
           ...quality.failures.map((failure) => `${failure.code}:${failure.score}`),
         ]);
-        await logScanLearningEvent({
+        void logScanLearningEvent({
           scanSessionId: routeInstanceId.current,
           eventType: 'attempt',
           scanMode,
@@ -3146,10 +3171,27 @@ export default function ScanScreen() {
       timings.ocrMs = Date.now() - ocrStartedAt;
       const ocrText = targetedOcr.text;
 
+      let collectorOcrResult: CollectorOcrSearchResult | null = null;
+      if (COLLECTOR_TEXT_SCAN_ENABLED) {
+        if (!recognitionFeatureFlags.stackrApiEnabled) {
+          throw new Error('The card catalogue is unavailable in this build. Search manually or try the updated Stackr app.');
+        }
+        setScanMessage('Finding matching cards...');
+        const lookupStartedAt = Date.now();
+        collectorOcrResult = await searchCollectorOcrCandidates(targetedOcr.regions, scanLanguage, {
+          signal: catalogueController.signal,
+        });
+        if (!canContinueCapture()) return;
+        timings.localCatalogueLookupMs = Date.now() - lookupStartedAt;
+        if (collectorOcrResult.status === 'timed_out' || collectorOcrResult.status === 'unavailable') {
+          throw new Error('The card catalogue could not be reached. Check your connection and try again, or search manually.');
+        }
+      }
+
       let localOcrMatch: LocalOcrMatchResult | null = null;
       let localOcrDiagnostics: ScanIdentifyDiagnostics | null = null;
       let localIdentified: IdentifiedCard[] = [];
-      if (SCAN_LOCAL_OCR_MATCHER_ENABLED && targetedOcr.regions.length > 0) {
+      if (!COLLECTOR_TEXT_SCAN_ENABLED && SCAN_LOCAL_OCR_MATCHER_ENABLED && targetedOcr.regions.length > 0) {
         const localStartedAt = Date.now();
         setScanMessage('Checking local catalogue...');
         localOcrMatch = await matchLocalOcrCandidates(targetedOcr.regions, {
@@ -3182,7 +3224,11 @@ export default function ScanScreen() {
       }
 
       let identified: IdentifiedCard[] = [];
-      if (localOcrMatch?.status === 'strong' && localIdentified.length) {
+      if (COLLECTOR_TEXT_SCAN_ENABLED) {
+        // Text lookup supplies review candidates only. Do not start disabled
+        // visual engines, whole-catalogue indexing or paid fallbacks here.
+        timings.identifyMs = 0;
+      } else if (localOcrMatch?.status === 'strong' && localIdentified.length) {
         identified = localIdentified;
         timings.identifyMs = 0;
         identifyDiagnostics = localOcrDiagnostics;
@@ -3236,18 +3282,18 @@ export default function ScanScreen() {
       const identifiedQuery = buildIdentifySearchQuery(identified[0]);
       if (identifiedQuery) setLastQuery(identifiedQuery);
 
-      const localOcrQuery = buildLocalOcrSearchQuery(localOcrMatch);
+      const localOcrQuery = collectorOcrResult?.queries[0] ?? buildLocalOcrSearchQuery(localOcrMatch);
       const ocrQuery = localOcrQuery || buildOcrSearchQuery(ocrText);
       if (!identifiedQuery && ocrQuery) setLastQuery(ocrQuery);
       const resultQuery = identifiedQuery || ocrQuery || lastQuery;
 
       const resolveStartedAt = Date.now();
-      const cards = await resolveMatches(identified, ocrText);
+      const cards = collectorOcrResult?.cards ?? await resolveMatches(identified, ocrText);
       if (!canContinueCapture()) return;
       timings.resolveMatchesMs = Date.now() - resolveStartedAt;
       cardsForDiagnostics = cards;
       const learningStartedAt = Date.now();
-      await logScanLearningEvent({
+      void logScanLearningEvent({
         scanSessionId: routeInstanceId.current,
         eventType: 'attempt',
         scanMode,
@@ -3258,6 +3304,13 @@ export default function ScanScreen() {
           binderId,
           source,
           pathname,
+          ...(collectorOcrResult ? { collectorOcr: {
+            language: collectorOcrResult.language,
+            queryCount: collectorOcrResult.queryCount,
+            partial: collectorOcrResult.partial,
+            reviewRequired: true,
+            finish: 'unresolved', condition: 'unresolved', grade: 'unresolved',
+          } } : {}),
           recognitionPipeline: {
             version: SCANNER_RECOGNITION_PIPELINE_VERSION,
             stages: [
@@ -3363,7 +3416,7 @@ export default function ScanScreen() {
         return;
       }
 
-      setScanMessage(cards.length === 1 ? 'Card found.' : `${cards.length} possible matches found.`);
+      setScanMessage(COLLECTOR_TEXT_SCAN_ENABLED ? 'Review the matching card.' : cards.length === 1 ? 'Card found.' : `${cards.length} possible matches found.`);
       await (cards.length === 1 ? stackrHaptics.analysisCompleted() : stackrHaptics.scannerAmbiguous()).catch(() => {});
       if (!canContinueCapture()) return;
       saveDiagnostics('candidates_returned');
@@ -3392,7 +3445,7 @@ export default function ScanScreen() {
       setScanMessage('Scan failed. Try again or search manually.');
       saveDiagnostics('failed', [message]);
       const errorCategory = classifyScannerErrorCategory(error);
-      await logScanLearningEvent({
+      void logScanLearningEvent({
         scanSessionId: routeInstanceId.current,
         eventType: 'attempt',
         scanMode,
@@ -3433,6 +3486,8 @@ export default function ScanScreen() {
         { text: isListingFlow ? 'Add manually' : 'Search manually', onPress: openManualSearch },
       ]);
     } finally {
+      catalogueController.abort();
+      if (catalogueLookupRef.current === catalogueController) catalogueLookupRef.current = null;
       captureInFlightRef.current = false;
       if (source === 'auto') lastAutoCaptureAt.current = Date.now();
     }
@@ -3462,6 +3517,8 @@ export default function ScanScreen() {
     scannerFeatureFlags,
     scannerThresholdSet.thresholds.recognition.localAutoConfirmConfidence,
     scannerThresholdSet.version,
+    recognitionFeatureFlags.stackrApiEnabled,
+    scanLanguage,
     setScannerState,
     stopAutoScanner,
     flow,
@@ -3469,6 +3526,7 @@ export default function ScanScreen() {
   ]);
 
   const setScanModePreference = useCallback((next: ScanMode) => {
+    if (captureInFlightRef.current) return;
     stopAutoScanner();
     applyFrameAssessment(null);
     applyLocalisationResult(null);
@@ -3868,7 +3926,7 @@ export default function ScanScreen() {
           </View>
 
           <View style={styles.topActions}>
-            {OWNER_PRIVATE_RECOGNITION_ENABLED && <TouchableOpacity
+            {!COLLECTOR_TEXT_SCAN_ENABLED && OWNER_PRIVATE_RECOGNITION_ENABLED && <TouchableOpacity
               onPress={() => router.replace('/scan/owner')}
               style={[styles.iconButton, compactCameraLayout && styles.iconButtonCompact]} hitSlop={12} accessibilityRole="button"
               accessibilityLabel="Private SigLIP recognition and capture dataset"
@@ -3885,8 +3943,8 @@ export default function ScanScreen() {
             </TouchableOpacity>
             <TouchableOpacity
               onPress={switchCamera}
-              disabled={!permissionGranted}
-              style={[styles.iconButton, compactCameraLayout && styles.iconButtonCompact, !permissionGranted && styles.disabledButton]}
+              disabled={!permissionGranted || captureBusy}
+              style={[styles.iconButton, compactCameraLayout && styles.iconButtonCompact, (!permissionGranted || captureBusy) && styles.disabledButton]}
               hitSlop={12}
               accessibilityRole="button"
               accessibilityLabel="Switch camera"
@@ -4069,6 +4127,27 @@ export default function ScanScreen() {
           compactCameraLayout && styles.bottomPanelCompact,
           { paddingBottom: Math.max(compactCameraLayout ? 14 : 18, insets.bottom + (compactCameraLayout ? 6 : 10)) },
         ]}>
+          {COLLECTOR_TEXT_SCAN_ENABLED ? (
+            <View style={{ marginBottom: 10 }}>
+              <Text style={{ color: '#DDD6FE', fontSize: 11, marginBottom: 6 }}>Card language</Text>
+              <View style={{ flexDirection: 'row', gap: 6 }}>
+                {COLLECTOR_SCAN_LANGUAGES.map((language) => (
+                  <TouchableOpacity
+                    key={language.code}
+                    disabled={captureBusy}
+                    onPress={() => { if (!captureInFlightRef.current) setScanLanguage(language.code); }}
+                    accessibilityRole="button"
+                    accessibilityLabel={`Scan ${language.label} cards`}
+                    accessibilityState={{ selected: scanLanguage === language.code, disabled: captureBusy }}
+                    style={{ flex: 1, minHeight: 44, alignItems: 'center', justifyContent: 'center', borderRadius: 9,
+                      backgroundColor: scanLanguage === language.code ? '#6D28D9' : 'rgba(255,255,255,0.1)', opacity: captureBusy ? 0.6 : 1 }}
+                  >
+                    <Text style={{ color: '#FFFFFF', fontSize: 12, fontWeight: '800' }}>{language.shortLabel}</Text>
+                  </TouchableOpacity>
+                ))}
+              </View>
+            </View>
+          ) : null}
           {isBinderPageScan ? (
             <View style={styles.layoutSelector}>
               <Text style={styles.layoutSelectorLabel}>Binder page layout</Text>
@@ -4099,10 +4178,11 @@ export default function ScanScreen() {
             <View style={styles.modeToggle}>
               <TouchableOpacity
                 onPress={() => setScanModePreference('auto')}
+                disabled={captureBusy}
                 activeOpacity={0.82}
                 style={[styles.modeSegment, scanMode === 'auto' && styles.modeSegmentActive]}
                 accessibilityRole="button"
-                accessibilityState={{ selected: scanMode === 'auto' }}
+                accessibilityState={{ selected: scanMode === 'auto', disabled: captureBusy }}
                 accessibilityLabel="Use auto scan"
               >
                 <Ionicons name="sparkles-outline" size={17} color={scanMode === 'auto' ? '#FFFFFF' : '#DDD6FE'} />
@@ -4117,10 +4197,11 @@ export default function ScanScreen() {
               </TouchableOpacity>
               <TouchableOpacity
                 onPress={() => setScanModePreference('manual')}
+                disabled={captureBusy}
                 activeOpacity={0.82}
                 style={[styles.modeSegment, scanMode === 'manual' && styles.modeSegmentActive]}
                 accessibilityRole="button"
-                accessibilityState={{ selected: scanMode === 'manual' }}
+                accessibilityState={{ selected: scanMode === 'manual', disabled: captureBusy }}
                 accessibilityLabel="Use manual capture"
               >
                 <Ionicons name="hand-left-outline" size={17} color={scanMode === 'manual' ? '#FFFFFF' : '#DDD6FE'} />

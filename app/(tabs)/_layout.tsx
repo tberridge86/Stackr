@@ -1,4 +1,4 @@
-import { CORE_COLLECTION_MODE, CORE_TAB_ROUTES } from '../../lib/appCapabilities';
+import { isTabRouteEnabled } from '../../lib/appCapabilities';
 import { StackrFunctionalIcon } from '../../components/StackrFunctionalIcon';
 import { Tabs } from 'expo-router';
 import React from 'react';
@@ -12,7 +12,7 @@ export default function TabLayout() {
   const { theme } = useTheme();
   return (
     <Tabs
-      initialRouteName="index"
+      initialRouteName="search"
       screenOptions={({ route }) => ({
         headerShown: false,
         tabBarStyle: { display: 'none' },
@@ -42,37 +42,37 @@ export default function TabLayout() {
         },
       })}
     >
-      <Tabs.Protected guard={!CORE_COLLECTION_MODE || CORE_TAB_ROUTES.includes("index")}>
-        <Tabs.Screen name="index" options={{ title: 'Home' }} />
+      <Tabs.Protected guard={isTabRouteEnabled("index")}>
+        <Tabs.Screen name="index" options={{ title: 'Collection overview', href: null }} />
       </Tabs.Protected>
-      <Tabs.Protected guard={!CORE_COLLECTION_MODE || CORE_TAB_ROUTES.includes("binder")}>
+      <Tabs.Protected guard={isTabRouteEnabled("binder")}>
         <Tabs.Screen name="binder" options={{ title: 'Binders' }} />
       </Tabs.Protected>
-      <Tabs.Protected guard={!CORE_COLLECTION_MODE || CORE_TAB_ROUTES.includes("scan-hub")}>
+      <Tabs.Protected guard={isTabRouteEnabled("scan-hub")}>
         <Tabs.Screen name="scan-hub" options={{ title: 'Scan', href: null }} />
       </Tabs.Protected>
-      <Tabs.Protected guard={!CORE_COLLECTION_MODE || CORE_TAB_ROUTES.includes("market")}>
+      <Tabs.Protected guard={isTabRouteEnabled("market")}>
         <Tabs.Screen name="market" options={{ title: 'Market' }} />
       </Tabs.Protected>
-      <Tabs.Protected guard={!CORE_COLLECTION_MODE || CORE_TAB_ROUTES.includes("search")}>
-        <Tabs.Screen name="search" options={{ title: 'Search' }} />
+      <Tabs.Protected guard={isTabRouteEnabled("search")}>
+        <Tabs.Screen name="search" options={{ title: 'Cards' }} />
       </Tabs.Protected>
-      <Tabs.Protected guard={!CORE_COLLECTION_MODE || CORE_TAB_ROUTES.includes("community/index")}>
+      <Tabs.Protected guard={isTabRouteEnabled("community/index")}>
         <Tabs.Screen name="community/index" options={{ title: 'Community', href: null }} />
       </Tabs.Protected>
-      <Tabs.Protected guard={!CORE_COLLECTION_MODE || CORE_TAB_ROUTES.includes("inventory")}>
+      <Tabs.Protected guard={isTabRouteEnabled("inventory")}>
         <Tabs.Screen name="inventory" options={{ title: 'Inventory' }} />
       </Tabs.Protected>
-      <Tabs.Protected guard={!CORE_COLLECTION_MODE || CORE_TAB_ROUTES.includes("profile")}>
+      <Tabs.Protected guard={isTabRouteEnabled("profile")}>
         <Tabs.Screen name="profile" options={{ href: null }} />
       </Tabs.Protected>
-      <Tabs.Protected guard={!CORE_COLLECTION_MODE || CORE_TAB_ROUTES.includes("trade")}>
+      <Tabs.Protected guard={isTabRouteEnabled("trade")}>
         <Tabs.Screen name="trade" options={{ href: null }} />
       </Tabs.Protected>
-      <Tabs.Protected guard={!CORE_COLLECTION_MODE || CORE_TAB_ROUTES.includes("explore")}>
+      <Tabs.Protected guard={isTabRouteEnabled("explore")}>
         <Tabs.Screen name="explore" options={{ href: null }} />
       </Tabs.Protected>
-      <Tabs.Protected guard={!CORE_COLLECTION_MODE || CORE_TAB_ROUTES.includes("pokedex")}>
+      <Tabs.Protected guard={isTabRouteEnabled("pokedex")}>
         <Tabs.Screen name="pokedex" options={{ href: null }} />
       </Tabs.Protected>
     </Tabs>

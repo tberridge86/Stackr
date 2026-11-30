@@ -24,7 +24,7 @@ export default function Index() {
   const currentSavedReadSessionRef = useRef(cachedReadSession);
   currentSavedReadSessionRef.current = cachedReadSession;
   const [savedBinderSessionKey, setSavedBinderSessionKey] = useState<string | null>(null);
-  const destination = CORE_COLLECTION_MODE ? '/(tabs)' : resolveStartupDestination({
+  const destination = CORE_COLLECTION_MODE ? '/(tabs)/search' : resolveStartupDestination({
     authLoading, authError, user,
     profileLoading: CORE_COLLECTION_MODE ? false : profileLoading,
     profileError: CORE_COLLECTION_MODE ? null : profileError,
