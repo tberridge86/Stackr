@@ -1,0 +1,166 @@
+{
+  "reviewed_at_utc": "2026-11-30T11:27:16.041597+00:00",
+  "reviewer": "new_scan_sources independent child agent",
+  "scope": "Read-only pre-inference review of external-photo evaluator, narrow tests, called preprocessing/policy/loading helpers, and staged94image labels/anonymous roster. No scanner inference or output inspection.",
+  "repository_head": "2ae01ec944a3acbfabc3a8b536d443d752bc1a5c",
+  "reviewed_source_sha256": {
+    "recognition-service/external-benchmark/evaluate.py": "85a67c00f739389748a485416bded9e5a466709ca6e87793d24a1923bae506ef",
+    "recognition-service/external-benchmark/test_evaluate.py": "37f1c739d213041cc3c131f46997f5d81fc56f6b6cb49676b3ad5acfd3659c75",
+    "recognition-service/app/cardcorpus.py": "29991dd0cdcb57ab7ac0e1647349f729e04aa1003f1d112e58a1bb2e39591695",
+    "recognition-service/full-benchmark/recognize.py": "5f9118fca57b4edf46933732babc763b550960e3f0e2974f30c01113932be079",
+    "recognition-service/app/owner_siglip.py": "dfeac6984bbaa0368b5c4fcb9f1d06b644359de9f41148445681a06068991042"
+  },
+  "decision": "No blocking defect for frozen94image run; amended protocol now independently verified to hash all reviewed called local source and preserve labels,roster,policies/model pins.",
+  "checks": [
+    {
+      "check": "4 evaluator unit tests",
+      "command": "python -m unittest discover -s recognition-service/external-benchmark -p test_evaluate.py -v",
+      "result": "passed4of4"
+    },
+    {
+      "check": "94 staged labels and anonymous roster against source-frozen cohort",
+      "result": "all exact identities, language, side, source hashes and source IDs agree;47fronts/47backs;39distinctprints"
+    },
+    {
+      "check": "All94 staged original payload SHA256 hashes",
+      "result": "all agree with frozen source hashes"
+    },
+    {
+      "check": "Label and filename isolation",
+      "result": "infer reads protocol plus{id,sha256}roster; hashes locate payloads; model receives prepared bytes only; source filenames/expected IDs/language labels never reach scan call; decode/transcode strips source metadata except applied EXIF orientation"
+    },
+    {
+      "check": "Denominators and negative controls",
+      "result": "caught processing errors remain rows and failures; front/back totals separate; missing/extra/duplicate predictions or changed hashes rejected"
+    },
+    {
+      "check": "Exact printing/language",
+      "result": "full canonical printId equality required; wrong-language IDs do not count; top5 does not substitute for top1; each back strong front identity is wrong"
+    },
+    {
+      "check": "Policy semantics",
+      "result": "Each response maps to existing code path. linked-print-review-v1 preserves baseline acceptance decision. text-review-rank-v2 derives from linked-print-evidence-v1, so it may inherit v1 strong suggestions; it is not semantically identical to review-only-v1."
+    },
+    {
+      "check": "Pinned model validation",
+      "result": "CardCorpus.load verifies pinned SHA256SUMS digest and all pipeline,index,model payloads before constructing scanner; CPU,allcatalogue and local fingerprints path observed"
+    },
+    {
+      "check": "Malformed hybrid row robustness probe",
+      "result": "Synthetic prediction carrying both error and a correct response counts processing_errors=1 and exact_first=1. Current infer path does not emit such hybrid rows."
+    },
+    {
+      "check": "Root independent back-label review",
+      "result": "Root independently inspected all47back thumbnails and agreed, as reported by root."
+    }
+  ],
+  "nonblocking_findings": [
+    {
+      "id": "EXT-REVIEW-1",
+      "title": "Scorer does not bind predictions to inference runtime receipt",
+      "impact": "An unrelated prediction file for the same image roster can be scored without verifying its claimed protocol/policy/runtime. Result hash records which file was scored but does not prove it came from this infer invocation.",
+      "condition_for_current_run": "Preserve and independently reconcile runtime.json protocol_sha256,runner_sha256,roster_sha256,policies,predictions_sha256 with frozen protocol/current source and actual predictions before reporting.",
+      "smallest_future_hardening": "Have score accept runtime receipt and reject any provenance/hash mismatch."
+    },
+    {
+      "id": "EXT-REVIEW-2",
+      "title": "One shared exception path marks all four policies failed",
+      "impact": "Failure while producing v2-only context or another later policy can discard already computed earlier policy outputs. Denominator remains intact, but failures cannot be interpreted as independent per-policy failure rates.",
+      "condition_for_current_run": "If processing_errors is zero, this issue has no observed effect. If nonzero, inspect error stage and report shared harness failures explicitly before comparing policy reliability.",
+      "smallest_future_hardening": "Isolate and retain policy-specific responses/errors if meaningful error cases arise; do not change frozen scanner policy to fit this cohort."
+    },
+    {
+      "id": "EXT-REVIEW-3",
+      "title": "Scorer accepts a malformed error-plus-success row",
+      "impact": "A row with both error and responses can count as a success and a processing error. Current infer assigns responses only after all policy calls finish and has no throwing operation after assignment within its try, so this is not expected from current runner.",
+      "smallest_future_hardening": "Reject rows that contain both error and responses, or force error rows to have no candidate success."
+    }
+  ],
+  "reproducibility_notes": [
+    "Hash evaluator, cardcorpus.py, full-benchmark/recognize.py and owner_siglip.py in protocol before inference.",
+    "Record installed upstream scanner source revision/lockfile in addition to package version; package version alone can identify multiple source states.",
+    "Capture Tesseract English traineddata digest as well as executable version if exact OCR replay matters.",
+    "Per-image seconds measures combined four-policy local CPU path, not individual policy latency or phone/end-to-end app latency.",
+    "No scanner code, policy threshold, labels or shared repository files changed by this reviewer."
+  ],
+  "artifacts": {
+    "labels_sha256": "f68dac0fa90567a1cfe5a91fc080e4f10e9af3c2021ce4d9919340f4a7732602",
+    "inference_roster_sha256": "ec551783ee03a0541a749acc2d0fa50320eb5fcf0238878e5d65a92486fa05e2",
+    "original_frozen_cohort_sha256": "8e638278731d551bdacb37357d0947082388bab74fc8d8253618bbe8b4f7bd5b"
+  },
+  "preflight_amendment_review": {
+    "reviewed_at_utc": "2026-11-30T11:28:16.072923+00:00",
+    "initial_protocol_sha256": "32227e9824c6cbb6c2c1c6eb30fa01b26d1f9e488332f1874406d1435a79ba70",
+    "initial_runner_sha256": "0ad670885566a331ed80a85ff987b6b120bc10c82245e4097a84b6129dea41a6",
+    "amended_protocol_sha256": "43cc069966c2d13647e0b3cb7bbf0d6163dc8df646fc738780dea9b4f2cae98d",
+    "amended_runner_sha256": "85a67c00f739389748a485416bded9e5a466709ca6e87793d24a1923bae506ef",
+    "verified_change": "Exactly removed import socket and replaced socket.if_nameindex enumeration with /proc/net/dev interface enumeration; reconstructed initial bytes hash matches preserved initial protocol. All scanner,preprocessing,labels,roster,policies and model/package pins unchanged.",
+    "initial_attempt_outcome": "Root reports host denied netlink before model load and any predictions. Reviewer verified check precedes output creation,model loading,and inference loop.",
+    "amendment_frozen_at_utc": "2026-11-30T11:27:07.812604+00:00",
+    "decision": "Amendment does not alter scanner or scoring semantics; nonblocking review unchanged."
+  },
+  "secondary_normalization_review": {
+    "reviewed_at_utc": "2026-11-30T11:33:12.935118+00:00",
+    "reviewer": "new_scan_sources independent child agent",
+    "decision": "Pass: every one of94 normalized PNGs equals the EXIF-oriented RGB original frame0 at original upright dimensions; source labels unchanged.",
+    "scope": "Secondary deterministic normalization arm only; raw MPO input-compatibility failures remain separate. Does not validate actual app/Ricoh image exports.",
+    "normalization_manifest_sha256": "29b6a30ae778e049e520608950b0df413345bd491f6d5461737c3a3404a4341d",
+    "normalizer_script_sha256": "343c31ec27bf3ad792804922f1dc97f49e336828fc211d931a04933be575d631",
+    "labels_sha256": "dad64735cf923c09d313d6bfc0987262008d2ad5d15fdf33104b1f4d26b639ec",
+    "roster_sha256": "f21fe0e604200acab6961c8500872dc670291c2964ef7d8fbe7ecfc4a9c58b96",
+    "original_labels_sha256": "f68dac0fa90567a1cfe5a91fc080e4f10e9af3c2021ce4d9919340f4a7732602",
+    "normalizer_pillow_version": "13.0.0",
+    "reviewer_pillow_version": "13.0.0",
+    "images": 94,
+    "label_side_counts": {
+      "back": 47,
+      "front": 47
+    },
+    "normalized_formats": {
+      "PNG": 94
+    },
+    "normalized_modes": {
+      "RGB": 94
+    },
+    "normalized_frame_counts": {
+      "1": 94
+    },
+    "normalized_orientation_counts": {
+      "None": 94
+    },
+    "normalized_sizes": {
+      "(3024, 4032)": 92,
+      "(1536, 2048)": 2
+    },
+    "all94_pixel_hashes_match_original_upright_primary": true,
+    "all94_original_and_normalized_file_hashes_match": true,
+    "all94_ids_and_exact_labels_unchanged": true,
+    "secondary_protocol_sha256": "edc8f82957938d7d8d8a6ef786f3f928180edc2fa4524eee6115e8bccfd944b9",
+    "original_container_summary": {
+      "images": 94,
+      "formats": {
+        "MPO": 94
+      },
+      "frame_counts": {
+        "2": 94
+      },
+      "primary_modes": {
+        "RGB": 94
+      },
+      "primary_orientation_counts": {
+        "6": 92,
+        "None": 2
+      },
+      "primary_sizes": {
+        "(4032, 3024)": 92,
+        "(1536, 2048)": 2
+      },
+      "frame_schemas": {
+        "((0, 'RGB', (4032, 3024), 6), (1, 'L', (2016, 1512), 6))": 92,
+        "((0, 'RGB', (1536, 2048), None), (1, 'L', (768, 1024), None))": 2
+      }
+    },
+    "raw_arm_outcome": "Root reported all94 raw inputs rejected before visual search by strict JPEG/PNG decoder; reviewer independently verified all94 source formats as MPO with2frames. Raw control errors are not successful back rejections.",
+    "review_timing": "Uniform secondary transformation was chosen after raw format failure and before visual-recognition outputs; per-file independent pixel verification completed after secondary inference launched. Labels and all94selection remained frozen; no scanner outputs consulted by this reviewer."
+  }
+}

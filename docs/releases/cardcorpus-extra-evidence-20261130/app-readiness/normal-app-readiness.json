@@ -1,0 +1,291 @@
+{
+  "observed_at_utc": "2026-11-30T11:23:39.816Z",
+  "source_revision": "665523719b1d637ec4c06fbcbfd209e565a4a01f",
+  "source_sha256_and_git_blobs": {
+    "eas.json": {
+      "bytes": 7368,
+      "sha256": "4e7f54699483e38b232b33121e50d9d3f5fa896cfbdfbb4848c9b93f278d709e",
+      "git_blob_sha": "88d08e26d5d4e9bb8fd697f5bb36ec31a125bd19",
+      "source_url": "https://github.com/tberridge86/Stackr/blob/665523719b1d637ec4c06fbcbfd209e565a4a01f/eas.json"
+    },
+    "app/scan/index.tsx": {
+      "bytes": 1358,
+      "sha256": "711cab5131021360e16df8953bddbb23d99d4ae6d73fb213dce8a28c8a7457db",
+      "git_blob_sha": "efb8fd804b849fb88c40fa542a2db21c13190810",
+      "source_url": "https://github.com/tberridge86/Stackr/blob/665523719b1d637ec4c06fbcbfd209e565a4a01f/app/scan/index.tsx"
+    },
+    "features/scan/ScanScreen.tsx": {
+      "bytes": 171439,
+      "sha256": "09973edcddbb57fc5ef287db906022485bd0650fd6e86d1690eafdd90eb900d9",
+      "git_blob_sha": "b0d17d351a46f64b13d169efe996ebc74afa9663",
+      "source_url": "https://github.com/tberridge86/Stackr/blob/665523719b1d637ec4c06fbcbfd209e565a4a01f/features/scan/ScanScreen.tsx"
+    },
+    "lib/config.ts": {
+      "bytes": 3080,
+      "sha256": "022aafb0429e707c04abaa3843e7cf8133ba0070cabcc4deac5f17c265a35fa6",
+      "git_blob_sha": "7cc985f08c6a24fa5396d971e8d9b1598a5cbc83",
+      "source_url": "https://github.com/tberridge86/Stackr/blob/665523719b1d637ec4c06fbcbfd209e565a4a01f/lib/config.ts"
+    },
+    "lib/localOcrCardMatcher.ts": {
+      "bytes": 21894,
+      "sha256": "71c9d47abb4950cb9798e4b0d97669c28fa47a5e43f973f9e1748915900e18cf",
+      "git_blob_sha": "03a90f7ae8a152376e0b35135382c060adf20d9f",
+      "source_url": "https://github.com/tberridge86/Stackr/blob/665523719b1d637ec4c06fbcbfd209e565a4a01f/lib/localOcrCardMatcher.ts"
+    },
+    "lib/onDeviceVisualMatcher.ts": {
+      "bytes": 7791,
+      "sha256": "7c01b1ddf7eb3723cf7e9a2bea6f76049b29b8c7a602361a04fe61526ae259b9",
+      "git_blob_sha": "0d5900f62d381a9b8bb5a5d3711cd5c2c3ab9304",
+      "source_url": "https://github.com/tberridge86/Stackr/blob/665523719b1d637ec4c06fbcbfd209e565a4a01f/lib/onDeviceVisualMatcher.ts"
+    },
+    "lib/recognition/featureFlags.ts": {
+      "bytes": 3641,
+      "sha256": "cc0d124d7d8ba0bef30cd1eb0457ed764d36b284b0e05b9d1538bba5edbf0c19",
+      "git_blob_sha": "a8922f8934af060ce75f200212c8626415f2de77",
+      "source_url": "https://github.com/tberridge86/Stackr/blob/665523719b1d637ec4c06fbcbfd209e565a4a01f/lib/recognition/featureFlags.ts"
+    },
+    "lib/recognition/orchestrator.ts": {
+      "bytes": 2140,
+      "sha256": "6531195de182a86efc220d089670c39b69454ca0157e2e49d7bd1b5b834265a8",
+      "git_blob_sha": "168d81ad1ee3ce688dffc977e20c7c0924549c84",
+      "source_url": "https://github.com/tberridge86/Stackr/blob/665523719b1d637ec4c06fbcbfd209e565a4a01f/lib/recognition/orchestrator.ts"
+    },
+    "lib/recognition/orchestratorCore.ts": {
+      "bytes": 16437,
+      "sha256": "fc4f2800b9c77e6f2920fada77397e71722080f64f5cd1e7f0addd36dd60a4ae",
+      "git_blob_sha": "0f154146b6a7fc8f3ffb503201bc8a193c15910a",
+      "source_url": "https://github.com/tberridge86/Stackr/blob/665523719b1d637ec4c06fbcbfd209e565a4a01f/lib/recognition/orchestratorCore.ts"
+    },
+    "lib/recognition/types.ts": {
+      "bytes": 8569,
+      "sha256": "8329ad5604447aa9491b9e039cde97e5a3c8c5c8bb5d76959d6dbff40b29592a",
+      "git_blob_sha": "2494d669f84960019bccb4868c420554ceebe719",
+      "source_url": "https://github.com/tberridge86/Stackr/blob/665523719b1d637ec4c06fbcbfd209e565a4a01f/lib/recognition/types.ts"
+    },
+    "lib/recognition/engines/legacyEngine.ts": {
+      "bytes": 6897,
+      "sha256": "267c9ccd6d532b5778c7ae9d590042fb82a91dd5eb44d4f3e0ef81d82678ad56",
+      "git_blob_sha": "4771a74b33be389c076e8594764c13d6cd0f451d",
+      "source_url": "https://github.com/tberridge86/Stackr/blob/665523719b1d637ec4c06fbcbfd209e565a4a01f/lib/recognition/engines/legacyEngine.ts"
+    },
+    "lib/recognition/engines/localOnDeviceV1.ts": {
+      "bytes": 7308,
+      "sha256": "71f4f72ab769ea5afc7ecf9eab82d3b1640dc79b1c7841c4c9dd0754f0921f49",
+      "git_blob_sha": "98cf859a8193b2112d5e1e677b61919b2bcd92db",
+      "source_url": "https://github.com/tberridge86/Stackr/blob/665523719b1d637ec4c06fbcbfd209e565a4a01f/lib/recognition/engines/localOnDeviceV1.ts"
+    },
+    "lib/recognition/engines/stackrApiV1.ts": {
+      "bytes": 9756,
+      "sha256": "da632bf60830b2a644c169d0c7f14b51d9fb655511017495f1977653fda2f101",
+      "git_blob_sha": "528d6e02b6669a140cf5e7c2e07e2dfeabd787b3",
+      "source_url": "https://github.com/tberridge86/Stackr/blob/665523719b1d637ec4c06fbcbfd209e565a4a01f/lib/recognition/engines/stackrApiV1.ts"
+    },
+    "lib/recognition/localOnDeviceInference.ts": {
+      "bytes": 20524,
+      "sha256": "d62732aa7ae205da1b1ac63a57e2354e92085e266d25b7895d5f0227ea1200b2",
+      "git_blob_sha": "cb05f399daae69852c38f34497ddc36cfb92bf6d",
+      "source_url": "https://github.com/tberridge86/Stackr/blob/665523719b1d637ec4c06fbcbfd209e565a4a01f/lib/recognition/localOnDeviceInference.ts"
+    },
+    "assets/models/card_identity/model-manifest.json": {
+      "bytes": 3349,
+      "sha256": "6eb1ae1464fb82cea15cc13b102eff013df65440bc616299d751d7500224277d",
+      "git_blob_sha": "ef5d03e5ca11e4a06cea60fcf9f2e0f318e47117",
+      "source_url": "https://github.com/tberridge86/Stackr/blob/665523719b1d637ec4c06fbcbfd209e565a4a01f/assets/models/card_identity/model-manifest.json"
+    },
+    "assets/catalogue/catalogue-manifest.json": {
+      "bytes": 2919,
+      "sha256": "2f34673b12b5d63aa2f791b902788528079a2b7652feabf1c894212b5e32a1e5",
+      "git_blob_sha": "3ddbd2cabea9e26709937a732ff61c098a3abc64",
+      "source_url": "https://github.com/tberridge86/Stackr/blob/665523719b1d637ec4c06fbcbfd209e565a4a01f/assets/catalogue/catalogue-manifest.json"
+    }
+  },
+  "runtime": {
+    "node": "v24.22.3",
+    "mechanism": "node:module stripTypeScriptTypes with vm.SourceTextModule",
+    "native_or_network_execution": false
+  },
+  "production_profile": {
+    "name": "production",
+    "channel": "production",
+    "resolved_recognition_flags": {
+      "localRecognitionEnabled": false,
+      "localRecognitionShadowMode": false,
+      "legacyCloudFallbackEnabled": false,
+      "scannerDiagnosticsEnabled": false,
+      "recognitionFeedbackEnabled": true,
+      "stackrApiEnabled": true,
+      "onDeviceEmbeddingEnabled": false,
+      "stackrRecognitionPrimary": false,
+      "imageFallbackEnabled": true,
+      "ximilarEmergencyFallback": false,
+      "scanFeedbackEnabled": true
+    }
+  },
+  "exact_source_probes": {
+    "production_orchestrator": {
+      "outcome": "rescan_required",
+      "error_code": "RECOGNITION_ENGINES_DISABLED",
+      "candidate_count": 0,
+      "engine_calls": {
+        "local": 0,
+        "stackrApi": 0,
+        "legacy": 0,
+        "apiIdentify": 0,
+        "dynamicImport": 0
+      }
+    },
+    "mock_positive_control": {
+      "outcome": "accepted",
+      "stackr_api_mock_calls": 1,
+      "scope": "In-memory test option only; no build/source setting changed, no real API call"
+    },
+    "packaged_model_readiness": {
+      "ready": false,
+      "blockers": [
+        "LOCAL_MODEL_BLOCKED",
+        "LOCAL_MODEL_MISSING",
+        "LOCAL_CATALOGUE_BLOCKED",
+        "LOCAL_CATALOGUE_MISSING"
+      ],
+      "local_inference_status": "blocked",
+      "local_inference_error": "LOCAL_MODEL_BLOCKED"
+    },
+    "actual_api_engine_with_packaged_manifests": {
+      "outcome": "rescan_required",
+      "error_code": "STACKR_API_EMBEDDING_UNAVAILABLE",
+      "network_client_calls": 0
+    },
+    "actual_legacy_engine": {
+      "outcome": "rescan_required",
+      "error_code": "LEGACY_SERVER_FALLBACK_REQUIRED",
+      "candidate_count": 0
+    }
+  },
+  "model_assets": {
+    "status": "blocked",
+    "approvedForMobileInference": false,
+    "modelFileExists": false,
+    "modelFileSha256": null
+  },
+  "catalogue_assets": {
+    "status": "blocked",
+    "approvedForInstall": false,
+    "embedding_count": 0,
+    "canonical_metadata_rows": 52
+  },
+  "separate_local_ocr_path": {
+    "enabled_by_source_default": true,
+    "strong_branch_present": true,
+    "strong_requires_independent_visual_confirmation": true,
+    "visual_confirmation_minimum_similarity": 0.55,
+    "separate_visual_flag_in_production_profile": null,
+    "separate_visual_flag_default_enabled": false,
+    "ambiguous_candidates_retained_for_non_inventory_flow": true,
+    "caveat": "Source capability only. Actual OCR text, installed catalogue, native visual model and build/remote environment were not exercised."
+  },
+  "cardcorpus_in_normal_scanner_sources": false,
+  "public_http_receipts": {
+    "public-api-probes.json": {
+      "sha256": "86b059bbdd7ebdfb136621b88f46d68a0a261277e777290a3abdb1e6e49fb928",
+      "observations": [
+        {
+          "observed_at_utc": "2026-11-30T11:12:16.674788+00:00",
+          "url": "https://api.stackrtcg.com/v1/catalog/manifest",
+          "status": 404,
+          "body_sha256": "68d2d5dc5b0e24a0b3560b151058c533f77ebafab2f1deb471ca473a7a043ba1",
+          "decoded_body": {
+            "error": {
+              "code": "downstream_404",
+              "message": "Application not found",
+              "requestId": "6b6855f1-d08a-4ac8-aa84-bbfdc989db57"
+            },
+            "meta": {
+              "apiVersion": "1",
+              "generatedAt": "2026-11-30T11:12:23.927Z"
+            }
+          }
+        },
+        {
+          "observed_at_utc": "2026-11-30T11:12:23.947215+00:00",
+          "url": "https://api.stackrtcg.com/v1/languages",
+          "status": 404,
+          "body_sha256": "6ed27d874ba62b3b950e1288a19593b2124162513fff348b775a77d2f61509c2",
+          "decoded_body": {
+            "error": {
+              "code": "downstream_404",
+              "message": "Application not found",
+              "requestId": "3f9e3ad2-1962-4b58-ae10-09da84319303"
+            },
+            "meta": {
+              "apiVersion": "1",
+              "generatedAt": "2026-11-30T11:12:29.720Z"
+            }
+          }
+        }
+      ],
+      "verification_scope": "Parent-collected public HTTP receipts read and summarized; child did not repeat live requests."
+    },
+    "availability-followup.json": {
+      "sha256": "72e73a0b6ff6dced1c8531f3ada981a0b3b81a52370bafdf058691355906525e",
+      "observations": [
+        {
+          "observed_at_utc": "2026-11-30T11:14:26.417609+00:00",
+          "url": "https://api.stackrtcg.com/v1/health",
+          "status": 200,
+          "body_sha256": "3ed77e58e5c62b126b31c2a7e82571e1b86bc900b0346b02550272aebf106c94",
+          "decoded_body": {
+            "data": {
+              "status": "ok",
+              "service": "stackr-api-gateway",
+              "apiVersion": "1"
+            },
+            "meta": {
+              "requestId": "99105f6f-72bf-4c21-92ed-d50c0adf73c7",
+              "apiVersion": "1",
+              "generatedAt": "2026-11-30T11:14:33.525Z"
+            }
+          }
+        },
+        {
+          "observed_at_utc": "2026-11-30T11:14:26.418945+00:00",
+          "url": "https://pocketvault-production.up.railway.app/health",
+          "status": 404,
+          "body_sha256": "39541e0915f596b1ac41c41bbbd3261295f6cdf9abe100516169acf0e12a078f",
+          "decoded_body": {
+            "status": "error",
+            "code": 404,
+            "message": "Application not found",
+            "request_id": "Lz9MjjDeTr22IgAmw9P4nw"
+          }
+        },
+        {
+          "observed_at_utc": "2026-11-30T11:14:26.419729+00:00",
+          "url": "https://api.stackrtcg.com/v1/catalog/manifest",
+          "status": 404,
+          "body_sha256": "7edf97de77d43e955e7400f7f021db261e4220feea4fd9f84afe32d99c7891b3",
+          "decoded_body": {
+            "error": {
+              "code": "downstream_404",
+              "message": "Application not found",
+              "requestId": "761234b7-b5fb-4b4f-9cd9-7eb163f0caa3"
+            },
+            "meta": {
+              "apiVersion": "1",
+              "generatedAt": "2026-11-30T11:14:34.049Z"
+            }
+          }
+        }
+      ],
+      "verification_scope": "Parent-collected public HTTP receipts read and summarized; child did not repeat live requests."
+    }
+  },
+  "limitations": [
+    "Current checked-in production profile is not evidence of the installed binary, OTA bundle or EAS remote environment values.",
+    "Mocks replace diagnostics/native engine imports in the routing probe; no images, native capture or backend inference were executed.",
+    "The actual local readiness and API engine blocked path used the exact main source and its real bundled manifests; HTTP client was a call-counting test boundary.",
+    "Local OCR/manual candidate paths remain in source; this does not establish their device accuracy or current cache availability.",
+    "A healthy gateway health route does not demonstrate healthy downstream catalogue/backend or scanner delivery.",
+    "The public probes establish endpoint failures at recorded times, not loss of database contents or the state of every StackR feature.",
+    "No source toggle, infrastructure change, policy activation or deployment occurred."
+  ]
+}

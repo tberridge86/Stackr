@@ -1,0 +1,1487 @@
+{
+  "generated_at_utc": "2026-11-30T11:15:11.818089+00:00",
+  "analysis": "Additional analysis of frozen archive decisions; no new inference or policy fitting",
+  "source_commit": "2ae01ec944a3acbfabc3a8b536d443d752bc1a5c",
+  "input_sha256": {
+    "scans.csv.gz": "374f3332fecc8076a3edae9473a163f6de43776d9cbb6e6a06d3821f5e4c3ee0",
+    "report.json": "58d20d22918cc284e4e7140e9f1d6679c89cd7547ecc4409835613a702b0e83a",
+    "verification.json": "b41ee177e31868700b33f7127dd6e64c6ff389a862288ea35c35910b612c801d"
+  },
+  "numpy_version": "2.3.5",
+  "policies": {
+    "baseline": "baseline",
+    "candidate": "linked-print-evidence-v1",
+    "review_only": "linked-print-review-v1"
+  },
+  "protected_mapped_fronts": {
+    "images": 2610,
+    "unique_image_hashes": 2609,
+    "exact_printings": 722,
+    "artwork_families": 264,
+    "source_side_conflict_images": 9,
+    "policies": {
+      "baseline": {
+        "first_exact": 2399,
+        "first_exact_pct": 91.91570881226053,
+        "in_first_five": 2556,
+        "in_first_five_pct": 97.93103448275862,
+        "print_balanced_first_pct": 89.62011072274638,
+        "strong_suggestions": 1076,
+        "strong_coverage_pct": 41.22605363984675,
+        "wrong_strong": 0,
+        "wrong_among_strong_pct": 0.0,
+        "strong_represented_families": 164,
+        "families_with_wrong_strong": 0,
+        "review_images": 1534,
+        "review_pct": 58.77394636015325,
+        "first_correct_among_review": 1323,
+        "first_correct_among_review_pct": 86.24511082138201,
+        "in_five_among_review": 1480,
+        "in_five_among_review_pct": 96.47979139504564,
+        "review_missing_from_five": 54,
+        "zero_error_reference_bounds": {
+          "image_iid_one_sided_95_upper_wrong_among_strong_pct": 0.27802656833903927,
+          "family_iid_one_sided_95_upper_family_with_any_wrong_strong_pct": 1.8100835987050632,
+          "interpretation": "Hypothetical independent, equal-probability Bernoulli sampling bounds only. Image independence is especially implausible for related artwork. The family bound is for a family containing any strong error, not per-image error. Neither bound is a deployment guarantee or corrects unknown source/model selection bias."
+        }
+      },
+      "candidate": {
+        "first_exact": 2504,
+        "first_exact_pct": 95.93869731800767,
+        "in_first_five": 2589,
+        "in_first_five_pct": 99.19540229885058,
+        "print_balanced_first_pct": 93.134810710988,
+        "strong_suggestions": 1496,
+        "strong_coverage_pct": 57.31800766283525,
+        "wrong_strong": 0,
+        "wrong_among_strong_pct": 0.0,
+        "strong_represented_families": 184,
+        "families_with_wrong_strong": 0,
+        "review_images": 1114,
+        "review_pct": 42.68199233716475,
+        "first_correct_among_review": 1008,
+        "first_correct_among_review_pct": 90.48473967684022,
+        "in_five_among_review": 1093,
+        "in_five_among_review_pct": 98.1149012567325,
+        "review_missing_from_five": 21,
+        "zero_error_reference_bounds": {
+          "image_iid_one_sided_95_upper_wrong_among_strong_pct": 0.20004911801402345,
+          "family_iid_one_sided_95_upper_family_with_any_wrong_strong_pct": 1.614933205056558,
+          "interpretation": "Hypothetical independent, equal-probability Bernoulli sampling bounds only. Image independence is especially implausible for related artwork. The family bound is for a family containing any strong error, not per-image error. Neither bound is a deployment guarantee or corrects unknown source/model selection bias."
+        }
+      },
+      "review_only": {
+        "first_exact": 2504,
+        "first_exact_pct": 95.93869731800767,
+        "in_first_five": 2589,
+        "in_first_five_pct": 99.19540229885058,
+        "print_balanced_first_pct": 93.134810710988,
+        "strong_suggestions": 1076,
+        "strong_coverage_pct": 41.22605363984675,
+        "wrong_strong": 0,
+        "wrong_among_strong_pct": 0.0,
+        "strong_represented_families": 164,
+        "families_with_wrong_strong": 0,
+        "review_images": 1534,
+        "review_pct": 58.77394636015325,
+        "first_correct_among_review": 1428,
+        "first_correct_among_review_pct": 93.08996088657105,
+        "in_five_among_review": 1513,
+        "in_five_among_review_pct": 98.63102998696219,
+        "review_missing_from_five": 21,
+        "zero_error_reference_bounds": {
+          "image_iid_one_sided_95_upper_wrong_among_strong_pct": 0.27802656833903927,
+          "family_iid_one_sided_95_upper_family_with_any_wrong_strong_pct": 1.8100835987050632,
+          "interpretation": "Hypothetical independent, equal-probability Bernoulli sampling bounds only. Image independence is especially implausible for related artwork. The family bound is for a family containing any strong error, not per-image error. Neither bound is a deployment guarantee or corrects unknown source/model selection bias."
+        }
+      }
+    },
+    "paired": {
+      "candidate": {
+        "first_gained": 105,
+        "first_lost": 0,
+        "first_delta_pp": 4.022988505747127,
+        "first_error_reduction_pct": 49.76303317535545,
+        "top_five_gained": 33,
+        "top_five_lost": 0,
+        "gain_distinct_image_hashes": 105,
+        "gain_printings": 52,
+        "gain_families": 48,
+        "loss_families": 0,
+        "gain_languages": {
+          "english": 101,
+          "japanese": 4
+        },
+        "largest_family_gain_count": 9,
+        "largest_five_families_gain_count": 35
+      },
+      "review_only": {
+        "first_gained": 105,
+        "first_lost": 0,
+        "first_delta_pp": 4.022988505747127,
+        "first_error_reduction_pct": 49.76303317535545,
+        "top_five_gained": 33,
+        "top_five_lost": 0,
+        "gain_distinct_image_hashes": 105,
+        "gain_printings": 52,
+        "gain_families": 48,
+        "loss_families": 0,
+        "gain_languages": {
+          "english": 101,
+          "japanese": 4
+        },
+        "largest_family_gain_count": 9,
+        "largest_five_families_gain_count": 35
+      }
+    }
+  },
+  "protected_by_language": {
+    "english": {
+      "images": 1355,
+      "unique_image_hashes": 1355,
+      "exact_printings": 412,
+      "artwork_families": 229,
+      "source_side_conflict_images": 4,
+      "policies": {
+        "baseline": {
+          "first_exact": 1171,
+          "first_exact_pct": 86.42066420664207,
+          "in_first_five": 1306,
+          "in_first_five_pct": 96.38376383763837,
+          "print_balanced_first_pct": 85.11592821719178,
+          "strong_suggestions": 63,
+          "strong_coverage_pct": 4.649446494464945,
+          "wrong_strong": 0,
+          "wrong_among_strong_pct": 0.0,
+          "strong_represented_families": 26,
+          "families_with_wrong_strong": 0,
+          "review_images": 1292,
+          "review_pct": 95.35055350553506,
+          "first_correct_among_review": 1108,
+          "first_correct_among_review_pct": 85.75851393188854,
+          "in_five_among_review": 1243,
+          "in_five_among_review_pct": 96.20743034055728,
+          "review_missing_from_five": 49,
+          "zero_error_reference_bounds": {
+            "image_iid_one_sided_95_upper_wrong_among_strong_pct": 4.643845148393823,
+            "family_iid_one_sided_95_upper_family_with_any_wrong_strong_pct": 10.883035576078482,
+            "interpretation": "Hypothetical independent, equal-probability Bernoulli sampling bounds only. Image independence is especially implausible for related artwork. The family bound is for a family containing any strong error, not per-image error. Neither bound is a deployment guarantee or corrects unknown source/model selection bias."
+          }
+        },
+        "candidate": {
+          "first_exact": 1272,
+          "first_exact_pct": 93.87453874538745,
+          "in_first_five": 1339,
+          "in_first_five_pct": 98.81918819188192,
+          "print_balanced_first_pct": 91.04436353829558,
+          "strong_suggestions": 478,
+          "strong_coverage_pct": 35.276752767527675,
+          "wrong_strong": 0,
+          "wrong_among_strong_pct": 0.0,
+          "strong_represented_families": 78,
+          "families_with_wrong_strong": 0,
+          "review_images": 877,
+          "review_pct": 64.72324723247233,
+          "first_correct_among_review": 794,
+          "first_correct_among_review_pct": 90.53591790193843,
+          "in_five_among_review": 861,
+          "in_five_among_review_pct": 98.17559863169897,
+          "review_missing_from_five": 16,
+          "zero_error_reference_bounds": {
+            "image_iid_one_sided_95_upper_wrong_among_strong_pct": 0.624762425495054,
+            "family_iid_one_sided_95_upper_family_with_any_wrong_strong_pct": 3.7678634200968473,
+            "interpretation": "Hypothetical independent, equal-probability Bernoulli sampling bounds only. Image independence is especially implausible for related artwork. The family bound is for a family containing any strong error, not per-image error. Neither bound is a deployment guarantee or corrects unknown source/model selection bias."
+          }
+        },
+        "review_only": {
+          "first_exact": 1272,
+          "first_exact_pct": 93.87453874538745,
+          "in_first_five": 1339,
+          "in_first_five_pct": 98.81918819188192,
+          "print_balanced_first_pct": 91.04436353829558,
+          "strong_suggestions": 63,
+          "strong_coverage_pct": 4.649446494464945,
+          "wrong_strong": 0,
+          "wrong_among_strong_pct": 0.0,
+          "strong_represented_families": 26,
+          "families_with_wrong_strong": 0,
+          "review_images": 1292,
+          "review_pct": 95.35055350553506,
+          "first_correct_among_review": 1209,
+          "first_correct_among_review_pct": 93.57585139318886,
+          "in_five_among_review": 1276,
+          "in_five_among_review_pct": 98.76160990712074,
+          "review_missing_from_five": 16,
+          "zero_error_reference_bounds": {
+            "image_iid_one_sided_95_upper_wrong_among_strong_pct": 4.643845148393823,
+            "family_iid_one_sided_95_upper_family_with_any_wrong_strong_pct": 10.883035576078482,
+            "interpretation": "Hypothetical independent, equal-probability Bernoulli sampling bounds only. Image independence is especially implausible for related artwork. The family bound is for a family containing any strong error, not per-image error. Neither bound is a deployment guarantee or corrects unknown source/model selection bias."
+          }
+        }
+      },
+      "paired": {
+        "candidate": {
+          "first_gained": 101,
+          "first_lost": 0,
+          "first_delta_pp": 7.453874538745388,
+          "first_error_reduction_pct": 54.891304347826086,
+          "top_five_gained": 33,
+          "top_five_lost": 0,
+          "gain_distinct_image_hashes": 101,
+          "gain_printings": 49,
+          "gain_families": 45,
+          "loss_families": 0,
+          "gain_languages": {
+            "english": 101
+          },
+          "largest_family_gain_count": 9,
+          "largest_five_families_gain_count": 35
+        },
+        "review_only": {
+          "first_gained": 101,
+          "first_lost": 0,
+          "first_delta_pp": 7.453874538745388,
+          "first_error_reduction_pct": 54.891304347826086,
+          "top_five_gained": 33,
+          "top_five_lost": 0,
+          "gain_distinct_image_hashes": 101,
+          "gain_printings": 49,
+          "gain_families": 45,
+          "loss_families": 0,
+          "gain_languages": {
+            "english": 101
+          },
+          "largest_family_gain_count": 9,
+          "largest_five_families_gain_count": 35
+        }
+      }
+    },
+    "french": {
+      "images": 1,
+      "unique_image_hashes": 1,
+      "exact_printings": 1,
+      "artwork_families": 1,
+      "source_side_conflict_images": 0,
+      "policies": {
+        "baseline": {
+          "first_exact": 0,
+          "first_exact_pct": 0.0,
+          "in_first_five": 1,
+          "in_first_five_pct": 100.0,
+          "print_balanced_first_pct": 0.0,
+          "strong_suggestions": 0,
+          "strong_coverage_pct": 0.0,
+          "wrong_strong": 0,
+          "wrong_among_strong_pct": null,
+          "strong_represented_families": 0,
+          "families_with_wrong_strong": 0,
+          "review_images": 1,
+          "review_pct": 100.0,
+          "first_correct_among_review": 0,
+          "first_correct_among_review_pct": 0.0,
+          "in_five_among_review": 1,
+          "in_five_among_review_pct": 100.0,
+          "review_missing_from_five": 0,
+          "zero_error_reference_bounds": {
+            "image_iid_one_sided_95_upper_wrong_among_strong_pct": null,
+            "family_iid_one_sided_95_upper_family_with_any_wrong_strong_pct": null,
+            "interpretation": "Hypothetical independent, equal-probability Bernoulli sampling bounds only. Image independence is especially implausible for related artwork. The family bound is for a family containing any strong error, not per-image error. Neither bound is a deployment guarantee or corrects unknown source/model selection bias."
+          }
+        },
+        "candidate": {
+          "first_exact": 0,
+          "first_exact_pct": 0.0,
+          "in_first_five": 1,
+          "in_first_five_pct": 100.0,
+          "print_balanced_first_pct": 0.0,
+          "strong_suggestions": 0,
+          "strong_coverage_pct": 0.0,
+          "wrong_strong": 0,
+          "wrong_among_strong_pct": null,
+          "strong_represented_families": 0,
+          "families_with_wrong_strong": 0,
+          "review_images": 1,
+          "review_pct": 100.0,
+          "first_correct_among_review": 0,
+          "first_correct_among_review_pct": 0.0,
+          "in_five_among_review": 1,
+          "in_five_among_review_pct": 100.0,
+          "review_missing_from_five": 0,
+          "zero_error_reference_bounds": {
+            "image_iid_one_sided_95_upper_wrong_among_strong_pct": null,
+            "family_iid_one_sided_95_upper_family_with_any_wrong_strong_pct": null,
+            "interpretation": "Hypothetical independent, equal-probability Bernoulli sampling bounds only. Image independence is especially implausible for related artwork. The family bound is for a family containing any strong error, not per-image error. Neither bound is a deployment guarantee or corrects unknown source/model selection bias."
+          }
+        },
+        "review_only": {
+          "first_exact": 0,
+          "first_exact_pct": 0.0,
+          "in_first_five": 1,
+          "in_first_five_pct": 100.0,
+          "print_balanced_first_pct": 0.0,
+          "strong_suggestions": 0,
+          "strong_coverage_pct": 0.0,
+          "wrong_strong": 0,
+          "wrong_among_strong_pct": null,
+          "strong_represented_families": 0,
+          "families_with_wrong_strong": 0,
+          "review_images": 1,
+          "review_pct": 100.0,
+          "first_correct_among_review": 0,
+          "first_correct_among_review_pct": 0.0,
+          "in_five_among_review": 1,
+          "in_five_among_review_pct": 100.0,
+          "review_missing_from_five": 0,
+          "zero_error_reference_bounds": {
+            "image_iid_one_sided_95_upper_wrong_among_strong_pct": null,
+            "family_iid_one_sided_95_upper_family_with_any_wrong_strong_pct": null,
+            "interpretation": "Hypothetical independent, equal-probability Bernoulli sampling bounds only. Image independence is especially implausible for related artwork. The family bound is for a family containing any strong error, not per-image error. Neither bound is a deployment guarantee or corrects unknown source/model selection bias."
+          }
+        }
+      },
+      "paired": {
+        "candidate": {
+          "first_gained": 0,
+          "first_lost": 0,
+          "first_delta_pp": 0.0,
+          "first_error_reduction_pct": 0.0,
+          "top_five_gained": 0,
+          "top_five_lost": 0,
+          "gain_distinct_image_hashes": 0,
+          "gain_printings": 0,
+          "gain_families": 0,
+          "loss_families": 0,
+          "gain_languages": {},
+          "largest_family_gain_count": 0,
+          "largest_five_families_gain_count": 0
+        },
+        "review_only": {
+          "first_gained": 0,
+          "first_lost": 0,
+          "first_delta_pp": 0.0,
+          "first_error_reduction_pct": 0.0,
+          "top_five_gained": 0,
+          "top_five_lost": 0,
+          "gain_distinct_image_hashes": 0,
+          "gain_printings": 0,
+          "gain_families": 0,
+          "loss_families": 0,
+          "gain_languages": {},
+          "largest_family_gain_count": 0,
+          "largest_five_families_gain_count": 0
+        }
+      }
+    },
+    "german": {
+      "images": 9,
+      "unique_image_hashes": 9,
+      "exact_printings": 6,
+      "artwork_families": 5,
+      "source_side_conflict_images": 0,
+      "policies": {
+        "baseline": {
+          "first_exact": 5,
+          "first_exact_pct": 55.55555555555556,
+          "in_first_five": 9,
+          "in_first_five_pct": 100.0,
+          "print_balanced_first_pct": 50.0,
+          "strong_suggestions": 0,
+          "strong_coverage_pct": 0.0,
+          "wrong_strong": 0,
+          "wrong_among_strong_pct": null,
+          "strong_represented_families": 0,
+          "families_with_wrong_strong": 0,
+          "review_images": 9,
+          "review_pct": 100.0,
+          "first_correct_among_review": 5,
+          "first_correct_among_review_pct": 55.55555555555556,
+          "in_five_among_review": 9,
+          "in_five_among_review_pct": 100.0,
+          "review_missing_from_five": 0,
+          "zero_error_reference_bounds": {
+            "image_iid_one_sided_95_upper_wrong_among_strong_pct": null,
+            "family_iid_one_sided_95_upper_family_with_any_wrong_strong_pct": null,
+            "interpretation": "Hypothetical independent, equal-probability Bernoulli sampling bounds only. Image independence is especially implausible for related artwork. The family bound is for a family containing any strong error, not per-image error. Neither bound is a deployment guarantee or corrects unknown source/model selection bias."
+          }
+        },
+        "candidate": {
+          "first_exact": 5,
+          "first_exact_pct": 55.55555555555556,
+          "in_first_five": 9,
+          "in_first_five_pct": 100.0,
+          "print_balanced_first_pct": 50.0,
+          "strong_suggestions": 5,
+          "strong_coverage_pct": 55.55555555555556,
+          "wrong_strong": 0,
+          "wrong_among_strong_pct": 0.0,
+          "strong_represented_families": 2,
+          "families_with_wrong_strong": 0,
+          "review_images": 4,
+          "review_pct": 44.44444444444444,
+          "first_correct_among_review": 0,
+          "first_correct_among_review_pct": 0.0,
+          "in_five_among_review": 4,
+          "in_five_among_review_pct": 100.0,
+          "review_missing_from_five": 0,
+          "zero_error_reference_bounds": {
+            "image_iid_one_sided_95_upper_wrong_among_strong_pct": 45.071972834694115,
+            "family_iid_one_sided_95_upper_family_with_any_wrong_strong_pct": 77.63932022500211,
+            "interpretation": "Hypothetical independent, equal-probability Bernoulli sampling bounds only. Image independence is especially implausible for related artwork. The family bound is for a family containing any strong error, not per-image error. Neither bound is a deployment guarantee or corrects unknown source/model selection bias."
+          }
+        },
+        "review_only": {
+          "first_exact": 5,
+          "first_exact_pct": 55.55555555555556,
+          "in_first_five": 9,
+          "in_first_five_pct": 100.0,
+          "print_balanced_first_pct": 50.0,
+          "strong_suggestions": 0,
+          "strong_coverage_pct": 0.0,
+          "wrong_strong": 0,
+          "wrong_among_strong_pct": null,
+          "strong_represented_families": 0,
+          "families_with_wrong_strong": 0,
+          "review_images": 9,
+          "review_pct": 100.0,
+          "first_correct_among_review": 5,
+          "first_correct_among_review_pct": 55.55555555555556,
+          "in_five_among_review": 9,
+          "in_five_among_review_pct": 100.0,
+          "review_missing_from_five": 0,
+          "zero_error_reference_bounds": {
+            "image_iid_one_sided_95_upper_wrong_among_strong_pct": null,
+            "family_iid_one_sided_95_upper_family_with_any_wrong_strong_pct": null,
+            "interpretation": "Hypothetical independent, equal-probability Bernoulli sampling bounds only. Image independence is especially implausible for related artwork. The family bound is for a family containing any strong error, not per-image error. Neither bound is a deployment guarantee or corrects unknown source/model selection bias."
+          }
+        }
+      },
+      "paired": {
+        "candidate": {
+          "first_gained": 0,
+          "first_lost": 0,
+          "first_delta_pp": 0.0,
+          "first_error_reduction_pct": 0.0,
+          "top_five_gained": 0,
+          "top_five_lost": 0,
+          "gain_distinct_image_hashes": 0,
+          "gain_printings": 0,
+          "gain_families": 0,
+          "loss_families": 0,
+          "gain_languages": {},
+          "largest_family_gain_count": 0,
+          "largest_five_families_gain_count": 0
+        },
+        "review_only": {
+          "first_gained": 0,
+          "first_lost": 0,
+          "first_delta_pp": 0.0,
+          "first_error_reduction_pct": 0.0,
+          "top_five_gained": 0,
+          "top_five_lost": 0,
+          "gain_distinct_image_hashes": 0,
+          "gain_printings": 0,
+          "gain_families": 0,
+          "loss_families": 0,
+          "gain_languages": {},
+          "largest_family_gain_count": 0,
+          "largest_five_families_gain_count": 0
+        }
+      }
+    },
+    "japanese": {
+      "images": 1229,
+      "unique_image_hashes": 1228,
+      "exact_printings": 289,
+      "artwork_families": 172,
+      "source_side_conflict_images": 5,
+      "policies": {
+        "baseline": {
+          "first_exact": 1208,
+          "first_exact_pct": 98.29129373474369,
+          "in_first_five": 1224,
+          "in_first_five_pct": 99.59316517493897,
+          "print_balanced_first_pct": 97.01715403577809,
+          "strong_suggestions": 1000,
+          "strong_coverage_pct": 81.36696501220504,
+          "wrong_strong": 0,
+          "wrong_among_strong_pct": 0.0,
+          "strong_represented_families": 149,
+          "families_with_wrong_strong": 0,
+          "review_images": 229,
+          "review_pct": 18.633034987794954,
+          "first_correct_among_review": 208,
+          "first_correct_among_review_pct": 90.82969432314411,
+          "in_five_among_review": 224,
+          "in_five_among_review_pct": 97.81659388646288,
+          "review_missing_from_five": 5,
+          "zero_error_reference_bounds": {
+            "image_iid_one_sided_95_upper_wrong_among_strong_pct": 0.2991249545095296,
+            "family_iid_one_sided_95_upper_family_with_any_wrong_strong_pct": 1.9904816220685084,
+            "interpretation": "Hypothetical independent, equal-probability Bernoulli sampling bounds only. Image independence is especially implausible for related artwork. The family bound is for a family containing any strong error, not per-image error. Neither bound is a deployment guarantee or corrects unknown source/model selection bias."
+          }
+        },
+        "candidate": {
+          "first_exact": 1212,
+          "first_exact_pct": 98.61676159479251,
+          "in_first_five": 1224,
+          "in_first_five_pct": 99.59316517493897,
+          "print_balanced_first_pct": 97.34621299500192,
+          "strong_suggestions": 1000,
+          "strong_coverage_pct": 81.36696501220504,
+          "wrong_strong": 0,
+          "wrong_among_strong_pct": 0.0,
+          "strong_represented_families": 149,
+          "families_with_wrong_strong": 0,
+          "review_images": 229,
+          "review_pct": 18.633034987794954,
+          "first_correct_among_review": 212,
+          "first_correct_among_review_pct": 92.5764192139738,
+          "in_five_among_review": 224,
+          "in_five_among_review_pct": 97.81659388646288,
+          "review_missing_from_five": 5,
+          "zero_error_reference_bounds": {
+            "image_iid_one_sided_95_upper_wrong_among_strong_pct": 0.2991249545095296,
+            "family_iid_one_sided_95_upper_family_with_any_wrong_strong_pct": 1.9904816220685084,
+            "interpretation": "Hypothetical independent, equal-probability Bernoulli sampling bounds only. Image independence is especially implausible for related artwork. The family bound is for a family containing any strong error, not per-image error. Neither bound is a deployment guarantee or corrects unknown source/model selection bias."
+          }
+        },
+        "review_only": {
+          "first_exact": 1212,
+          "first_exact_pct": 98.61676159479251,
+          "in_first_five": 1224,
+          "in_first_five_pct": 99.59316517493897,
+          "print_balanced_first_pct": 97.34621299500192,
+          "strong_suggestions": 1000,
+          "strong_coverage_pct": 81.36696501220504,
+          "wrong_strong": 0,
+          "wrong_among_strong_pct": 0.0,
+          "strong_represented_families": 149,
+          "families_with_wrong_strong": 0,
+          "review_images": 229,
+          "review_pct": 18.633034987794954,
+          "first_correct_among_review": 212,
+          "first_correct_among_review_pct": 92.5764192139738,
+          "in_five_among_review": 224,
+          "in_five_among_review_pct": 97.81659388646288,
+          "review_missing_from_five": 5,
+          "zero_error_reference_bounds": {
+            "image_iid_one_sided_95_upper_wrong_among_strong_pct": 0.2991249545095296,
+            "family_iid_one_sided_95_upper_family_with_any_wrong_strong_pct": 1.9904816220685084,
+            "interpretation": "Hypothetical independent, equal-probability Bernoulli sampling bounds only. Image independence is especially implausible for related artwork. The family bound is for a family containing any strong error, not per-image error. Neither bound is a deployment guarantee or corrects unknown source/model selection bias."
+          }
+        }
+      },
+      "paired": {
+        "candidate": {
+          "first_gained": 4,
+          "first_lost": 0,
+          "first_delta_pp": 0.32546786004882017,
+          "first_error_reduction_pct": 19.047619047619047,
+          "top_five_gained": 0,
+          "top_five_lost": 0,
+          "gain_distinct_image_hashes": 4,
+          "gain_printings": 3,
+          "gain_families": 3,
+          "loss_families": 0,
+          "gain_languages": {
+            "japanese": 4
+          },
+          "largest_family_gain_count": 2,
+          "largest_five_families_gain_count": 4
+        },
+        "review_only": {
+          "first_gained": 4,
+          "first_lost": 0,
+          "first_delta_pp": 0.32546786004882017,
+          "first_error_reduction_pct": 19.047619047619047,
+          "top_five_gained": 0,
+          "top_five_lost": 0,
+          "gain_distinct_image_hashes": 4,
+          "gain_printings": 3,
+          "gain_families": 3,
+          "loss_families": 0,
+          "gain_languages": {
+            "japanese": 4
+          },
+          "largest_family_gain_count": 2,
+          "largest_five_families_gain_count": 4
+        }
+      }
+    },
+    "korean": {
+      "images": 5,
+      "unique_image_hashes": 5,
+      "exact_printings": 5,
+      "artwork_families": 4,
+      "source_side_conflict_images": 0,
+      "policies": {
+        "baseline": {
+          "first_exact": 4,
+          "first_exact_pct": 80.0,
+          "in_first_five": 5,
+          "in_first_five_pct": 100.0,
+          "print_balanced_first_pct": 80.0,
+          "strong_suggestions": 2,
+          "strong_coverage_pct": 40.0,
+          "wrong_strong": 0,
+          "wrong_among_strong_pct": 0.0,
+          "strong_represented_families": 2,
+          "families_with_wrong_strong": 0,
+          "review_images": 3,
+          "review_pct": 60.0,
+          "first_correct_among_review": 2,
+          "first_correct_among_review_pct": 66.66666666666667,
+          "in_five_among_review": 3,
+          "in_five_among_review_pct": 100.0,
+          "review_missing_from_five": 0,
+          "zero_error_reference_bounds": {
+            "image_iid_one_sided_95_upper_wrong_among_strong_pct": 77.63932022500211,
+            "family_iid_one_sided_95_upper_family_with_any_wrong_strong_pct": 77.63932022500211,
+            "interpretation": "Hypothetical independent, equal-probability Bernoulli sampling bounds only. Image independence is especially implausible for related artwork. The family bound is for a family containing any strong error, not per-image error. Neither bound is a deployment guarantee or corrects unknown source/model selection bias."
+          }
+        },
+        "candidate": {
+          "first_exact": 4,
+          "first_exact_pct": 80.0,
+          "in_first_five": 5,
+          "in_first_five_pct": 100.0,
+          "print_balanced_first_pct": 80.0,
+          "strong_suggestions": 2,
+          "strong_coverage_pct": 40.0,
+          "wrong_strong": 0,
+          "wrong_among_strong_pct": 0.0,
+          "strong_represented_families": 2,
+          "families_with_wrong_strong": 0,
+          "review_images": 3,
+          "review_pct": 60.0,
+          "first_correct_among_review": 2,
+          "first_correct_among_review_pct": 66.66666666666667,
+          "in_five_among_review": 3,
+          "in_five_among_review_pct": 100.0,
+          "review_missing_from_five": 0,
+          "zero_error_reference_bounds": {
+            "image_iid_one_sided_95_upper_wrong_among_strong_pct": 77.63932022500211,
+            "family_iid_one_sided_95_upper_family_with_any_wrong_strong_pct": 77.63932022500211,
+            "interpretation": "Hypothetical independent, equal-probability Bernoulli sampling bounds only. Image independence is especially implausible for related artwork. The family bound is for a family containing any strong error, not per-image error. Neither bound is a deployment guarantee or corrects unknown source/model selection bias."
+          }
+        },
+        "review_only": {
+          "first_exact": 4,
+          "first_exact_pct": 80.0,
+          "in_first_five": 5,
+          "in_first_five_pct": 100.0,
+          "print_balanced_first_pct": 80.0,
+          "strong_suggestions": 2,
+          "strong_coverage_pct": 40.0,
+          "wrong_strong": 0,
+          "wrong_among_strong_pct": 0.0,
+          "strong_represented_families": 2,
+          "families_with_wrong_strong": 0,
+          "review_images": 3,
+          "review_pct": 60.0,
+          "first_correct_among_review": 2,
+          "first_correct_among_review_pct": 66.66666666666667,
+          "in_five_among_review": 3,
+          "in_five_among_review_pct": 100.0,
+          "review_missing_from_five": 0,
+          "zero_error_reference_bounds": {
+            "image_iid_one_sided_95_upper_wrong_among_strong_pct": 77.63932022500211,
+            "family_iid_one_sided_95_upper_family_with_any_wrong_strong_pct": 77.63932022500211,
+            "interpretation": "Hypothetical independent, equal-probability Bernoulli sampling bounds only. Image independence is especially implausible for related artwork. The family bound is for a family containing any strong error, not per-image error. Neither bound is a deployment guarantee or corrects unknown source/model selection bias."
+          }
+        }
+      },
+      "paired": {
+        "candidate": {
+          "first_gained": 0,
+          "first_lost": 0,
+          "first_delta_pp": 0.0,
+          "first_error_reduction_pct": 0.0,
+          "top_five_gained": 0,
+          "top_five_lost": 0,
+          "gain_distinct_image_hashes": 0,
+          "gain_printings": 0,
+          "gain_families": 0,
+          "loss_families": 0,
+          "gain_languages": {},
+          "largest_family_gain_count": 0,
+          "largest_five_families_gain_count": 0
+        },
+        "review_only": {
+          "first_gained": 0,
+          "first_lost": 0,
+          "first_delta_pp": 0.0,
+          "first_error_reduction_pct": 0.0,
+          "top_five_gained": 0,
+          "top_five_lost": 0,
+          "gain_distinct_image_hashes": 0,
+          "gain_printings": 0,
+          "gain_families": 0,
+          "loss_families": 0,
+          "gain_languages": {},
+          "largest_family_gain_count": 0,
+          "largest_five_families_gain_count": 0
+        }
+      }
+    },
+    "zh-hans": {
+      "images": 11,
+      "unique_image_hashes": 11,
+      "exact_printings": 9,
+      "artwork_families": 9,
+      "source_side_conflict_images": 0,
+      "policies": {
+        "baseline": {
+          "first_exact": 11,
+          "first_exact_pct": 100.0,
+          "in_first_five": 11,
+          "in_first_five_pct": 100.0,
+          "print_balanced_first_pct": 100.0,
+          "strong_suggestions": 11,
+          "strong_coverage_pct": 100.0,
+          "wrong_strong": 0,
+          "wrong_among_strong_pct": 0.0,
+          "strong_represented_families": 9,
+          "families_with_wrong_strong": 0,
+          "review_images": 0,
+          "review_pct": 0.0,
+          "first_correct_among_review": 0,
+          "first_correct_among_review_pct": null,
+          "in_five_among_review": 0,
+          "in_five_among_review_pct": null,
+          "review_missing_from_five": 0,
+          "zero_error_reference_bounds": {
+            "image_iid_one_sided_95_upper_wrong_among_strong_pct": 23.840419038085265,
+            "family_iid_one_sided_95_upper_family_with_any_wrong_strong_pct": 28.312883556311352,
+            "interpretation": "Hypothetical independent, equal-probability Bernoulli sampling bounds only. Image independence is especially implausible for related artwork. The family bound is for a family containing any strong error, not per-image error. Neither bound is a deployment guarantee or corrects unknown source/model selection bias."
+          }
+        },
+        "candidate": {
+          "first_exact": 11,
+          "first_exact_pct": 100.0,
+          "in_first_five": 11,
+          "in_first_five_pct": 100.0,
+          "print_balanced_first_pct": 100.0,
+          "strong_suggestions": 11,
+          "strong_coverage_pct": 100.0,
+          "wrong_strong": 0,
+          "wrong_among_strong_pct": 0.0,
+          "strong_represented_families": 9,
+          "families_with_wrong_strong": 0,
+          "review_images": 0,
+          "review_pct": 0.0,
+          "first_correct_among_review": 0,
+          "first_correct_among_review_pct": null,
+          "in_five_among_review": 0,
+          "in_five_among_review_pct": null,
+          "review_missing_from_five": 0,
+          "zero_error_reference_bounds": {
+            "image_iid_one_sided_95_upper_wrong_among_strong_pct": 23.840419038085265,
+            "family_iid_one_sided_95_upper_family_with_any_wrong_strong_pct": 28.312883556311352,
+            "interpretation": "Hypothetical independent, equal-probability Bernoulli sampling bounds only. Image independence is especially implausible for related artwork. The family bound is for a family containing any strong error, not per-image error. Neither bound is a deployment guarantee or corrects unknown source/model selection bias."
+          }
+        },
+        "review_only": {
+          "first_exact": 11,
+          "first_exact_pct": 100.0,
+          "in_first_five": 11,
+          "in_first_five_pct": 100.0,
+          "print_balanced_first_pct": 100.0,
+          "strong_suggestions": 11,
+          "strong_coverage_pct": 100.0,
+          "wrong_strong": 0,
+          "wrong_among_strong_pct": 0.0,
+          "strong_represented_families": 9,
+          "families_with_wrong_strong": 0,
+          "review_images": 0,
+          "review_pct": 0.0,
+          "first_correct_among_review": 0,
+          "first_correct_among_review_pct": null,
+          "in_five_among_review": 0,
+          "in_five_among_review_pct": null,
+          "review_missing_from_five": 0,
+          "zero_error_reference_bounds": {
+            "image_iid_one_sided_95_upper_wrong_among_strong_pct": 23.840419038085265,
+            "family_iid_one_sided_95_upper_family_with_any_wrong_strong_pct": 28.312883556311352,
+            "interpretation": "Hypothetical independent, equal-probability Bernoulli sampling bounds only. Image independence is especially implausible for related artwork. The family bound is for a family containing any strong error, not per-image error. Neither bound is a deployment guarantee or corrects unknown source/model selection bias."
+          }
+        }
+      },
+      "paired": {
+        "candidate": {
+          "first_gained": 0,
+          "first_lost": 0,
+          "first_delta_pp": 0.0,
+          "first_error_reduction_pct": null,
+          "top_five_gained": 0,
+          "top_five_lost": 0,
+          "gain_distinct_image_hashes": 0,
+          "gain_printings": 0,
+          "gain_families": 0,
+          "loss_families": 0,
+          "gain_languages": {},
+          "largest_family_gain_count": 0,
+          "largest_five_families_gain_count": 0
+        },
+        "review_only": {
+          "first_gained": 0,
+          "first_lost": 0,
+          "first_delta_pp": 0.0,
+          "first_error_reduction_pct": null,
+          "top_five_gained": 0,
+          "top_five_lost": 0,
+          "gain_distinct_image_hashes": 0,
+          "gain_printings": 0,
+          "gain_families": 0,
+          "loss_families": 0,
+          "gain_languages": {},
+          "largest_family_gain_count": 0,
+          "largest_five_families_gain_count": 0
+        }
+      }
+    }
+  },
+  "family_bootstrap": {
+    "all": {
+      "clusters": 264,
+      "repetitions": 20000,
+      "seed": 20261130,
+      "policy_intervals": {
+        "baseline": {
+          "first_exact_pct": [
+            89.83593569827642,
+            93.64798768650358
+          ],
+          "in_first_five_pct": [
+            96.90551132933207,
+            98.75533462744818
+          ],
+          "strong_coverage_pct": [
+            35.57071740518687,
+            46.92518773944834
+          ],
+          "print_balanced_first_pct": [
+            87.61902757685604,
+            91.5696577177232
+          ]
+        },
+        "candidate": {
+          "first_exact_pct": [
+            94.61134679367093,
+            97.08030496345168
+          ],
+          "in_first_five_pct": [
+            98.72408105027995,
+            99.59920642245645
+          ],
+          "strong_coverage_pct": [
+            48.705642742202265,
+            65.16763401956842
+          ],
+          "print_balanced_first_pct": [
+            91.32252971369135,
+            94.89569271474224
+          ]
+        },
+        "review_only": {
+          "first_exact_pct": [
+            94.61134679367093,
+            97.08030496345168
+          ],
+          "in_first_five_pct": [
+            98.72408105027995,
+            99.59920642245645
+          ],
+          "strong_coverage_pct": [
+            35.57071740518687,
+            46.92518773944834
+          ],
+          "print_balanced_first_pct": [
+            91.32252971369135,
+            94.89569271474224
+          ]
+        }
+      },
+      "paired_delta_intervals_pp": {
+        "candidate": {
+          "first_exact_pct": [
+            2.8473667097160753,
+            5.415308702787975
+          ],
+          "in_first_five_pct": [
+            0.5895341891944327,
+            2.186891411284389
+          ],
+          "strong_coverage_pct": [
+            10.373097361470748,
+            22.235083825564164
+          ],
+          "print_balanced_first_pct": [
+            2.476629367630126,
+            4.677275985994715
+          ]
+        },
+        "review_only": {
+          "first_exact_pct": [
+            2.8473667097160753,
+            5.415308702787975
+          ],
+          "in_first_five_pct": [
+            0.5895341891944327,
+            2.186891411284389
+          ],
+          "strong_coverage_pct": [
+            0.0,
+            0.0
+          ],
+          "print_balanced_first_pct": [
+            2.476629367630126,
+            4.677275985994715
+          ]
+        }
+      }
+    },
+    "english": {
+      "clusters": 229,
+      "repetitions": 20000,
+      "seed": 20261131,
+      "policy_intervals": {
+        "baseline": {
+          "first_exact_pct": [
+            83.24990183246074,
+            89.1911950386215
+          ],
+          "in_first_five_pct": [
+            94.53716853074009,
+            97.9049364851011
+          ],
+          "strong_coverage_pct": [
+            2.2263409532840903,
+            7.853869801384566
+          ],
+          "print_balanced_first_pct": [
+            82.24115328206122,
+            87.93003059247255
+          ]
+        },
+        "candidate": {
+          "first_exact_pct": [
+            91.92936334387231,
+            95.570098005238
+          ],
+          "in_first_five_pct": [
+            98.06762420507714,
+            99.47487363966975
+          ],
+          "strong_coverage_pct": [
+            24.140503466766184,
+            46.553285355407276
+          ],
+          "print_balanced_first_pct": [
+            88.49627775003248,
+            93.51941348518363
+          ]
+        },
+        "review_only": {
+          "first_exact_pct": [
+            91.92936334387231,
+            95.570098005238
+          ],
+          "in_first_five_pct": [
+            98.06762420507714,
+            99.47487363966975
+          ],
+          "strong_coverage_pct": [
+            2.2263409532840903,
+            7.853869801384566
+          ],
+          "print_balanced_first_pct": [
+            88.49627775003248,
+            93.51941348518363
+          ]
+        }
+      },
+      "paired_delta_intervals_pp": {
+        "candidate": {
+          "first_exact_pct": [
+            5.182063404096486,
+            9.969330989532262
+          ],
+          "in_first_five_pct": [
+            1.1119936457505872,
+            4.156488805791255
+          ],
+          "strong_coverage_pct": [
+            19.270351162602577,
+            42.42960561878735
+          ],
+          "print_balanced_first_pct": [
+            4.08256134860139,
+            7.930470417682957
+          ]
+        },
+        "review_only": {
+          "first_exact_pct": [
+            5.182063404096486,
+            9.969330989532262
+          ],
+          "in_first_five_pct": [
+            1.1119936457505872,
+            4.156488805791255
+          ],
+          "strong_coverage_pct": [
+            0.0,
+            0.0
+          ],
+          "print_balanced_first_pct": [
+            4.08256134860139,
+            7.930470417682957
+          ]
+        }
+      }
+    },
+    "japanese": {
+      "clusters": 172,
+      "repetitions": 20000,
+      "seed": 20261132,
+      "policy_intervals": {
+        "baseline": {
+          "first_exact_pct": [
+            97.04761904761905,
+            99.18435039719128
+          ],
+          "in_first_five_pct": [
+            99.15413136267064,
+            99.9151103565365
+          ],
+          "strong_coverage_pct": [
+            75.44405993518042,
+            86.2843033711877
+          ],
+          "print_balanced_first_pct": [
+            95.15787412666216,
+            98.63590623733187
+          ]
+        },
+        "candidate": {
+          "first_exact_pct": [
+            97.5416852574159,
+            99.3775979714154
+          ],
+          "in_first_five_pct": [
+            99.15413136267064,
+            99.9151103565365
+          ],
+          "strong_coverage_pct": [
+            75.44405993518042,
+            86.2843033711877
+          ],
+          "print_balanced_first_pct": [
+            95.61957223567393,
+            98.83594013493524
+          ]
+        },
+        "review_only": {
+          "first_exact_pct": [
+            97.5416852574159,
+            99.3775979714154
+          ],
+          "in_first_five_pct": [
+            99.15413136267064,
+            99.9151103565365
+          ],
+          "strong_coverage_pct": [
+            75.44405993518042,
+            86.2843033711877
+          ],
+          "print_balanced_first_pct": [
+            95.61957223567393,
+            98.83594013493524
+          ]
+        }
+      },
+      "paired_delta_intervals_pp": {
+        "candidate": {
+          "first_exact_pct": [
+            0.0,
+            0.7955449482895744
+          ],
+          "in_first_five_pct": [
+            0.0,
+            0.0
+          ],
+          "strong_coverage_pct": [
+            0.0,
+            0.0
+          ],
+          "print_balanced_first_pct": [
+            0.0,
+            0.8129230339822726
+          ]
+        },
+        "review_only": {
+          "first_exact_pct": [
+            0.0,
+            0.7955449482895744
+          ],
+          "in_first_five_pct": [
+            0.0,
+            0.0
+          ],
+          "strong_coverage_pct": [
+            0.0,
+            0.0
+          ],
+          "print_balanced_first_pct": [
+            0.0,
+            0.8129230339822726
+          ]
+        }
+      }
+    }
+  },
+  "negative_controls": {
+    "backs_all": {
+      "images": 25914,
+      "unique_image_hashes": 25882,
+      "policies": {
+        "baseline": {
+          "wrong_strong": 42,
+          "wrong_strong_per_control_pct": 0.1620745542949757,
+          "wrong_strong_unique_hashes": 40,
+          "any_suggestion": 518,
+          "any_suggestion_pct": 1.998919502971367
+        },
+        "candidate": {
+          "wrong_strong": 49,
+          "wrong_strong_per_control_pct": 0.18908698001080498,
+          "wrong_strong_unique_hashes": 47,
+          "any_suggestion": 518,
+          "any_suggestion_pct": 1.998919502971367
+        },
+        "review_only": {
+          "wrong_strong": 42,
+          "wrong_strong_per_control_pct": 0.1620745542949757,
+          "wrong_strong_unique_hashes": 40,
+          "any_suggestion": 518,
+          "any_suggestion_pct": 1.998919502971367
+        }
+      }
+    },
+    "backs_without_cross_side_duplicates": {
+      "images": 25788,
+      "unique_image_hashes": 25788,
+      "policies": {
+        "baseline": {
+          "wrong_strong": 6,
+          "wrong_strong_per_control_pct": 0.023266635644485806,
+          "wrong_strong_unique_hashes": 6,
+          "any_suggestion": 430,
+          "any_suggestion_pct": 1.6674422211881494
+        },
+        "candidate": {
+          "wrong_strong": 6,
+          "wrong_strong_per_control_pct": 0.023266635644485806,
+          "wrong_strong_unique_hashes": 6,
+          "any_suggestion": 430,
+          "any_suggestion_pct": 1.6674422211881494
+        },
+        "review_only": {
+          "wrong_strong": 6,
+          "wrong_strong_per_control_pct": 0.023266635644485806,
+          "wrong_strong_unique_hashes": 6,
+          "any_suggestion": 430,
+          "any_suggestion_pct": 1.6674422211881494
+        }
+      }
+    },
+    "outside_catalogue_fronts": {
+      "images": 722,
+      "unique_image_hashes": 722,
+      "policies": {
+        "baseline": {
+          "wrong_strong": 0,
+          "wrong_strong_per_control_pct": 0.0,
+          "wrong_strong_unique_hashes": 0,
+          "any_suggestion": 327,
+          "any_suggestion_pct": 45.29085872576177
+        },
+        "candidate": {
+          "wrong_strong": 0,
+          "wrong_strong_per_control_pct": 0.0,
+          "wrong_strong_unique_hashes": 0,
+          "any_suggestion": 327,
+          "any_suggestion_pct": 45.29085872576177
+        },
+        "review_only": {
+          "wrong_strong": 0,
+          "wrong_strong_per_control_pct": 0.0,
+          "wrong_strong_unique_hashes": 0,
+          "any_suggestion": 327,
+          "any_suggestion_pct": 45.29085872576177
+        }
+      }
+    }
+  },
+  "all_mapped_fronts_including_development": {
+    "images": 21835,
+    "unique_image_hashes": 21832,
+    "exact_printings": 4772,
+    "artwork_families": 1669,
+    "source_side_conflict_images": 80,
+    "policies": {
+      "baseline": {
+        "first_exact": 19736,
+        "first_exact_pct": 90.38699335928555,
+        "in_first_five": 21437,
+        "in_first_five_pct": 98.17723837874972,
+        "print_balanced_first_pct": 88.89347504197707,
+        "strong_suggestions": 8653,
+        "strong_coverage_pct": 39.629035951454085,
+        "wrong_strong": 5,
+        "wrong_among_strong_pct": 0.057783427712931934,
+        "strong_represented_families": 1032,
+        "families_with_wrong_strong": 5,
+        "review_images": 13182,
+        "review_pct": 60.370964048545915,
+        "first_correct_among_review": 11088,
+        "first_correct_among_review_pct": 84.11470186618115,
+        "in_five_among_review": 12787,
+        "in_five_among_review_pct": 97.00348960703991,
+        "review_missing_from_five": 395
+      },
+      "candidate": {
+        "first_exact": 20724,
+        "first_exact_pct": 94.911838790932,
+        "in_first_five": 21650,
+        "in_first_five_pct": 99.15273643233341,
+        "print_balanced_first_pct": 92.85561039445419,
+        "strong_suggestions": 11617,
+        "strong_coverage_pct": 53.203572246393406,
+        "wrong_strong": 5,
+        "wrong_among_strong_pct": 0.043040371868812946,
+        "strong_represented_families": 1138,
+        "families_with_wrong_strong": 5,
+        "review_images": 10218,
+        "review_pct": 46.796427753606594,
+        "first_correct_among_review": 9112,
+        "first_correct_among_review_pct": 89.17596398512428,
+        "in_five_among_review": 10036,
+        "in_five_among_review_pct": 98.21882951653944,
+        "review_missing_from_five": 182
+      },
+      "review_only": {
+        "first_exact": 20724,
+        "first_exact_pct": 94.911838790932,
+        "in_first_five": 21650,
+        "in_first_five_pct": 99.15273643233341,
+        "print_balanced_first_pct": 92.85561039445419,
+        "strong_suggestions": 8653,
+        "strong_coverage_pct": 39.629035951454085,
+        "wrong_strong": 5,
+        "wrong_among_strong_pct": 0.057783427712931934,
+        "strong_represented_families": 1032,
+        "families_with_wrong_strong": 5,
+        "review_images": 13182,
+        "review_pct": 60.370964048545915,
+        "first_correct_among_review": 12076,
+        "first_correct_among_review_pct": 91.60977089971173,
+        "in_five_among_review": 13000,
+        "in_five_among_review_pct": 98.61932938856016,
+        "review_missing_from_five": 182
+      }
+    },
+    "paired": {
+      "candidate": {
+        "first_gained": 991,
+        "first_lost": 3,
+        "first_delta_pp": 4.5248454316464395,
+        "first_error_reduction_pct": 47.07003334921391,
+        "top_five_gained": 213,
+        "top_five_lost": 0,
+        "gain_distinct_image_hashes": 991,
+        "gain_printings": 361,
+        "gain_families": 286,
+        "loss_families": 3,
+        "gain_languages": {
+          "english": 971,
+          "german": 2,
+          "italian": 1,
+          "japanese": 12,
+          "spanish": 5
+        },
+        "largest_family_gain_count": 65,
+        "largest_five_families_gain_count": 248
+      },
+      "review_only": {
+        "first_gained": 991,
+        "first_lost": 3,
+        "first_delta_pp": 4.5248454316464395,
+        "first_error_reduction_pct": 47.07003334921391,
+        "top_five_gained": 213,
+        "top_five_lost": 0,
+        "gain_distinct_image_hashes": 991,
+        "gain_printings": 361,
+        "gain_families": 286,
+        "loss_families": 3,
+        "gain_languages": {
+          "english": 971,
+          "german": 2,
+          "italian": 1,
+          "japanese": 12,
+          "spanish": 5
+        },
+        "largest_family_gain_count": 65,
+        "largest_five_families_gain_count": 248
+      }
+    }
+  },
+  "protected_without_cross_side_duplicates": {
+    "images": 2601,
+    "unique_image_hashes": 2601,
+    "exact_printings": 722,
+    "artwork_families": 264,
+    "source_side_conflict_images": 0,
+    "policies": {
+      "baseline": {
+        "first_exact": 2391,
+        "first_exact_pct": 91.92618223760093,
+        "in_first_five": 2547,
+        "in_first_five_pct": 97.92387543252595,
+        "print_balanced_first_pct": 89.61953362210002,
+        "strong_suggestions": 1074,
+        "strong_coverage_pct": 41.29181084198385,
+        "wrong_strong": 0,
+        "wrong_among_strong_pct": 0.0,
+        "strong_represented_families": 164,
+        "families_with_wrong_strong": 0,
+        "review_images": 1527,
+        "review_pct": 58.70818915801615,
+        "first_correct_among_review": 1317,
+        "first_correct_among_review_pct": 86.2475442043222,
+        "in_five_among_review": 1473,
+        "in_five_among_review_pct": 96.46365422396856,
+        "review_missing_from_five": 54,
+        "zero_error_reference_bounds": {
+          "image_iid_one_sided_95_upper_wrong_among_strong_pct": 0.27854358695368625,
+          "family_iid_one_sided_95_upper_family_with_any_wrong_strong_pct": 1.8100835987050632,
+          "interpretation": "Hypothetical independent, equal-probability Bernoulli sampling bounds only. Image independence is especially implausible for related artwork. The family bound is for a family containing any strong error, not per-image error. Neither bound is a deployment guarantee or corrects unknown source/model selection bias."
+        }
+      },
+      "candidate": {
+        "first_exact": 2496,
+        "first_exact_pct": 95.96309111880046,
+        "in_first_five": 2580,
+        "in_first_five_pct": 99.19261822376009,
+        "print_balanced_first_pct": 93.134810710988,
+        "strong_suggestions": 1492,
+        "strong_coverage_pct": 57.36255286428297,
+        "wrong_strong": 0,
+        "wrong_among_strong_pct": 0.0,
+        "strong_represented_families": 184,
+        "families_with_wrong_strong": 0,
+        "review_images": 1109,
+        "review_pct": 42.63744713571703,
+        "first_correct_among_review": 1004,
+        "first_correct_among_review_pct": 90.53201082055907,
+        "in_five_among_review": 1088,
+        "in_five_among_review_pct": 98.10640216411181,
+        "review_missing_from_five": 21,
+        "zero_error_reference_bounds": {
+          "image_iid_one_sided_95_upper_wrong_among_strong_pct": 0.20058490447446695,
+          "family_iid_one_sided_95_upper_family_with_any_wrong_strong_pct": 1.614933205056558,
+          "interpretation": "Hypothetical independent, equal-probability Bernoulli sampling bounds only. Image independence is especially implausible for related artwork. The family bound is for a family containing any strong error, not per-image error. Neither bound is a deployment guarantee or corrects unknown source/model selection bias."
+        }
+      },
+      "review_only": {
+        "first_exact": 2496,
+        "first_exact_pct": 95.96309111880046,
+        "in_first_five": 2580,
+        "in_first_five_pct": 99.19261822376009,
+        "print_balanced_first_pct": 93.134810710988,
+        "strong_suggestions": 1074,
+        "strong_coverage_pct": 41.29181084198385,
+        "wrong_strong": 0,
+        "wrong_among_strong_pct": 0.0,
+        "strong_represented_families": 164,
+        "families_with_wrong_strong": 0,
+        "review_images": 1527,
+        "review_pct": 58.70818915801615,
+        "first_correct_among_review": 1422,
+        "first_correct_among_review_pct": 93.1237721021611,
+        "in_five_among_review": 1506,
+        "in_five_among_review_pct": 98.62475442043223,
+        "review_missing_from_five": 21,
+        "zero_error_reference_bounds": {
+          "image_iid_one_sided_95_upper_wrong_among_strong_pct": 0.27854358695368625,
+          "family_iid_one_sided_95_upper_family_with_any_wrong_strong_pct": 1.8100835987050632,
+          "interpretation": "Hypothetical independent, equal-probability Bernoulli sampling bounds only. Image independence is especially implausible for related artwork. The family bound is for a family containing any strong error, not per-image error. Neither bound is a deployment guarantee or corrects unknown source/model selection bias."
+        }
+      }
+    },
+    "paired": {
+      "candidate": {
+        "first_gained": 105,
+        "first_lost": 0,
+        "first_delta_pp": 4.036908881199539,
+        "first_error_reduction_pct": 50.0,
+        "top_five_gained": 33,
+        "top_five_lost": 0,
+        "gain_distinct_image_hashes": 105,
+        "gain_printings": 52,
+        "gain_families": 48,
+        "loss_families": 0,
+        "gain_languages": {
+          "english": 101,
+          "japanese": 4
+        },
+        "largest_family_gain_count": 9,
+        "largest_five_families_gain_count": 35
+      },
+      "review_only": {
+        "first_gained": 105,
+        "first_lost": 0,
+        "first_delta_pp": 4.036908881199539,
+        "first_error_reduction_pct": 50.0,
+        "top_five_gained": 33,
+        "top_five_lost": 0,
+        "gain_distinct_image_hashes": 105,
+        "gain_printings": 52,
+        "gain_families": 48,
+        "loss_families": 0,
+        "gain_languages": {
+          "english": 101,
+          "japanese": 4
+        },
+        "largest_family_gain_count": 9,
+        "largest_five_families_gain_count": 35
+      }
+    }
+  },
+  "unmapped_fronts": {
+    "images": 3494,
+    "strong_suggestions_of_unknown_correctness": {
+      "baseline": 1571,
+      "candidate": 1620,
+      "review_only": 1571
+    }
+  },
+  "method": {
+    "resampling_unit": "art_family from effective duplicate-reconciled protected ledger",
+    "resampling": "Uniform family sampling with replacement, keeping every observed image/printing in each sampled family; same draws for all policies",
+    "statistic_image_weighted": "Sum exact-image indicators divided by sampled image count",
+    "statistic_print_balanced": "Sum each sampled printing's within-print success proportion divided by sampled print count",
+    "interval": "2.5th and 97.5th percentiles of 20,000 paired family bootstrap replicates, NumPy linear quantile",
+    "zero_error_bounds": "Exact one-sided 95% upper limit 1 - 0.05**(1/n), with independent Bernoulli assumptions and distinct image/family denominators explicitly stated"
+  },
+  "limitations": [
+    "Additional archive analysis, not a fresh capture cohort.",
+    "The archive is not a random sample of deployment captures; resampling intervals are conditional on observed families and source selection.",
+    "Artwork-family grouping handles one dependence source, not unknown upstream model training overlap or all acquisition dependence.",
+    "Resampling does not account for possible source label error.",
+    "Zero observed protected strong errors cannot establish zero future error or justify automatic inventory writes.",
+    "Very small/absent non-English/Japanese protected populations do not support broad language claims.",
+    "No Ricoh hardware, phone camera, native journey, load, latency or cost measurement was made.",
+    "The original failed promotion gate and baseline default remain unchanged; text-review-rank-v2 is a separate experiment."
+  ]
+}

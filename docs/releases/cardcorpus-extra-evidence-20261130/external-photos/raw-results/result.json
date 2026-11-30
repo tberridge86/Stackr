@@ -1,0 +1,180 @@
+{
+  "groups": {
+    "front": {
+      "baseline": {
+        "images": 47,
+        "unique_image_hashes": 47,
+        "processing_errors": 47,
+        "strong_suggestions": 0,
+        "wrong_strong": 0,
+        "any_suggestion": 0,
+        "quality_counts": {
+          "processing_error": 47
+        },
+        "exact_first": 0,
+        "exact_in_five": 0,
+        "distinct_printings": 39,
+        "print_balanced_exact_first_pct": 0.0,
+        "by_language": {
+          "en": {
+            "images": 46,
+            "exact_first": 0,
+            "exact_in_five": 0
+          },
+          "ja": {
+            "images": 1,
+            "exact_first": 0,
+            "exact_in_five": 0
+          }
+        }
+      },
+      "linked-print-evidence-v1": {
+        "images": 47,
+        "unique_image_hashes": 47,
+        "processing_errors": 47,
+        "strong_suggestions": 0,
+        "wrong_strong": 0,
+        "any_suggestion": 0,
+        "quality_counts": {
+          "processing_error": 47
+        },
+        "exact_first": 0,
+        "exact_in_five": 0,
+        "distinct_printings": 39,
+        "print_balanced_exact_first_pct": 0.0,
+        "by_language": {
+          "en": {
+            "images": 46,
+            "exact_first": 0,
+            "exact_in_five": 0
+          },
+          "ja": {
+            "images": 1,
+            "exact_first": 0,
+            "exact_in_five": 0
+          }
+        }
+      },
+      "linked-print-review-v1": {
+        "images": 47,
+        "unique_image_hashes": 47,
+        "processing_errors": 47,
+        "strong_suggestions": 0,
+        "wrong_strong": 0,
+        "any_suggestion": 0,
+        "quality_counts": {
+          "processing_error": 47
+        },
+        "exact_first": 0,
+        "exact_in_five": 0,
+        "distinct_printings": 39,
+        "print_balanced_exact_first_pct": 0.0,
+        "by_language": {
+          "en": {
+            "images": 46,
+            "exact_first": 0,
+            "exact_in_five": 0
+          },
+          "ja": {
+            "images": 1,
+            "exact_first": 0,
+            "exact_in_five": 0
+          }
+        }
+      },
+      "text-review-rank-v2": {
+        "images": 47,
+        "unique_image_hashes": 47,
+        "processing_errors": 47,
+        "strong_suggestions": 0,
+        "wrong_strong": 0,
+        "any_suggestion": 0,
+        "quality_counts": {
+          "processing_error": 47
+        },
+        "exact_first": 0,
+        "exact_in_five": 0,
+        "distinct_printings": 39,
+        "print_balanced_exact_first_pct": 0.0,
+        "by_language": {
+          "en": {
+            "images": 46,
+            "exact_first": 0,
+            "exact_in_five": 0
+          },
+          "ja": {
+            "images": 1,
+            "exact_first": 0,
+            "exact_in_five": 0
+          }
+        }
+      }
+    },
+    "back": {
+      "baseline": {
+        "images": 47,
+        "unique_image_hashes": 47,
+        "processing_errors": 47,
+        "strong_suggestions": 0,
+        "wrong_strong": 0,
+        "any_suggestion": 0,
+        "quality_counts": {
+          "processing_error": 47
+        }
+      },
+      "linked-print-evidence-v1": {
+        "images": 47,
+        "unique_image_hashes": 47,
+        "processing_errors": 47,
+        "strong_suggestions": 0,
+        "wrong_strong": 0,
+        "any_suggestion": 0,
+        "quality_counts": {
+          "processing_error": 47
+        }
+      },
+      "linked-print-review-v1": {
+        "images": 47,
+        "unique_image_hashes": 47,
+        "processing_errors": 47,
+        "strong_suggestions": 0,
+        "wrong_strong": 0,
+        "any_suggestion": 0,
+        "quality_counts": {
+          "processing_error": 47
+        }
+      },
+      "text-review-rank-v2": {
+        "images": 47,
+        "unique_image_hashes": 47,
+        "processing_errors": 47,
+        "strong_suggestions": 0,
+        "wrong_strong": 0,
+        "any_suggestion": 0,
+        "quality_counts": {
+          "processing_error": 47
+        }
+      }
+    }
+  },
+  "paired_vs_baseline": {
+    "linked-print-evidence-v1": {
+      "gained_ids": [],
+      "lost_ids": []
+    },
+    "linked-print-review-v1": {
+      "gained_ids": [],
+      "lost_ids": []
+    },
+    "text-review-rank-v2": {
+      "gained_ids": [],
+      "lost_ids": []
+    }
+  },
+  "protocol_sha256": "43cc069966c2d13647e0b3cb7bbf0d6163dc8df646fc738780dea9b4f2cae98d",
+  "labels_sha256": "f68dac0fa90567a1cfe5a91fc080e4f10e9af3c2021ce4d9919340f4a7732602",
+  "predictions_sha256": "37d4a8d78ae2d67c123cacbd525905075c8e39e9122313aa71f9cecc6581333d",
+  "images": 94,
+  "default_policy_change": false,
+  "model_training_performed": false
+}

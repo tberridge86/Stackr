@@ -1,0 +1,38 @@
+{
+  "started_at_utc": "2026-11-30T11:32:06.080207+00:00",
+  "protocol_sha256": "edc8f82957938d7d8d8a6ef786f3f928180edc2fa4524eee6115e8bccfd944b9",
+  "roster_sha256": "f21fe0e604200acab6961c8500872dc670291c2964ef7d8fbe7ecfc4a9c58b96",
+  "runner_sha256": "85a67c00f739389748a485416bded9e5a466709ca6e87793d24a1923bae506ef",
+  "model_revision": "7023a525f30e7f5c09a7d0f74a0aeabc3a0167be",
+  "policies": [
+    "baseline",
+    "linked-print-evidence-v1",
+    "linked-print-review-v1",
+    "text-review-rank-v2"
+  ],
+  "snapshot_manifest_sha256": "1027e930313a470ed4c5e5de9872af243f70adaaa3897f29c670083a52170d7c",
+  "network_interfaces": [
+    "lo"
+  ],
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "cpu_count": 9,
+  "model_load_seconds": 9.398314,
+  "packages": {
+    "cardcorpus-scanner": "1.2.1",
+    "torch": "2.8.0+cpu",
+    "torchvision": "0.23.0+cpu",
+    "numpy": "2.5.1",
+    "pillow": "13.0.0",
+    "onnxruntime": "1.28.0",
+    "opencv-python-headless": "5.1.0.95"
+  },
+  "tesseract": "tesseract 5.5.0",
+  "timing_scope": "Sequential local CPU, four policies sharing one visual search; excludes upload, queue, API, phone and production load.",
+  "completed_at_utc": "2026-11-30T11:39:16.729688+00:00",
+  "processed": 94,
+  "errors": 0,
+  "total_seconds": 430.649543,
+  "maximum_process_rss_kib": 2619584,
+  "predictions_sha256": "a3a113d754e0adb5a45c98b4abbeb1a5f13fadf69f7c8301ced6382a4d0c9547"
+}

@@ -1,0 +1,43 @@
+{
+  "scope": "Root independently reviewed and reran helper analyses; no new archive inference or source/runtime policy change.",
+  "archive_robustness": {
+    "source": "archive-robustness/archive_robustness.py",
+    "original_numpy": "2.3.5",
+    "root_rerun_numpy": "2.5.1",
+    "comparison": "Every data value matched exactly after removing only generated_at_utc and numpy_version.",
+    "protected_images": 2610,
+    "artwork_families": 264,
+    "paired_gain_images": 105,
+    "gain_interval_pp": [
+      2.8473667097160753,
+      5.415308702787975
+    ],
+    "print_balanced_gain_interval_pp": [
+      2.476629367630126,
+      4.677275985994715
+    ],
+    "bootstrap_replicates": 20000
+  },
+  "normal_app_source_probe": {
+    "source": "app-readiness/normal-app-readiness.mjs",
+    "source_revision": "665523719b1d637ec4c06fbcbfd209e565a4a01f",
+    "comparison": "Every JSON field matched exactly after removing only observed_at_utc.",
+    "production_profile_engine_calls": 0,
+    "outcome": "RECOGNITION_ENGINES_DISABLED",
+    "api_engine_without_embedding": "STACKR_API_EMBEDDING_UNAVAILABLE",
+    "actual_device_or_native_execution": false
+  },
+  "evaluator_unit_tests": {
+    "tests": 4,
+    "passed": 4,
+    "command": "python -m unittest discover -s recognition-service/external-benchmark -p 'test_*.py' -v"
+  },
+  "input_sha256": {
+    "archive-robustness/archive_robustness.py": "f84b244fea0b882a546c5e7904d67c01b66c0528441440e7564d1c8d4ff12d55",
+    "archive-robustness/archive_robustness.json": "4fd25d763d9776cb63c47be5502ad0ddd11d38cf08e55d32a8ba55798a0be105",
+    "archive-robustness/archive_robustness.md": "bc2108a20b312427fc866f6550e88ed60566c2327cc4fd56806d409845451cb2",
+    "archive-robustness/protected_family_summary.csv": "6ea51f174621c5148fa76bd446de22c6e9e578328c89e4a8b79e937ba770a136",
+    "app-readiness/normal-app-readiness.mjs": "c2f234bfe21615654b875537d8f96aed4cbbbeb58ec51c933bb9526782a82b1e",
+    "app-readiness/normal-app-readiness.json": "6e17648bbcd7665338821880bea8dbab8f62b17c50bb9841d447bad3c3228667"
+  }
+}

@@ -2,6 +2,8 @@
 
 Verified and preserved on 30 November 2026. This is the final evidence index for PR #472, stacked on PR #471. The source default remains **baseline**. The archive benchmark is complete; a production release and physical Ricoh/device acceptance are separate work.
 
+The [30 November additional evidence](../cardcorpus-extra-evidence-20261130/README.md) adds independent-source photographs, a raw-image format compatibility finding, family-level robustness analysis and a reproducible audit of the normal production scanner. Its application sequencing supersedes the owner-only emphasis in the original rollout plan. The archive results and failed promotion decision below remain unchanged.
+
 ## Final measurement
 
 All **51,965 physically available images** were processed, with zero processing errors. All 96 original scan workers and eight index jobs succeeded. The original aggregation failed on metadata/filename disagreement; the audited [aggregation-only recovery](https://github.com/tberridge86/Stackr/actions/runs/46313848263) completed successfully. No second full inference run was started.

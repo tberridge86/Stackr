@@ -1,0 +1,29 @@
+[
+  {
+    "url": "https://api.stackrtcg.com/v1/health",
+    "observed_at_utc": "2026-11-30T11:14:26.417609+00:00",
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "sha256": "3ed77e58e5c62b126b31c2a7e82571e1b86bc900b0346b02550272aebf106c94",
+    "body": "{\"data\":{\"status\":\"ok\",\"service\":\"stackr-api-gateway\",\"apiVersion\":\"1\"},\"meta\":{\"requestId\":\"99105f6f-72bf-4c21-92ed-d50c0adf73c7\",\"apiVersion\":\"1\",\"generatedAt\":\"2026-11-30T11:14:33.525Z\"}}",
+    "seconds": 7.12
+  },
+  {
+    "url": "https://pocketvault-production.up.railway.app/health",
+    "observed_at_utc": "2026-11-30T11:14:26.418945+00:00",
+    "status": 404,
+    "content_type": "application/json",
+    "sha256": "39541e0915f596b1ac41c41bbbd3261295f6cdf9abe100516169acf0e12a078f",
+    "body": "{\"status\":\"error\",\"code\":404,\"message\":\"Application not found\",\"request_id\":\"Lz9MjjDeTr22IgAmw9P4nw\"}",
+    "seconds": 6.443
+  },
+  {
+    "url": "https://api.stackrtcg.com/v1/catalog/manifest",
+    "observed_at_utc": "2026-11-30T11:14:26.419729+00:00",
+    "status": 404,
+    "content_type": "application/json; charset=utf-8",
+    "sha256": "7edf97de77d43e955e7400f7f021db261e4220feea4fd9f84afe32d99c7891b3",
+    "body": "{\"error\":{\"code\":\"downstream_404\",\"message\":\"Application not found\",\"requestId\":\"761234b7-b5fb-4b4f-9cd9-7eb163f0caa3\"},\"meta\":{\"apiVersion\":\"1\",\"generatedAt\":\"2026-11-30T11:14:34.049Z\"}}",
+    "seconds": 7.644
+  }
+]

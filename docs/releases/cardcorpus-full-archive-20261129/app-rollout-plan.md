@@ -1,5 +1,7 @@
 # Embedding scanner learning in StackR
 
+**30 November follow-up:** Target the ordinary production scanner for application work. The owner-only route described in this initial plan is a development/evaluation harness, not the intended product milestone. The [additional evidence and revised sequence](../cardcorpus-extra-evidence-20261130/README.md) identify current backend availability, image-format handling and normal-engine integration blockers. Preserve the owner route's authorization; implement the normal app contract explicitly. The original plan below is retained as historical implementation detail, with its owner-only sequencing superseded.
+
 Prepared 30 November 2026. This is an implementation plan grounded in the completed [archive evidence](README.md) and source at `113f593937f36e44eb5e21153876e4f16380842e`. It does not claim the proposed app features are already implemented. Main was `665523719b1d637ec4c06fbcbfd209e565a4a01f`; PR #471 and its follow-up #472 were open and unmerged.
 
 ## Product outcome and sequencing

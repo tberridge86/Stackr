@@ -1,0 +1,200 @@
+{
+  "kind": "Post-run descriptive raw-position analysis, not strict acceptance",
+  "strict_candidate_uniqueness_requirement_passed": false,
+  "strict_scoring_failure_retained": true,
+  "candidate_lists_repaired_or_deduplicated": false,
+  "interpretation": "Exact first and membership in the original first five slots remain observable. Duplicate slots are contract defects, not additional distinct suggestions. This diagnostic does not change the frozen scorer or turn its failure into a pass.",
+  "input_sha256": {
+    "protocol": "edc8f82957938d7d8d8a6ef786f3f928180edc2fa4524eee6115e8bccfd944b9",
+    "labels": "dad64735cf923c09d313d6bfc0987262008d2ad5d15fdf33104b1f4d26b639ec",
+    "roster": "f21fe0e604200acab6961c8500872dc670291c2964ef7d8fbe7ecfc4a9c58b96",
+    "predictions": "a3a113d754e0adb5a45c98b4abbeb1a5f13fadf69f7c8301ced6382a4d0c9547",
+    "runtime": "7d149a91c982ec861d156a4cdbe2da3efb573569f3f32332ccfb4d6bded6d34a"
+  },
+  "diagnostic_script_sha256": "14e7182c02afb60a03c7119dda4d4ae6af99a4d1b447a4df0431ec249d683a1c",
+  "groups": {
+    "front": {
+      "baseline": {
+        "images": 47,
+        "successful_processing": 47,
+        "processing_errors": 0,
+        "strong_suggestions": 0,
+        "wrong_strong": 0,
+        "any_suggestion": 47,
+        "duplicate_shortlist_images": 11,
+        "duplicate_candidate_slots": 11,
+        "quality_counts": {
+          "printing_unclear": 29,
+          "language_review": 18
+        },
+        "exact_first": 35,
+        "exact_in_first_five_slots": 45,
+        "distinct_printings": 39,
+        "print_balanced_exact_first_pct": 74.35897435897436,
+        "review_images": 47
+      },
+      "linked-print-evidence-v1": {
+        "images": 47,
+        "successful_processing": 47,
+        "processing_errors": 0,
+        "strong_suggestions": 32,
+        "wrong_strong": 0,
+        "any_suggestion": 47,
+        "duplicate_shortlist_images": 0,
+        "duplicate_candidate_slots": 0,
+        "quality_counts": {
+          "sure": 32,
+          "language_review": 7,
+          "printing_unclear": 8
+        },
+        "exact_first": 42,
+        "exact_in_first_five_slots": 47,
+        "distinct_printings": 39,
+        "print_balanced_exact_first_pct": 87.17948717948718,
+        "review_images": 15
+      },
+      "linked-print-review-v1": {
+        "images": 47,
+        "successful_processing": 47,
+        "processing_errors": 0,
+        "strong_suggestions": 0,
+        "wrong_strong": 0,
+        "any_suggestion": 47,
+        "duplicate_shortlist_images": 0,
+        "duplicate_candidate_slots": 0,
+        "quality_counts": {
+          "printing_unclear": 22,
+          "language_review": 25
+        },
+        "exact_first": 42,
+        "exact_in_first_five_slots": 47,
+        "distinct_printings": 39,
+        "print_balanced_exact_first_pct": 87.17948717948718,
+        "review_images": 47
+      },
+      "text-review-rank-v2": {
+        "images": 47,
+        "successful_processing": 47,
+        "processing_errors": 0,
+        "strong_suggestions": 32,
+        "wrong_strong": 0,
+        "any_suggestion": 47,
+        "duplicate_shortlist_images": 0,
+        "duplicate_candidate_slots": 0,
+        "quality_counts": {
+          "sure": 32,
+          "language_review": 8,
+          "printing_unclear": 7
+        },
+        "exact_first": 43,
+        "exact_in_first_five_slots": 47,
+        "distinct_printings": 39,
+        "print_balanced_exact_first_pct": 89.74358974358974,
+        "review_images": 15
+      }
+    },
+    "back": {
+      "baseline": {
+        "images": 47,
+        "successful_processing": 47,
+        "processing_errors": 0,
+        "strong_suggestions": 0,
+        "wrong_strong": 0,
+        "any_suggestion": 0,
+        "duplicate_shortlist_images": 0,
+        "duplicate_candidate_slots": 0,
+        "quality_counts": {
+          "back": 47
+        },
+        "successfully_processed_without_suggestion": 47,
+        "no_suggestion_among_processed_pct": 100.0
+      },
+      "linked-print-evidence-v1": {
+        "images": 47,
+        "successful_processing": 47,
+        "processing_errors": 0,
+        "strong_suggestions": 0,
+        "wrong_strong": 0,
+        "any_suggestion": 0,
+        "duplicate_shortlist_images": 0,
+        "duplicate_candidate_slots": 0,
+        "quality_counts": {
+          "back": 47
+        },
+        "successfully_processed_without_suggestion": 47,
+        "no_suggestion_among_processed_pct": 100.0
+      },
+      "linked-print-review-v1": {
+        "images": 47,
+        "successful_processing": 47,
+        "processing_errors": 0,
+        "strong_suggestions": 0,
+        "wrong_strong": 0,
+        "any_suggestion": 0,
+        "duplicate_shortlist_images": 0,
+        "duplicate_candidate_slots": 0,
+        "quality_counts": {
+          "back": 47
+        },
+        "successfully_processed_without_suggestion": 47,
+        "no_suggestion_among_processed_pct": 100.0
+      },
+      "text-review-rank-v2": {
+        "images": 47,
+        "successful_processing": 47,
+        "processing_errors": 0,
+        "strong_suggestions": 0,
+        "wrong_strong": 0,
+        "any_suggestion": 0,
+        "duplicate_shortlist_images": 0,
+        "duplicate_candidate_slots": 0,
+        "quality_counts": {
+          "back": 47
+        },
+        "successfully_processed_without_suggestion": 47,
+        "no_suggestion_among_processed_pct": 100.0
+      }
+    }
+  },
+  "paired_vs_baseline": {
+    "linked-print-evidence-v1": {
+      "gained_ids": [
+        "image-0009",
+        "image-0045",
+        "image-0050",
+        "image-0061",
+        "image-0069",
+        "image-0071",
+        "image-0081"
+      ],
+      "lost_ids": []
+    },
+    "linked-print-review-v1": {
+      "gained_ids": [
+        "image-0009",
+        "image-0045",
+        "image-0050",
+        "image-0061",
+        "image-0069",
+        "image-0071",
+        "image-0081"
+      ],
+      "lost_ids": []
+    },
+    "text-review-rank-v2": {
+      "gained_ids": [
+        "image-0009",
+        "image-0028",
+        "image-0045",
+        "image-0050",
+        "image-0061",
+        "image-0069",
+        "image-0071",
+        "image-0081"
+      ],
+      "lost_ids": []
+    }
+  },
+  "default_policy_change": false,
+  "model_training_performed": false
+}

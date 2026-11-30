@@ -1,0 +1,62 @@
+{
+  "production_backend": {
+    "service": {
+      "id": "299d7ad4-5ed8-4301-b609-ef99274078d0",
+      "name": "pocketvault",
+      "state": "live-with-staged-changes"
+    },
+    "environment": {
+      "id": "b4304736-cac8-4ca9-92a7-93f7f6499c2f",
+      "name": "production"
+    },
+    "domains": {
+      "serviceDomains": [
+        {
+          "id": "f386ac47-64eb-4921-8daa-a1627df66ee2",
+          "domain": "pocketvault-production.up.railway.app",
+          "targetPort": 8080
+        }
+      ],
+      "customDomains": []
+    },
+    "latestDeployment": {
+      "id": "c7f6e505-4abb-495e-adf7-ef283d12b14b",
+      "status": "FAILED",
+      "createdAt": "2026-10-20T20:43:02.165Z",
+      "url": null
+    },
+    "staged_changes_present": true,
+    "configuration_values_read": false
+  },
+  "staging_recognition": {
+    "service": {
+      "id": "7bf899ec-d083-4df9-967a-00456e35d859",
+      "name": "stackr-recognition-staging",
+      "state": "live"
+    },
+    "environment": {
+      "id": "88986bd6-970f-4bfe-9cea-15aada4d466c",
+      "name": "staging"
+    },
+    "domains": {
+      "serviceDomains": [
+        {
+          "id": "01ad033c-6852-47b4-bfca-49195310d4f4",
+          "domain": "stackr-recognition-staging-staging.up.railway.app",
+          "targetPort": 8080
+        }
+      ],
+      "customDomains": []
+    },
+    "latestDeployment": {
+      "id": "30c4afbf-27ee-4620-a608-e53325474846",
+      "status": "FAILED",
+      "createdAt": "2026-08-05T15:43:32.360Z",
+      "url": null
+    },
+    "staged_changes_present": false,
+    "configuration_values_read": false
+  },
+  "observation_date_utc": "2026-11-30",
+  "method": "Read-only Railway describe-service responses; no deployment, staged change, setting or variable changed."
+}

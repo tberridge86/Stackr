@@ -1,0 +1,16 @@
+[
+  {
+    "url": "https://api.stackrtcg.com/v1/catalog/manifest",
+    "observed_at_utc": "2026-11-30T11:12:16.674788+00:00",
+    "status": 404,
+    "body": "{\"error\":{\"code\":\"downstream_404\",\"message\":\"Application not found\",\"requestId\":\"6b6855f1-d08a-4ac8-aa84-bbfdc989db57\"},\"meta\":{\"apiVersion\":\"1\",\"generatedAt\":\"2026-11-30T11:12:23.927Z\"}}",
+    "seconds": 7.272
+  },
+  {
+    "url": "https://api.stackrtcg.com/v1/languages",
+    "observed_at_utc": "2026-11-30T11:12:23.947215+00:00",
+    "status": 404,
+    "body": "{\"error\":{\"code\":\"downstream_404\",\"message\":\"Application not found\",\"requestId\":\"3f9e3ad2-1962-4b58-ae10-09da84319303\"},\"meta\":{\"apiVersion\":\"1\",\"generatedAt\":\"2026-11-30T11:12:29.720Z\"}}",
+    "seconds": 5.788
+  }
+]

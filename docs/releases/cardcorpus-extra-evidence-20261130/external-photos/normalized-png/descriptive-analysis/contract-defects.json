@@ -1,0 +1,156 @@
+[
+  {
+    "id": "image-0007",
+    "source_id": "5640.jpeg",
+    "policy": "baseline",
+    "defect": "duplicate_print_id_slots",
+    "duplicate_slots": 1,
+    "original_print_ids": [
+      "english/mega-evolution-base-set/055",
+      "italian/mega-evolution-base-set/055",
+      "english/mega-evolution-base-set/055",
+      "spanish/mega-evolution-base-set/055",
+      "french/mega-evolution-base-set/055"
+    ]
+  },
+  {
+    "id": "image-0011",
+    "source_id": "5626.jpeg",
+    "policy": "baseline",
+    "defect": "duplicate_print_id_slots",
+    "duplicate_slots": 1,
+    "original_print_ids": [
+      "english/mega-evolution-base-set/058",
+      "latin-american-spanish/mega-evolution-base-set/058",
+      "spanish/mega-evolution-base-set/058",
+      "english/mega-evolution-base-set/058",
+      "italian/mega-evolution-base-set/058"
+    ]
+  },
+  {
+    "id": "image-0013",
+    "source_id": "5877.jpeg",
+    "policy": "baseline",
+    "defect": "duplicate_print_id_slots",
+    "duplicate_slots": 1,
+    "original_print_ids": [
+      "english/mega-evolution-base-set/087",
+      "italian/mega-evolution-base-set/087",
+      "portuguese/mega-evolution-base-set/087",
+      "latin-american-spanish/mega-evolution-base-set/087",
+      "english/mega-evolution-base-set/087"
+    ]
+  },
+  {
+    "id": "image-0016",
+    "source_id": "5861.jpeg",
+    "policy": "baseline",
+    "defect": "duplicate_print_id_slots",
+    "duplicate_slots": 1,
+    "original_print_ids": [
+      "english/mega-evolution-base-set/072",
+      "latin-american-spanish/mega-evolution-base-set/072",
+      "german/mega-evolution-base-set/072",
+      "english/mega-evolution-base-set/072",
+      "portuguese/mega-evolution-base-set/072"
+    ]
+  },
+  {
+    "id": "image-0017",
+    "source_id": "5629.jpeg",
+    "policy": "baseline",
+    "defect": "duplicate_print_id_slots",
+    "duplicate_slots": 1,
+    "original_print_ids": [
+      "english/mega-evolution-base-set/115",
+      "german/mega-evolution-base-set/115",
+      "spanish/mega-evolution-base-set/115",
+      "portuguese/mega-evolution-base-set/115",
+      "english/mega-evolution-base-set/115"
+    ]
+  },
+  {
+    "id": "image-0024",
+    "source_id": "5867.jpeg",
+    "policy": "baseline",
+    "defect": "duplicate_print_id_slots",
+    "duplicate_slots": 1,
+    "original_print_ids": [
+      "english/mega-evolution-base-set/109",
+      "french/mega-evolution-base-set/109",
+      "italian/mega-evolution-base-set/109",
+      "portuguese/mega-evolution-base-set/109",
+      "english/mega-evolution-base-set/109"
+    ]
+  },
+  {
+    "id": "image-0029",
+    "source_id": "sample_new_authentic_card_20260118_front.jpeg",
+    "policy": "baseline",
+    "defect": "duplicate_print_id_slots",
+    "duplicate_slots": 1,
+    "original_print_ids": [
+      "english/mega-evolution-base-set/052",
+      "german/mega-evolution-base-set/052",
+      "spanish/mega-evolution-base-set/052",
+      "portuguese/mega-evolution-base-set/052",
+      "english/mega-evolution-base-set/052"
+    ]
+  },
+  {
+    "id": "image-0032",
+    "source_id": "5645.jpeg",
+    "policy": "baseline",
+    "defect": "duplicate_print_id_slots",
+    "duplicate_slots": 1,
+    "original_print_ids": [
+      "english/mega-evolution-base-set/056",
+      "latin-american-spanish/mega-evolution-base-set/056",
+      "spanish/mega-evolution-base-set/056",
+      "portuguese/mega-evolution-base-set/056",
+      "english/mega-evolution-base-set/056"
+    ]
+  },
+  {
+    "id": "image-0055",
+    "source_id": "5654.jpeg",
+    "policy": "baseline",
+    "defect": "duplicate_print_id_slots",
+    "duplicate_slots": 1,
+    "original_print_ids": [
+      "english/mega-evolution-base-set/071",
+      "spanish/mega-evolution-base-set/071",
+      "french/mega-evolution-base-set/071",
+      "english/mega-evolution-base-set/071",
+      "german/mega-evolution-base-set/071"
+    ]
+  },
+  {
+    "id": "image-0058",
+    "source_id": "5648.jpeg",
+    "policy": "baseline",
+    "defect": "duplicate_print_id_slots",
+    "duplicate_slots": 1,
+    "original_print_ids": [
+      "english/mega-evolution-base-set/035",
+      "italian/mega-evolution-base-set/035",
+      "french/mega-evolution-base-set/035",
+      "spanish/mega-evolution-base-set/035",
+      "english/mega-evolution-base-set/035"
+    ]
+  },
+  {
+    "id": "image-0079",
+    "source_id": "5869.jpeg",
+    "policy": "baseline",
+    "defect": "duplicate_print_id_slots",
+    "duplicate_slots": 1,
+    "original_print_ids": [
+      "english/mega-evolution-base-set/151",
+      "portuguese/mega-evolution-base-set/151",
+      "spanish/mega-evolution-base-set/151",
+      "english/mega-evolution-base-set/151",
+      "italian/mega-evolution-base-set/151"
+    ]
+  }
+]
