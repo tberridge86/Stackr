@@ -99,6 +99,7 @@
     "test:scanner-pipeline": "node --import ./scripts/enable-node-tooling-runtime.mjs --import tsx scripts/test-scanner-recognition-pipeline.ts",
     "test:scanner-analytics": "node --import ./scripts/enable-node-tooling-runtime.mjs --import tsx scripts/test-scanner-analytics.ts",
     "test:mobile-scanner-routing": "node --import ./scripts/enable-node-tooling-runtime.mjs --import tsx scripts/test-stackr-mobile-scanner-routing.ts",
+    "test:collector-web": "node --test collector-web/test/*.test.mjs && node collector-web/scripts/build.mjs && node collector-web/scripts/validate-artifact.mjs",
     "test:collector-scanner": "node --import ./scripts/enable-node-tooling-runtime.mjs --import tsx scripts/test-collector-ocr-search.ts && node --import ./scripts/enable-node-tooling-runtime.mjs --import tsx scripts/test-collector-scanner-runtime.ts && node --import ./scripts/enable-node-tooling-runtime.mjs --import tsx scripts/test-manual-collection-review-runtime.ts && npm run test:scan-valuation",
     "test:scan-valuation": "node --import tsx scripts/test-scan-valuation.ts",
     "test:scan-auto-capture": "node --import ./scripts/enable-node-tooling-runtime.mjs --import tsx scripts/test-scan-auto-capture-state.ts",

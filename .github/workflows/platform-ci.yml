@@ -134,6 +134,7 @@ jobs:
       - run: npm run test:scanner-analytics
       - run: npm run test:mobile-scanner-routing
       - run: npm run test:collector-scanner
+      - run: npm run test:collector-web
       - run: npm run test:scan-auto-capture
       - run: npm run test:scan-quality
       - run: npm run test:local-ocr-card-matcher

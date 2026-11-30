@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#6938f5">
+  <meta name="description" content="A simple place for your Pokémon collection. Build binders, discover cards and try a photo scan with StackR.">
+  <title>StackR · Your collection</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%236938f5'/%3E%3Cpath d='M11 13h18v4H16v3h13v11H11v-4h13v-3H11z' fill='white'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to collection</a>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#collection" aria-label="StackR Collection"><img src="/assets/wordmark.png" alt="StackR"><span>COLLECTOR</span></a>
+      <p class="nav-label">YOUR SPACE</p>
+      <nav class="primary-nav" aria-label="Main navigation">
+        <button type="button" data-action="navigate" data-view="collection" class="active"><span data-icon="binder"></span><span>Collection</span><span class="nav-count" id="binder-count">0</span></button>
+        <button type="button" data-action="navigate" data-view="scan"><span data-icon="scan"></span><span>Scan</span></button>
+        <button type="button" data-action="navigate" data-view="discover"><span data-icon="compass"></span><span>Discover</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="local-note"><span class="local-dot"></span><strong>Your browser collection</strong><p>Saved on this browser. Keep a backup to take it with you.</p></div>
+        <button class="quiet sidebar-action" data-action="export"><span data-icon="download"></span>Export backup</button>
+        <button class="quiet sidebar-action" data-action="import"><span data-icon="upload"></span>Import backup</button>
+        <p class="sidebar-foot">Made for the joy of collecting.</p>
+      </div>
+    </aside>
+    <div class="workspace">
+      <header class="topbar">
+        <div class="breadcrumbs"><span>My space</span><span class="divider">/</span><strong id="page-label">Collection</strong></div>
+        <div class="topbar-actions"><span class="status-pill" id="save-status"><span class="local-dot"></span>Opening your collection</span><button class="icon-button" data-action="popup" aria-label="Open collector in its own window" title="Open in its own window"><span data-icon="external"></span></button></div>
+      </header>
+      <main id="main" tabindex="-1"><div class="loading-state"><span class="spinner"></span><p>Opening your collection…</p></div></main>
+      <footer class="workspace-footer"><span>StackR Collector · Web preview</span><button class="text-button" data-action="about">About this version</button></footer>
+    </div>
+  </div>
+  <dialog id="modal" aria-labelledby="dialog-title"><div id="modal-content"></div></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <input type="file" id="import-file" accept="application/json,.json" hidden>
+  <script type="module" src="/assets/app.js"></script>
+</body>
+</html>

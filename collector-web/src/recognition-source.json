@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Reuse the ordinary StackR text-to-canonical-candidate rules without its native transport.",
+  "generator": "collector-web/scripts/build-recognition.mjs",
+  "esbuildVersion": "0.28.1",
+  "entry": "lib/collectorOcrSearch.ts",
+  "transportAlias": {
+    "from": "./cardSearch",
+    "to": "./catalogue-search.js"
+  },
+  "sources": [
+    {
+      "path": "lib/collectorOcrSearch.ts",
+      "sha256": "1b9029c8261c7090a652a2cf45e374cc68b0fcc040392f7bfcb65b81642a5c42",
+      "bytes": 10652
+    },
+    {
+      "path": "lib/scanNavigationSerialization.ts",
+      "sha256": "8426d35a007e60019539f9d34254ff8da50ccea3ee97c80c5effd61f4ef73389",
+      "bytes": 2832
+    },
+    {
+      "path": "lib/tcgdexControlledCardReference.ts",
+      "sha256": "3902956982b56bf94cb0a5142fecf8caaac57336e5b0244128ad248700ca4fb7",
+      "bytes": 13733
+    }
+  ],
+  "output": {
+    "path": "collector-web/src/recognition-core.js",
+    "sha256": "28b0a64effe296ed33e65b6a13411d9fbe9061c099b95a7480a683c3cf426c3c",
+    "bytes": 10059
+  },
+  "evidenceLimit": "Shared matching rules do not establish native/browser OCR parity or recognition accuracy."
+}

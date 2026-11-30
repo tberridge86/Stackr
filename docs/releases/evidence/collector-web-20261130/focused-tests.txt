@@ -1,0 +1,71 @@
+
+> Stackr-native@1.0.6 test:collector-web
+> node --test collector-web/test/*.test.mjs && node collector-web/scripts/build.mjs && node collector-web/scripts/validate-artifact.mjs
+
+✔ master missing includes partly owned versions and unassigned physical copies (2.667118ms)
+✔ a complete set needs explicit terminal pagination and enough known printings (0.341036ms)
+✔ public DTO normalization preserves canonical printing, language, edition and unnumbered identity (7.753851ms)
+✔ native scanner rows must carry matching canonical identity, set and language (1.70366ms)
+✔ unknown physical version never fills a master slot, even for a one-variant printing (4.9309ms)
+✔ editions sharing a finish stay distinct; quantities and grades do not multiply goal slots (4.112142ms)
+✔ master toggle is price-independent and preserves all owned copies and physical details (3.00623ms)
+✔ exact lots merge, separate grade/condition lots remain distinct, and quantity zero removes only that lot (2.907874ms)
+✔ custom binder targets include unowned cards; an added printing extends rather than replaces the checklist (1.071034ms)
+✔ checklist-only targets create no ownership, preserve existing lots and reject a foreign set (2.324084ms)
+✔ partial, empty or variant-incomplete catalogue facts cannot claim master completion (1.478473ms)
+✔ set binders reject foreign language/set identities and added unlisted cards invalidate completeness (2.570234ms)
+✔ ambiguous or foreign variant facts and absent defaults fail closed (0.838847ms)
+✔ display label updates may not change the exact saved physical identity (0.556334ms)
+✔ only approved exact printing artwork or explicitly ordinary shared artwork is retained (1.511065ms)
+✔ backup round trip is local-only, bounded, deeply copied and leaves the input untouched (1.720885ms)
+✔ imports reject account claims, unsupported versions, executable strings and unknown nested fields (1.253537ms)
+✔ imports reject tampered holding scopes, keys, assignment status and duplicate lots (1.195028ms)
+✔ opaque IDs cannot be silently rebound across cards, sets, languages or binders (1.001474ms)
+✔ collection and import bounds reject malformed or oversized input before replacement (19.77729ms)
+✔ fixed public routes reject pricing, writes, arbitrary destinations, repeated filters and oversize pages (7.508936ms)
+✔ public GET forwards only validated route and filters; strips all incoming credentials (4.590626ms)
+✔ account scopes are stable per site user and distinct; no identity or credential echoed (17.187934ms)
+✔ upstream failures and non-JSON remain failures, never fake empty catalogues (2.523411ms)
+✔ the browser reuses the unchanged native source hashes and deterministic bundle (206.089295ms)
+✔ a standalone three-source snapshot reproduces the identical recognition bundle and receipt (112.052616ms)
+✔ candidate retrieval makes only bounded canonical reads and preserves explicit review/printing facts (19.495888ms)
+✔ exact languages and Chinese aliases survive the real API normalizer and native matcher (3.620741ms)
+✔ matching number never overrides a contradictory name fragment or set code (5.962834ms)
+✔ missing/invalid canonical identity is unavailable; valid partial evidence remains reviewable (2.336774ms)
+✔ approved artwork proof remains attached to canonical variants; missing totals stay unknown (0.583305ms)
+✔ browser adapter enforces five rows; unchanged native ceilings remain three queries and thirty rows (1.256695ms)
+✔ browser applies its documented total lookup deadline and aborts the real adapter request (1.341128ms)
+✔ catalogue errors, deadlines and cancellation remain failures, never demo candidates (4.425404ms)
+✔ editable OCR fields preserve ambiguity and full collector prefixes (1.143698ms)
+✔ a bare promo number requires name evidence instead of quietly returning no_text (0.168281ms)
+✔ bare printed promo retrieval is precise while native name/language and exact-number checks remain mandatory (0.898832ms)
+✔ photo lifecycle uses local bytes, two bounded crops, and pinned worker/core/language data (2.520543ms)
+✔ photo abort terminates a worker still loading rather than accepting a late result (2.269376ms)
+✔ photo deadline also terminates stalled model initialization (1.465389ms)
+✔ unsupported/oversized/landscape photos fail before any worker or catalogue request (40.239122ms)
+✔ no ticket or write before a valid private Site session is accepted (3.438471ms)
+✔ immutable tickets bind scope, exact local key and epoch (0.616344ms)
+✔ A save cannot enter B storage when B refresh wins during its verification (0.447278ms)
+✔ stale session success or failure cannot replace a newer accepted account (0.375256ms)
+✔ focus/session masking invalidates old forms even when the same account returns (0.603724ms)
+✔ failed authentication leaves the guard blank, and delayed imports lose their ticket (1.670721ms)
+✔ explicit invalidation closes all currently issued actions without erasing saved data (0.435975ms)
+✔ actual UI cannot save an A snapshot after its verification races a B refresh (37.306124ms)
+✔ actual UI masks private header fields, revokes A photo, and ignores late A OCR in B (9.180108ms)
+✔ actual UI rejects a backup read that completes after its owner changes (4.128588ms)
+✔ actual UI does not adopt an A file-picker selection while waiting for a B session check (4.134943ms)
+✔ actual UI also refuses an A photo-picker result after a waiting B refresh (6.129254ms)
+✔ actual UI leaves private names/counts blank on failed authentication without erasing storage (4.132802ms)
+✔ actual UI permits an explicit verified same-account write under its exact local storage key (3.674925ms)
+✔ actual save/export authentication failures mask private UI and keep stored data intact (9.638528ms)
+✔ a late authentication failure from A cannot mask a newer verified B session (5.395946ms)
+ℹ tests 57
+ℹ suites 0
+ℹ pass 57
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 655.104554
+Built one self-contained Worker with 12 embedded resources.
+Artifact is valid ESM and exports default.fetch
