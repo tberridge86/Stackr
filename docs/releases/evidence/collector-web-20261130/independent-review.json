@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 1,
+  "frozenAt": "2026-11-30T16:53:12.602209+00:00",
+  "agent": "new_scan_sources",
+  "sourceBase": "6a1739ca20771c90ff7963beb5e92d213c9e5afc",
+  "branch": "agent/release/collector-web-20261130",
+  "ownedFiles": [
+    {
+      "path": "collector-web/src/scanner.js",
+      "sha256": "9a00b4819d6c905fa20b8d710d67e2d0ef32138e49eff7be0781ecb0b8642916",
+      "bytes": 13440
+    },
+    {
+      "path": "collector-web/src/catalogue-search.js",
+      "sha256": "4883ebaa037ccf75a85c4beae8c072a81de268e1166e170ed8f9c2a84ca0d106",
+      "bytes": 3738
+    },
+    {
+      "path": "collector-web/src/recognition-core.js",
+      "sha256": "28b0a64effe296ed33e65b6a13411d9fbe9061c099b95a7480a683c3cf426c3c",
+      "bytes": 10059
+    },
+    {
+      "path": "collector-web/src/recognition-source.json",
+      "sha256": "cc2227ddb9948fc7b6b1142ce238833ce26f33051b16e747fb36e0dda3155f09",
+      "bytes": 1158
+    },
+    {
+      "path": "collector-web/src/session-guard.js",
+      "sha256": "65be0bfc39e10be7e371d911570b23a9e42017411e7a1389cf11935fff17722b",
+      "bytes": 2162
+    },
+    {
+      "path": "collector-web/scripts/build-recognition.mjs",
+      "sha256": "dab0841585775370886e69471fcaed09eb2f3f8e4cf61dfb2ae7fcf94841cce7",
+      "bytes": 3665
+    },
+    {
+      "path": "collector-web/test/scanner.test.mjs",
+      "sha256": "b837a24a9cefb3955cd57f3a6d01df32dd666d7a9987375bb86362362bb661ba",
+      "bytes": 18384
+    },
+    {
+      "path": "collector-web/test/session-guard.test.mjs",
+      "sha256": "af8c9bb9bdd0eec3348669b1d72b0222beb69f7d4a34eaf370318920954fe2a7",
+      "bytes": 15258
+    }
+  ],
+  "reviewContext": [
+    {
+      "path": "collector-web/src/app.js",
+      "sha256": "a9cc396e241d6ca18a26dbeab36c048226b9219778f7486da1a7b2ef65d4ac8c",
+      "bytes": 47587
+    },
+    {
+      "path": "collector-web/worker/router.js",
+      "sha256": "88c0ad2058bca12ff3dbc2ee67a2cd22729f3350191cb3e36bb38cc28c3a4426",
+      "bytes": 5880
+    },
+    {
+      "path": "collector-web/src/model.js",
+      "sha256": "8dd46b992514901f31b744cbcd69ba8461915441328a625119b9f8dbf22368ca",
+      "bytes": 22688
+    },
+    {
+      "path": "collector-web/src/checklist-view.js",
+      "sha256": "ce0252198c39cb35bff21d752762c1d5b6985f7dadf1f8e5f03e266ae5a29733",
+      "bytes": 1015
+    }
+  ],
+  "verification": [
+    {
+      "command": "node --test collector-web/test/scanner.test.mjs collector-web/test/session-guard.test.mjs collector-web/test/router.test.mjs",
+      "exitCode": 0,
+      "tests": 37,
+      "passed": 37,
+      "failed": 0,
+      "split": {
+        "scanner": 17,
+        "session": 16,
+        "router": 4
+      },
+      "actualUiSessionCases": 9
+    },
+    {
+      "command": "./node_modules/.bin/eslint collector-web/src/scanner.js collector-web/src/catalogue-search.js collector-web/src/recognition-core.js collector-web/scripts/build-recognition.mjs collector-web/test/scanner.test.mjs collector-web/src/session-guard.js collector-web/test/session-guard.test.mjs",
+      "exitCode": 0,
+      "errors": 0,
+      "warnings": 0
+    },
+    {
+      "command": "node collector-web/scripts/build-recognition.mjs --check",
+      "exitCode": 0,
+      "nativeSourceHashes": 3,
+      "bundleBytes": 10059,
+      "standaloneThreeFileSnapshotReproducesExactly": true
+    }
+  ],
+  "reviewVerdict": "Clear for the scoped browser scanner, fixed public read proxy, and current-session collection read/write boundaries after the reviewed repairs.",
+  "browserPolicy": {
+    "rowsPerRequest": 5,
+    "maxQueries": 3,
+    "totalLookupDeadlineMs": 28000,
+    "ocrDeadlineMs": 90000,
+    "maxPhotoBytes": 15728640,
+    "recognizer": "Tesseract.js 6.0.1",
+    "core": "6.0.0",
+    "perLanguageDataPackage": "1.0.0",
+    "queryEvidence": "queries records actual retrieval; nativeQueries preserves unchanged native plan"
+  },
+  "evidenceLimits": [
+    "Node OCR tests control Worker/image boundaries and do not measure OCR accuracy.",
+    "Actual UI account tests execute app.js with actual model/session code and controlled DOM/network, not real account switching in a browser.",
+    "No browser, separate server, production probe, model payload download, deployment or commit was performed by this agent.",
+    "Root separately owns managed-preview/browser observations and release gates.",
+    "Native language/canonical/name/ranking source remains unchanged; browser OCR and lookup transport policy are distinct."
+  ],
+  "primaryProtocolEvidence": "/tmp/stackr-extra-evidence-sources-20261130/tesseract-v6.0.1-protocol/receipt.json"
+}
