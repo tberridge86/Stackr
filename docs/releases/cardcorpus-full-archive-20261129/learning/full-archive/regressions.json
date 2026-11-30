@@ -1,0 +1,29 @@
+[
+  {
+    "filename": "75215962_front.jpg",
+    "sha256": "12d2ca7cf9f82a1190e496c58cf441ad8e11ce056bb7315ae8be969d205044bb",
+    "expected_print_id": "english/ex-crystal-guardians/100",
+    "baseline_first_id": "english/ex-crystal-guardians/100",
+    "candidate_first_id": "german/ex-crystal-guardians/100",
+    "candidate_exact_rank": "2",
+    "candidate_outcome": "unresolved"
+  },
+  {
+    "filename": "75382327_front.jpg",
+    "sha256": "c4cae081f6c771d8a47497629b63d76e97380b6ece0503424024504d0a4e041a",
+    "expected_print_id": "english/plasma-freeze/111",
+    "baseline_first_id": "english/plasma-freeze/111",
+    "candidate_first_id": "french/plasma-freeze/111",
+    "candidate_exact_rank": "2",
+    "candidate_outcome": "unresolved"
+  },
+  {
+    "filename": "95628490_front.jpg",
+    "sha256": "a22144d6075689a409ec29c5e269250400fd7de7d8b3d99206e621d6de468a98",
+    "expected_print_id": "english/silver-tempest/186",
+    "baseline_first_id": "english/silver-tempest/186",
+    "candidate_first_id": "german/silver-tempest/186",
+    "candidate_exact_rank": "2",
+    "candidate_outcome": "unresolved"
+  }
+]

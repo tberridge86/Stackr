@@ -1,5 +1,11 @@
 # Scanner validation continuation — 29 November 2026
 
+## Completed on 30 November 2026
+
+The continuation below is retained as the historical handoff. All 96 original scan workers finished successfully, the audited aggregation completed, and the official 51,965-image results were replayed through the corrected scorer. All metrics, duplicate reconciliation and the baseline decision matched. The [final evidence index](README.md), [original result files and verification receipt](results/README.md), and [4,513-case full-development learning pack](learning/full-archive/README.md) are now retained alongside the earlier experiments. The default remains baseline. The [app rollout plan](app-rollout-plan.md) records the next integration and real-device milestones.
+
+## Original handoff
+
 The exact-print ranking replay has finished. Its [verified results and reproducible decisions](learning/print-ranking/README.md) cover 988 distinct development images. The earlier linked-print policy placed the exact entry first on 895; the additional text-ranking policy placed it first on 910. It corrected 15 first choices, lost none, and produced no wrong strong suggestion in this cohort. All 467 existing strong responses were preserved in full. These measurements are a targeted development regression, not the protected full-archive result or Ricoh-device accuracy.
 
 The original archive workers and their queued aggregation remain the sole full-archive run. Keep the baseline default while their final evidence is reconciled. This continuation does not deploy the recognition service, alter inventory, enable a scanner policy, or change the original promotion rules.
