@@ -10,7 +10,7 @@ import { StackrBackButton } from '../../components/StackrBackButton';
 import { useTheme } from '../../components/theme-context';
 import { useAuth } from '../../components/auth-context';
 import {
-  deleteOwnerCapture, getOwnerRecognitionAccess, identifyOwnerCard, listOwnerCaptures,
+  checkCardCorpusAccess, deleteOwnerCapture, getOwnerRecognitionAccess, identifyOwnerCard, listOwnerCaptures,
   saveOwnerCapture, uploadOwnerCapture, type OwnerRecognitionAccess,
 } from '../../lib/ownerRecognition';
 import { OWNER_PRIVATE_RECOGNITION_ENABLED, type OwnerRecognitionResult, type OwnerTeachingIdentity } from '../../lib/ownerRecognitionCore';
@@ -28,6 +28,7 @@ export default function OwnerRecognitionScreen() {
   const { theme } = useTheme();
   const { user } = useAuth();
   const [access, setAccess] = useState<OwnerRecognitionAccess | null>(null);
+  const [cardCorpusAvailable, setCardCorpusAvailable] = useState(false);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('Checking private recognition…');
   const [imageUri, setImageUri] = useState<string | null>(null);
@@ -60,7 +61,7 @@ export default function OwnerRecognitionScreen() {
 
   const checkAccess = useCallback(async () => {
     const turn = ++generation.current;
-    setAccess(null); setResult(null); setImageUri(null); setCaptures([]); setSelected(null);
+    setAccess(null); setCardCorpusAvailable(false); setResult(null); setImageUri(null); setCaptures([]); setSelected(null);
     teachingGeneration.current += 1;
     setTeachingOpen(false); setTeachingLanguage(null); setTeachingSets([]); setTeachingSet(null); setTeachingCards([]);
     setTeachingCard(null); setTeachingVariants([]); setTeachingVariantId(null); setTeachingBusy(false);
@@ -77,7 +78,13 @@ export default function OwnerRecognitionScreen() {
       setCaptures(saved);
       const available = await getOwnerRecognitionAccess();
       if (turn !== generation.current || available.ownerId !== user.id) return;
-      setAccess(available); setMessage('Ready · SigLIP FP32 · private server processing');
+      const corpusReady = await checkCardCorpusAccess(user.id).then(() => true).catch(() => false);
+      if (turn !== generation.current) return;
+      setAccess(available);
+      setCardCorpusAvailable(corpusReady);
+      setMessage(corpusReady
+        ? 'Ready · SigLIP FP32 and CardCorpus · private server processing'
+        : 'Ready · SigLIP FP32 · CardCorpus is not deployed');
     } catch (error) {
       if (turn === generation.current) setMessage(error instanceof Error ? error.message : 'Private recognition is unavailable.');
     } finally { if (turn === generation.current) setBusy(false); }
@@ -286,6 +293,7 @@ export default function OwnerRecognitionScreen() {
       </Text>
       <Text accessibilityLiveRegion="polite" style={{ color: theme.colors.text }}>{message}</Text>
       {busy && <ActivityIndicator style={{ margin: 16 }} />}
+      {cardCorpusAvailable && button('Scan with CardCorpus', () => router.push('/scan/cardcorpus'))}
       {!access && button('Check availability', () => void checkAccess(), busy)}
       {access && button('Photograph my card', () => void takePhoto(), busy)}
       {access && <Text style={{ color: theme.colors.textSoft, marginTop: 8 }}>Fill the frame with the card face, keep it flat and avoid glare. Scores below are cosine similarities, not probabilities.</Text>}

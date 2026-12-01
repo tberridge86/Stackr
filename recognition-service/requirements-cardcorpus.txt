@@ -1,0 +1,4 @@
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.8.0+cpu
+torchvision==0.23.0+cpu
+cardcorpus-scanner @ https://github.com/cardcorpus/pokemon-card-scanner/archive/f5363cb51363078b3e58a568ddededacec24a820.zip

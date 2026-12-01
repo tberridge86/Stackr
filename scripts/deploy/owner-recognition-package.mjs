@@ -11,13 +11,14 @@ const defaults = {
 };
 const args = Object.fromEntries(process.argv.slice(2).map((arg) => {
   const match = /^--(model|gallery|output)=(.+)$/.exec(arg);
+  if (arg === '--cardcorpus') return ['cardcorpus', true];
   if (arg === '--help') return ['help', true];
   if (arg === '--volume-artifacts') return ['volumeArtifacts', true];
-  if (!match) throw new Error('Use --model=PATH, --gallery=PATH, --output=NEW_DIRECTORY or --help.');
+  if (!match) throw new Error('Use --model=PATH, --gallery=PATH, --output=NEW_DIRECTORY --cardcorpus or --help.');
   return [match[1], match[2]];
 }));
 if (args.help) {
-  console.log('Verifies pinned local owner recognition artifacts. With --output=NEW_DIRECTORY, creates a minimal Docker build context; otherwise only verifies. --volume-artifacts omits artifacts from the image for a pre-populated /models volume and adds a private health-only bootstrap app. Never uploads, deploys, modifies source artifacts or reads credentials. Optional --model=PATH --gallery=DIR. Output must not exist.');
+  console.log('Verifies pinned local owner recognition artifacts. With --output=NEW_DIRECTORY, creates a minimal Docker build context; otherwise only verifies. --volume-artifacts omits artifacts from the image for a pre-populated /models volume and adds a private health-only bootstrap app. Never uploads, deploys, modifies source artifacts or reads credentials. Add --cardcorpus to include the private CardCorpus processor. Optional --model=PATH --gallery=DIR. Output must not exist.');
   process.exit(0);
 }
 
@@ -57,6 +58,7 @@ artifacts.push({ source: summaryPath, destination: 'artifacts/gallery/candidate-
 const service = path.join(root, 'recognition-service');
 const sourceFiles = ['app/__init__.py', 'app/owner_siglip.py', 'requirements.txt', 'OWNER_SIGLIP_NOTICES.md',
   'licenses/Apache-2.0.txt', 'licenses/TCGDEX-MIT.txt'];
+if (args.cardcorpus) sourceFiles.push('app/cardcorpus.py', 'requirements-cardcorpus.txt');
 const entries = artifacts.map(({ destination, bytes, sha256 }) => ({ path: destination, bytes, sha256,
   ...(args.volumeArtifacts ? { externalVolume: true } : {}) }));
 const generated = new Map();
@@ -70,6 +72,12 @@ dockerfile = dockerfile.replace('uvicorn app.main:app', 'uvicorn app.owner_sigli
     'COPY --chown=stackr:stackr app ./app\nCOPY OWNER_SIGLIP_NOTICES.md /app/OWNER_SIGLIP_NOTICES.md\nCOPY licenses /app/licenses\n'
       + (args.volumeArtifacts ? '' : 'COPY --chown=root:root artifacts /models\n')
       + 'ENV OWNER_SIGLIP_MODEL_PATH=/models/model.onnx OWNER_SIGLIP_GALLERY_DIR=/models/gallery');
+if (args.cardcorpus) {
+  // The baseline-only image keeps its existing dependency set and size.
+  dockerfile = dockerfile.replace('COPY requirements.txt .', 'COPY requirements.txt requirements-cardcorpus.txt ./')
+    .replace('--requirement requirements.txt', '--requirement requirements.txt --requirement requirements-cardcorpus.txt')
+    .replace('RUN useradd', 'RUN apt-get update && apt-get install -y --no-install-recommends libgomp1 && rm -rf /var/lib/apt/lists/*\n\nRUN useradd');
+}
 if (args.volumeArtifacts) {
   dockerfile = dockerfile.replace('uvicorn app.owner_siglip:app', 'uvicorn ${OWNER_SIGLIP_APP_MODULE:-app.owner_siglip:app}');
   generated.set('app/bootstrap.py', Buffer.from('from fastapi import FastAPI\napp = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)\n@app.get("/health")\ndef health():\n    return {"status": "artifact_bootstrap", "recognitionAvailable": False}\n'));

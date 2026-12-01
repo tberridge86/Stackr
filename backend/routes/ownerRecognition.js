@@ -5,6 +5,7 @@ import { authenticateOwnerRecognition } from '../lib/ownerRecognitionAccess.js';
 
 const MODEL = 'siglip2_vision_256_768';
 const INDEX = 'siglip2-vision-256-768-r3f9f96cb-full-48011-v1';
+const CARDCORPUS_MODEL = '7023a525f30e7f5c09a7d0f74a0aeabc3a0167be';
 let authClient;
 
 function defaultSupabase() {
@@ -62,6 +63,29 @@ function publicRecognitionResult(result) {
   };
 }
 
+// The external print ID is for visual review only. Stackr variant IDs are a separate identity.
+function publicCardCorpusResult(result) {
+  const isText = (value, max, allowEmpty = false) => typeof value === 'string'
+    && (allowEmpty || value.trim().length > 0) && value.length <= max;
+  if (result?.provider !== 'cardcorpus' || !['candidate', 'unresolved'].includes(result.status)
+    || !isText(result.modelRevision, 160) || !isText(result.quality, 80)
+    || !Array.isArray(result.candidates) || result.candidates.length > 5
+    || (result.status === 'candidate' && (!result.candidates.length || result.quality !== 'sure'))) {
+    throw new Error('Incompatible CardCorpus response');
+  }
+  const candidates = result.candidates.map((c) => {
+    if (!isText(c?.printId, 512) || !isText(c.name, 512, true) || !isText(c.setName, 512)
+      || !isText(c.number, 80, true) || !isText(c.language, 80)
+      || !Number.isFinite(c.similarity) || Math.abs(c.similarity) > 1.001) {
+      throw new Error('Incompatible CardCorpus candidate');
+    }
+    return { printId: c.printId, name: c.name, setName: c.setName, number: c.number,
+      language: c.language, similarity: c.similarity };
+  });
+  return { provider: 'cardcorpus', status: result.status, modelRevision: result.modelRevision,
+    quality: result.quality, candidates };
+}
+
 export function createOwnerRecognitionRouter({
   env = process.env, getSupabase = defaultSupabase, fetchImpl = globalThis.fetch,
   timeoutMs = 45_000,
@@ -106,7 +130,19 @@ export function createOwnerRecognitionRouter({
     }
   });
 
-  router.post('/identify', (req, res, next) => {
+  router.get('/cardcorpus/access', async (_req, res) => {
+    try {
+      const ready = await callService('/v1/owner-recognition/cardcorpus/ready');
+      if (ready?.ready !== true || ready.provider !== 'cardcorpus'
+        || ready.modelRevision !== CARDCORPUS_MODEL) throw new Error('CardCorpus not ready');
+      res.json({ ownerId: res.locals.ownerId, modelRevision: CARDCORPUS_MODEL });
+    } catch (error) {
+      res.status(503).json({ error: { code: error.code || 'OWNER_MODEL_UNAVAILABLE',
+        message: 'CardCorpus recognition is not ready. Your existing scanner remains available.' } });
+    }
+  });
+
+  router.post(['/identify', '/cardcorpus'], (req, res, next) => {
     if (inFlight) return res.status(429).json({ error: { code: 'OWNER_MODEL_BUSY', message: 'A scan is already running. Try again shortly.' } });
     if (!['image/jpeg', 'image/png'].includes(req.get('content-type')?.split(';')[0])) {
       return res.status(415).json({ error: { code: 'OWNER_IMAGE_TYPE', message: 'Use a JPEG or PNG card photograph.' } });
@@ -118,9 +154,12 @@ export function createOwnerRecognitionRouter({
     inFlight = true;
     const started = Date.now();
     try {
-      const result = await callService('/v1/owner-recognition/identify', {
+      const isCorpus = req.path.toLowerCase().startsWith('/cardcorpus');
+      const upstreamPath = isCorpus ? '/v1/owner-recognition/cardcorpus' : '/v1/owner-recognition/identify';
+      const result = await callService(upstreamPath, {
         method: 'POST', headers: { 'Content-Type': req.get('content-type') }, body: req.body,
       });
+      if (isCorpus) return res.json(publicCardCorpusResult(result));
       if (!isOwnerRecognitionResult(result)) throw new Error('Incompatible model response');
       // No photograph, OCR text, access token or user identifier is logged or retained.
       res.json(publicRecognitionResult(result));

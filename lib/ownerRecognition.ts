@@ -48,11 +48,35 @@ export async function getOwnerRecognitionAccess(): Promise<OwnerRecognitionAcces
   return value;
 }
 
-export async function identifyOwnerCard(uri: string, ownerId: string) {
+async function localPhoto(uri: string) {
   if (!uri.startsWith('file://')) throw new Error('Use a local camera photograph.');
   const image = await (await fetch(uri)).blob();
   if (image.size > 5 * 1024 * 1024) throw new Error('This photo is too large. Please retake it.');
-  return parseOwnerRecognitionResult(await request('/identify', image, ownerId));
+  return image;
+}
+
+export async function identifyOwnerCard(uri: string, ownerId: string) {
+  return parseOwnerRecognitionResult(await request('/identify', await localPhoto(uri), ownerId));
+}
+
+export type CardCorpusResult = {
+  provider: 'cardcorpus';
+  status: 'candidate' | 'unresolved';
+  modelRevision: string;
+  quality: string;
+  candidates: { printId: string; name: string; setName: string; number: string; language: string; similarity: number }[];
+};
+
+export async function checkCardCorpusAccess(ownerId: string) {
+  const value = await request('/cardcorpus/access', undefined, ownerId);
+  if (value.ownerId !== ownerId) throw new Error('Sign in with your owner account.');
+}
+
+export async function identifyCardCorpusPhoto(uri: string, ownerId: string): Promise<CardCorpusResult> {
+  const value = await request('/cardcorpus', await localPhoto(uri), ownerId);
+  if (value?.provider !== 'cardcorpus' || !['candidate', 'unresolved'].includes(value.status)
+    || !Array.isArray(value.candidates)) throw new Error('CardCorpus returned an unreadable response.');
+  return value;
 }
 
 async function verifiedLocalDirectory(ownerId: string) {
